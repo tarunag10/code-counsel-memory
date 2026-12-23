@@ -24,7 +24,9 @@ On 31 March 2026 the first three decisions below were current. On 1 April the fo
 
 The offline Python demonstration performs historical search, date validation, supersession and direct or indirect impact analysis. It runs without a model or network. Scope labels simulate visibility. Anyone with the files can read every example. Source IDs are fictional references without underlying documents. “Current” means that no modelled review condition has triggered. It says nothing about legal validity.
 
-The proposed service adds authenticated access, immutable evidence, independent approvals and review queues. The web application, integrations and model assistance are planned. **Use synthetic data only.**
+The [authenticated decision service](services/api/README.md) adds PostgreSQL matter isolation, source access checks, evidence versions, independent approvals, impact analysis, review queues, matter holds and human review of cited excerpts. [Follow a complete handover](services/api/test_app.py) or inspect the [multilingual evaluation](services/api/test_matrix.py).
+
+**Use synthetic data only.** The service is an integration build. It has no deployed web interface, live document connector, model provider or production clearance.
 
 ## Maintainer walkthrough
 

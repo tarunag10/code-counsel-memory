@@ -1,0 +1,158 @@
+"""PostgreSQL snapshot adapter for synthetic, matter-wide access.
+
+The application authenticates identity before entry. Do not expose the database
+role to clients. The JSON boundary has no document-level access controls.
+"""
+import psycopg
+from uuid import uuid4
+import domain
+from psycopg.types.json import Jsonb
+
+from protocol import Error, identifier
+
+
+def _check(db):
+    valid = db.execute("""
+        SELECT current_user='ccm_runtime' AND session_user=current_user
+          AND NOT (r.rolsuper OR r.rolbypassrls OR r.rolcreaterole OR r.rolcreatedb)
+          AND current_setting('row_security')='on'
+          AND obj_description('ccm'::regnamespace,'pg_namespace')='ccm-001'
+          AND (SELECT count(*)=7 AND bool_and(c.relrowsecurity AND c.relforcerowsecurity
+                  AND c.relowner<>r.oid AND row_security_active(c.oid)
+                  AND NOT has_table_privilege(c.oid,'UPDATE,DELETE,TRUNCATE')
+                  AND EXISTS (SELECT FROM pg_policy p WHERE p.polrelid=c.oid))
+               FROM pg_class c WHERE c.relnamespace='ccm'::regnamespace
+                 AND c.relname IN ('tenants','members','matters','grants',
+                                   'receipts','snapshots','audit') AND c.relkind='r')
+        FROM pg_roles r WHERE r.rolname=current_user
+    """).fetchone()
+    if not valid or not valid[0]:
+        raise Error(503)
+
+
+def ready(dsn: str) -> bool:
+    try:
+        with psycopg.connect(dsn, connect_timeout=3) as db:
+            _check(db)
+        return True
+    except (psycopg.Error, Error):
+        return False
+
+
+def _audit(db, tenant, actor, matter, revision, action, request_id, operation, status=200):
+    db.execute("""INSERT INTO ccm.audit(tenant_id,member_id,matter_id,revision,action,
+                                     request_id,operation,status)
+                  VALUES (%s,%s,%s,%s,%s,%s,%s,%s)""",
+               (tenant, actor, matter, revision, action, request_id, operation, status))
+
+
+def run(dsn: str, tenant: str, issuer: str, subject: str, matter: str | None,
+        key: str | None, command_hash: str, callback, request_id=None, operation="internal") -> dict:
+    request_id = request_id or str(uuid4())
+    try:
+        return _transaction(dsn, tenant, issuer, subject, matter, key, command_hash,
+                            callback, request_id, operation)
+    except (Error, domain.Error) as exc:
+        # The first transaction has rolled back. Record only a verified active
+        # member, never a supplied target identifier or the submitted text.
+        if exc.status in (403, 404, 409, 412, 422, 428):
+            try:
+                _transaction(dsn, tenant, issuer, subject, None, None, command_hash,
+                             None, request_id, operation, denied=exc.status)
+            except Error as failure:
+                if failure.status != 403:
+                    raise Error(503) from None
+        raise
+
+
+def _transaction(dsn, tenant, issuer, subject, matter, key, command_hash, callback,
+                 request_id, operation, denied=None):
+    """Commit successful callbacks and their audit before disclosing the result."""
+    identifier(tenant)
+    if matter is not None:
+        identifier(matter)
+    if key is not None:
+        identifier(key)
+        if matter is None:
+            raise Error(422)
+    if not issuer or not subject:
+        raise Error(401)
+    try:
+        with psycopg.connect(dsn, connect_timeout=3) as db:
+            db.execute("SET TRANSACTION ISOLATION LEVEL READ COMMITTED")
+            db.execute("SET LOCAL statement_timeout='8s'")
+            db.execute("SET LOCAL lock_timeout='4s'")
+            _check(db)
+            # Acquire before reading identity or receipts. READ COMMITTED sees
+            # preceding writers after waiting, unlike a pre-lock fixed snapshot.
+            db.execute("SELECT pg_advisory_xact_lock(hashtextextended(%s,0))", (tenant,))
+            db.execute("""SELECT set_config('ccm.tenant',%s,true),
+                                 set_config('ccm.issuer',%s,true),
+                                 set_config('ccm.subject',%s,true)""", (tenant, issuer, subject))
+            identity = db.execute("""
+                SELECT m.id::text,t.access_epoch FROM ccm.members m
+                JOIN ccm.tenants t ON m.tenant_id=t.id
+                WHERE t.id=%s AND m.issuer=%s AND m.subject=%s AND t.active AND m.active
+            """, (tenant, issuer, subject)).fetchone()
+            if not identity:
+                raise Error(403)
+            actor, epoch = identity
+            if denied:
+                _audit(db, tenant, actor, None, None, "denied", request_id, operation, denied)
+                return {}
+            if matter is None:
+                rows = db.execute("""
+                    SELECT m.id::text,m.title,m.zone,m.restricted,array_agg(g.role ORDER BY g.role)
+                    FROM ccm.matters m JOIN ccm.grants g
+                    ON g.tenant_id=m.tenant_id AND g.matter_id=m.id
+                    WHERE m.tenant_id=%s AND g.member_id=%s AND (NOT m.restricted OR g.restricted_ok)
+                    GROUP BY m.tenant_id,m.id ORDER BY m.id
+                """, (tenant, actor)).fetchall()
+                _audit(db, tenant, actor, None, None, "me", request_id, operation)
+                return {"tenant_id": tenant, "member_id": actor, "access_epoch": epoch,
+                        "matters": [dict(id=i, title=t, zone=z, restricted=r, roles=roles)
+                                    for i, t, z, r, roles in rows]}
+
+            scope = db.execute("""
+                SELECT g.role,(statement_timestamp() AT TIME ZONE m.zone)::date
+                FROM ccm.matters m JOIN ccm.grants g
+                ON g.tenant_id=m.tenant_id AND g.matter_id=m.id
+                WHERE m.tenant_id=%s AND m.id=%s AND g.member_id=%s
+                  AND (NOT m.restricted OR g.restricted_ok)
+            """, (tenant, matter, actor)).fetchall()
+            if not scope:
+                raise Error(404)
+            today = scope[0][1]
+            roles = {row[0] for row in scope}
+            if key and not roles.intersection({"editor", "reviewer", "custodian"}):
+                raise Error(403)
+            revision, data = db.execute("""
+                SELECT revision,data FROM ccm.snapshots WHERE tenant_id=%s AND matter_id=%s
+                ORDER BY revision DESC LIMIT 1
+            """, (tenant, matter)).fetchone() or (0, {})
+            if key:
+                receipt = db.execute("""
+                    SELECT matter_id::text,revision,access_epoch,local_day,command_hash,result
+                    FROM ccm.receipts WHERE tenant_id=%s AND member_id=%s AND request_key=%s
+                """, (tenant, actor, key)).fetchone()
+                if receipt:
+                    if receipt[:5] != (matter, revision, epoch, today, command_hash):
+                        raise Error(409)
+                    _audit(db, tenant, actor, matter, revision, "replay", request_id, operation)
+                    return receipt[5]
+
+            owners = {str(row[0]) for row in db.execute("SELECT * FROM ccm.owners(%s)", (matter,))}
+            result = callback(data, actor, roles, owners, today, f"{epoch}:{revision}:{today}")
+            if key:
+                revision += 1
+                db.execute("""INSERT INTO ccm.snapshots(tenant_id,matter_id,revision,data)
+                              VALUES (%s,%s,%s,%s)""", (tenant, matter, revision, Jsonb(data)))
+                db.execute("""INSERT INTO ccm.receipts
+                              (tenant_id,member_id,request_key,matter_id,revision,access_epoch,
+                               local_day,command_hash,result)
+                              VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s)""",
+                           (tenant, actor, key, matter, revision, epoch, today, command_hash, Jsonb(result)))
+            _audit(db, tenant, actor, matter, revision, "write" if key else "read", request_id, operation)
+            return result
+    except psycopg.Error:
+        raise Error(503) from None

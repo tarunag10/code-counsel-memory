@@ -6,28 +6,26 @@
 
 ## Progress and execution order
 
-Only G0 has executable behaviour in this revision. The order below resolves dependencies across the two manuals. Within a row proceed left to right. Keep features off outside synthetic environments until the final review. Record completed ticket IDs and evidence here as work lands.
+G0 is complete. G1–G6 have executable components in the [service build](services/api/README.md). The statuses below are scoped to synthetic integration. Product screens and production release remain open. The order below resolves dependencies across the two manuals. Within a row proceed left to right. Keep features off outside synthetic environments until the final review. Record completed ticket IDs and evidence here as work lands.
 
 | Goal | Ordered tickets | Evidence required to close | Status |
 |---|---|---|---|
 | G0 Reconstruct a change | Core, CLI, cases | Offline baseline and D1 impact walkthrough | Implemented |
-| G1 Establish a private workspace | B01, B02, P01 | Clean service build, authenticated empty workspace, isolation checks | Next |
-| G2 Capture a reason | B03, B04, P02, P03 | Two citations on one draft, blocked wrong-source link | Planned |
-| G3 Publish safely | B05, P04 | Independent review, stale-write conflict, preserved predecessor | Planned |
-| G4 Recover and reassess | B06, B07, P05, P06 | Revoked access, historical replay and transitive impact | Planned |
-| G5 Govern and import | B08, X01, B09, P07, P09 | Hold, deletion rehearsal, fake import and revocation | Planned |
-| G6 Optional assistance | X02, P08 | Bounded, attributable suggestions with human decisions | Optional |
+| G1 Establish a private workspace | B01, B02, P01 | Clean service build, authenticated empty workspace, isolation checks | Authenticated service pilot |
+| G2 Capture a reason | B03, B04, P02, P03 | Two citations on one draft, blocked wrong-source link | Evidence and draft pilot |
+| G3 Publish safely | B05, P04 | Independent review, stale-write conflict, preserved predecessor | Approval pilot |
+| G4 Recover and reassess | B06, B07, P05, P06 | Revoked access, historical replay and transitive impact | Search and impact pilot |
+| G5 Govern and import | B08, X01, B09, P07, P09 | Hold, deletion rehearsal, fake import and revocation | Hold register and offline imports |
+| G6 Optional assistance | X02, P08 | Bounded, attributable suggestions with human decisions | Literal quotes only |
 | G7 Qualify a release | B10, P10 | Signed scope, restore rehearsal, evaluation and rollback evidence | Planned |
 
 B01–B10 are specified in [service orders](docs/backend.md). P01–P10 are specified in [product orders](docs/product.md). X01 and X02 below fill the contract gaps before dependent interfaces are built. [Evaluation and release](docs/assurance.md) applies throughout. For a manual pilot still build the offline fake import so P09 can be tested. Disable import routes and omit G6. Maintain a list of omitted paths and prove they cannot be reached. No live connector is required to complete the manual pilot.
 
 ## Start the next change
 
-Give an authorised coding agent this assignment.
+Start with B01 hardening. Keep the current integration tests green. Replace bootstrap-only schema setup with reviewed incremental migrations, add a generated typed contract and test restore from an earlier fixture. Then move per-source permissions into normalised protected tables in B02–B04. Run identical cases against both adapters and compare allowed fields as well as rejected operations. Do not replace the reference adapter until the cutover tests pass.
 
-> Implement B01 only. Read AGENTS.md and the shared backend conventions. Create the isolated service skeleton, locked environment, health checks, migration harness, offline API snapshot and verification command. Cover missing settings, unauthorised database role, stale schema and connectivity failure. Preserve the offline demonstration unchanged. Do not add decision routes or a sign-in bypass. Report each check separately and leave B02 open.
-
-Break B01 into three commits. First prove that a clean environment can resolve the lock and start an isolated database. Next prove the process can be alive while readiness returns 503 without leaking configuration. Finally check the migration path and API generation twice from clean state. Until B02 creates a protected table, verify row security with a temporary protected probe table under the runtime role and an explicit manifest. An empty manifest cannot establish readiness for operational traffic.
+The current pilot uses a command endpoint, pinned RSA public keys and tenant-serialised JSONB snapshots. The service README records deviations. Keep the planned production contract distinct. P01–P10 are outstanding. B08 still needs external audit delivery and enforceable retention. B09 still needs a durable worker. G7 requires load, disaster recovery and named release reviews.
 
 ## Module ownership and contract precedence
 
