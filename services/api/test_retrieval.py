@@ -44,3 +44,15 @@ class Search(TestCase):
         self.assertEqual([c.text for c in result.claims], ["हाँ","😀 proof"])
         self.assertTrue(all(c.uncertain for c in result.claims))
         self.assertFalse(result.reviews)
+
+    def test_hybrid_applies_after_visibility(self):
+        import test_domain
+        case = test_domain.DomainTests()
+        case.setUp()
+        published = case.publish(question="Supplier damages ceiling")
+        query = dict(query="vendor liability limit", retrieval="hybrid")
+        self.assertEqual(case.call("search", query)["items"][0]["decision_id"], published["id"])
+        case.call("source", dict(id=case.e["source_id"], state="available",
+                  visibility="allowlist", readers=[case.users["editor"]]), 1, "custodian")
+        self.assertFalse(case.call("search", query, None, "reader")["items"])
+        self.assertTrue(case.call("search", query)["items"])

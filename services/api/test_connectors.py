@@ -1,6 +1,5 @@
 from unittest import TestCase
 from connectors import Graph, Denied, validate_source, Source
-import hashlib
 
 
 class Connectors(TestCase):

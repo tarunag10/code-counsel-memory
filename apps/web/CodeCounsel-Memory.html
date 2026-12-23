@@ -1,0 +1,501 @@
+<!doctype html>
+<!-- Copyright 2026 Tarun Agarwal. All rights reserved. See repository LICENSE. -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ZzJLO/AAajHae5DMpOzEP6XPMV9+uwkvJimTbx9vsFM='; style-src 'sha256-bXZEGRB3bRv1ky2e9nGmE0cOyZXsgZ3FyZU6X/026d0='; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>CodeCounsel Memory · Synthetic demo</title>
+<style>:root{--ink:#101d37;--wine:#710f2b;--line:#b6aa9d;--rose:#f6e6e5;background:#fdfaf5;color:var(--ink);font:112.5%/1.5 system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0;overflow-wrap:anywhere}
+body,h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+.skip{position:absolute;top:-10rem;background:white;padding:.75rem}
+.skip:focus{top:0}
+h1,h2,h3,header{font-family:Georgia,serif;line-height:1.15}
+h1{font-size:clamp(2rem,4vw,3.4rem);margin-right:auto}
+h1:after{display:block;content:"";width:5rem;height:4px;background:var(--wine);margin-top:.6rem}
+h2{font-size:1.6rem}
+article h2{font-size:clamp(1.6rem,2.65vw,2.2rem);margin-bottom:.8rem}
+h3{font-size:1.3rem;margin:1.1rem 0 .4rem}
+header,.bar,nav,.outcome{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem}
+header{background:var(--ink);color:white;padding:.6rem 3vw;font-size:1.15rem}
+header strong{margin-right:auto;font-size:clamp(1.25rem,3vw,1.75rem)}
+header button{color:inherit;border:0;border-left:1px solid white;border-radius:0}
+main{margin:1.5rem auto;max-width:92rem;padding:0 3vw}
+.bar{margin-bottom:1rem;justify-content:space-between}
+button,input,textarea,select{max-width:100%;font:inherit;color:inherit;background:transparent;border:1px solid #7e7973;border-radius:.3rem;padding:.48rem .72rem}
+button{cursor:pointer;font-weight:600;color:var(--wine)}
+button:hover:not(:disabled){text-decoration:underline}
+button:disabled{opacity:.6;cursor:wait}
+input,select,textarea{background:white}
+input[type=search]{flex:1 1 15rem}
+:focus-visible{outline:3px solid #00769a;outline-offset:3px}
+header :focus-visible{outline-color:#ffcf76}
+.primary,.outcome strong{background:var(--wine);color:white;border-color:var(--wine)}
+.split{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:1.15rem;margin-top:1.6rem}
+#detail,#list,#auth{border:1px solid var(--line);border-radius:.5rem}
+#detail,#auth,#list h2,#list p{padding:clamp(.8rem,2vw,1.5rem)}
+#list p{padding-top:0}
+#list button{display:block;text-align:left;width:100%;padding:1rem;border:none;border-radius:0;border-top:1px solid var(--line);color:inherit}
+#list strong{display:block;font: bold 1.16rem/1.3 Georgia,serif}
+#list button[aria-current]{background:var(--rose);border-left:5px solid var(--wine)}
+small,#scope{display:block;color:#455066;font-size:.94rem;font-weight:400;margin:.35rem 0}
+.tag{display:inline-block;font-size:.9rem;color:var(--wine);background:var(--rose);border:1px solid #cda3ae;padding:.1rem .5rem;border-radius:.35rem}
+.outcome{background:var(--rose);margin-top:.8rem;align-items:stretch;border-radius:.25rem;overflow:hidden}
+.outcome strong,.outcome span{padding:.55rem}
+.outcome span{flex:1 1 11rem}
+.source{display:block;text-align:left;text-decoration:underline;border:0;padding:.3rem 0}
+blockquote{border-left:.25rem solid var(--wine);margin:.75rem 0;padding-left:.85rem;white-space:pre-wrap}
+details{border-block-start:1px solid var(--line);margin-top:1rem;padding:1rem 0}
+summary{font-weight:600;cursor:pointer}
+section form label,article form label{display:block;margin:.75rem 0}
+section form input,article form :is(input,textarea,select){display:block;width:100%}
+#status:not(:empty){position:sticky;bottom:0;background:var(--ink);color:white;padding:1rem}
+@media(max-width:820px){.split{grid-template-columns:100%}input[type=search]{flex-basis:100%}main{padding:0 .85rem}}
+@media(forced-colors:active){#list button[aria-current]{border:4px solid Highlight}}
+</style>
+<a class="skip" href="#main">Skip to decisions</a>
+<header><strong>CodeCounsel / Memory</strong><em id="identity">Synthetic demo</em><button id="exit">Exit</button></header>
+<main id="main">
+  <section id="auth" hidden></section>
+  <div id="work" hidden>
+    <div class="bar">
+      <h1>Decisions</h1>
+      <label>Matter <select id="matter"></select></label>
+    </div>
+    <div class="bar"><span id="scope"></span>
+      <nav><button id="queue">Review queue</button><button id="capture">New decision</button></nav>
+    </div>
+    <form id="search" role="search" class="bar">
+      <input type="search" required aria-label="Search decisions" maxlength="256" placeholder="Search decisions, reasons and outcomes">
+      <label>Status <select id="mode"><option value="current">Current</option><option value="review_required">Recheck</option><option value="history">History</option></select></label>
+      <label id="hybrid" hidden><input type="checkbox"> Hybrid</label>
+      <button class="primary">Search</button>
+    </form>
+    <div class="split">
+      <section id="list" aria-label="Decision list"></section>
+      <article id="detail" tabindex="-1"></article>
+    </div>
+  </div>
+  <p id="status" role="status" tabindex="-1"></p>
+  <noscript>This workspace requires JavaScript.</noscript>
+</main>
+<script type="module">const messages = new Map([
+  [401,"Session expired. Sign in again."], [403,"Access changed. Refresh your session."],
+  [404,"This item is unavailable."], [409,"The record or page changed. Refresh before continuing."],
+  [412,"A newer revision exists. Reopen the record before continuing."],
+  [422,"Check your fields, dates and evidence references."], [429,"Too many requests. Try again later."]
+]);
+function failure(status) {
+  return Object.assign(new Error(messages.get(status) || "Service unavailable. Check saved state before repeating a change."),{status});
+}
+const label = key=>new Map([
+  ["current","Reviewed for the recorded scope"],["superseded","Historical decision"],
+  ["withdrawn","Withdrawn"],["unpublished","Unapproved"]
+]).get(key)||"Recheck before relying";
+
+function actions(roles,member,v) {
+  if(v.author_id===member && v.state==="draft" && roles.includes("editor")) return ["submit"];
+  if(v.author_id!==member && v.state==="pending" && roles.includes("reviewer")) return ["approve","reject"];
+  return [];
+}
+
+function draft(f,member) {
+  if(f.review_on<=f.effective_on) throw failure(422);
+  return {
+    question:f.question,outcome:f.outcome,rationale:f.rationale,
+    assumptions:[f.assumptions],alternatives:f.alternatives?[f.alternatives]:[],
+    jurisdictions:[f.jurisdictions],language:f.language,owner_id:member,
+    effective_on:f.effective_on,review_on:f.review_on,expires_on:null,
+    citations:["outcome","rationale"].map(supports=>({
+      supports,evidence_id:f[supports+"_id"],explanation:f[supports+"_note"]
+    })),dependencies:[]
+  };
+}
+
+
+
+function demo() {
+  const member_id="Ravi",roles=["editor","reviewer"];
+  const matters=["Arbor · Order 42","Birch · Renewal"].map((title,i)=>({title,id:String(i),roles}));
+  const ledgers=matters.map(()=>({rows:[],sources:new Map()}));
+  const citations=[
+    {supports:"outcome",explanation:"Order 42, clause 7",evidence_id:"E1"},
+    {supports:"rationale",explanation:"Insurance confirmation",evidence_id:"E2"}
+  ];
+  const samples=[
+    ["Why did we accept twice the fees?","The liability cap is twice the fees for order 42 only.",
+     "The supplier confirmed additional insurance. Recheck the exception when cover ends.","pending","unpublished"],
+    ["Can we transfer the insurance exception?","Review each new order separately.",
+     "The supplier changed its cover. The original commercial justification requires reassessment.","approved","review_required"],
+    ["May a subsidiary rely on this cap?","The exception only covers the contracting entity.",
+     "The original agreement names Arbor UK and excludes affiliates. Confirm the new entity independently.","pending","unpublished"],
+    ["Does the cap cover every renewal?","No. Each renewal needs a separate review.",
+     "The order limits the cap to one term.","approved","current"]
+  ];
+  const first=ledgers[0];
+  for(const [i,c] of citations.entries()) first.sources.set(c.evidence_id,{
+    label:c.explanation,source_version:"1",locator:i?"Page 1":"Page 2",provenance:"fictional",
+    quote:i?"Extra cover confirmed through 30 April 2027.":"Cap is twice the fees for order 42."
+  });
+  const additional=[
+    ["E3","Policy change","The supplier withdrew additional cover. Recheck order 42."],
+    ["E4","Parties clause","Only Arbor UK is a party. Subsidiaries are excluded."],
+    ["E5","Renewal schedule","The exception expires at the end of this term. Review renewals separately."],
+    ["E6","Committee minute","Each order and contracting entity requires separate approval."],
+    ["E7","Order record","The contracting entity is Arbor UK alone."],
+    ["E8","Term sheet","The negotiated cap applies for one term only."]
+  ];
+  for(const [id,label,quote] of additional) first.sources.set(id,{
+    id,label,quote,source_version:"1",locator:"Section 1",provenance:"fictional"
+  });
+  function support(i){
+    return i===0?citations:[i+2,i+5].map((n,j)=>({
+      evidence_id:"E"+n, explanation:first.sources.get("E"+n).label,
+      supports:j?"rationale":"outcome"
+    }));
+  }
+  samples.forEach(([question,outcome,rationale,state,applicability],i)=>first.rows.push({
+    decision_id:"D"+i,version_id:"V"+i,revision:1,number:1,question,outcome,rationale,state,applicability,
+    author_id:"Ana",owner_id:"Ana",assumptions:["Arbor UK · Order 42 only"],alternatives:[],
+    jurisdictions:["GB-ENG"],language:"en",effective_on:"2026-11-10",review_on:"2027-04-0"+(i+1),
+    citations:support(i),dependencies:[],events:[{action:state,actor_id:state==="approved"?"Jia":"Ana",reason:"Committee review",recorded_at:"2026-11-10T10:00:00Z"}]
+  }));
+  let active=true;
+  return {
+    async me(){return {member_id,matters}},
+    end(){active=false},
+    async call(id,action,b,rev){
+      const db=ledgers[id];
+      if(!active||!db) throw failure(404);
+      const row=db.rows.find(r=>r.decision_id===b.id);
+      if(action==="queue"||action==="search"){
+        const items=db.rows.filter(r=>action==="queue"?
+          r.state==="pending"||r.applicability==="review_required":
+          (b.mode==="history"||r.applicability===b.mode)&&
+          [r.question,r.rationale,r.outcome].some(x=>x.toLowerCase().includes(b.query.toLowerCase())));
+        return structuredClone({items,next_cursor:null});
+      }
+      if(action==="evidence"){
+        const id=crypto.randomUUID();
+        db.sources.set(id,{...b,id,provenance:"caller_asserted"});
+        return {id};
+      }
+      if(action==="get_evidence"&&db.sources.has(b.id)) return structuredClone(db.sources.get(b.id));
+      if(action==="draft"){
+        if(!b.citations.every(c=>db.sources.has(c.evidence_id))) throw failure(404);
+        const key=crypto.randomUUID();
+        db.rows.unshift({...b,decision_id:key,version_id:key,revision:1,number:1,applicability:"unpublished",
+          state:"draft",author_id:member_id,events:[{action:"draft",actor_id:member_id,reason:"Initial draft",recorded_at:new Date().toISOString()}]});
+        return {id:key,version_id:key,revision:1};
+      }
+      if(!row) throw failure(404);
+      if(action==="history") return structuredClone({items:[row],next_cursor:null});
+      if(action==="detail") return structuredClone({revision:row.revision,
+        [row.state==="approved"?"published":"working"]:row});
+      if(rev!==row.revision||b.version_id!==row.version_id) throw failure(412);
+      if(!b.reason.trim()||!actions(roles,member_id,row).includes(action)) throw failure(403);
+      row.state={submit:"pending",approve:"approved",reject:"rejected"}[action];
+      if(action==="approve") row.applicability="current";
+      row.events.push({action:row.state,actor_id:member_id,reason:b.reason,recorded_at:new Date().toISOString()});
+      row.revision++;
+      return {id:b.id,revision:row.revision};
+    }
+  };
+}
+
+
+
+const $=id=>document.getElementById(id);
+const service=false;
+const list=$("list"), detail=$("detail"), matter=$("matter"), status=$("status");
+const query=$("search").querySelector("input");
+const logout=service && "BroadcastChannel" in window ? new BroadcastChannel("ccm-test-logout"):null;
+let api, user, current, generation=0, dirty=false, busy=false;
+
+function el(tag,...children){
+  const item=document.createElement(tag);
+  item.append(...children);
+  if(["p","blockquote","strong","span"].includes(tag)) item.dir="auto";
+  return item;
+}
+function button(text,fn,style=""){
+  const node=el("button",text);
+  node.className=style;
+  node.type="button";
+  node.onclick=fn;
+  return node;
+}
+function field(form,title,name,type="text",optional=false){
+  const input=el(type==="area"?"textarea":"input");
+  if(type!=="area") input.type=type;
+  input.required=!optional;
+  input.name=name;
+  input.autocomplete="off";
+  form.append(el("label",title,input));
+  return input;
+}
+function guard(){
+  return !busy && (!dirty||confirm("Discard unsaved changes?"));
+}
+function reset(){
+  generation++;
+  api?.end();
+  user=current=api=null;
+  dirty=busy=false;
+  $("search").reset();
+  for(const node of [matter,list,detail,status,$("scope"),$("auth")]) node.replaceChildren();
+  $("identity").textContent=service?"Test service":"Synthetic demo";
+  $("work").hidden=true;
+  $("auth").hidden=false;
+  $("exit").hidden=true;
+}
+function exit(){
+  reset();
+  if(!service){
+    $("auth").append(button("Restart synthetic demo",()=>location.reload()));
+    return;
+  }
+  const form=el("form",el("h2","Connect to the test service"),el("p","Use a short-lived synthetic access token on this origin only."));
+  const token=field(form,"Access token","token","password");
+  form.append(el("button","Connect"));
+  form.onsubmit=e=>{
+    e.preventDefault();
+    if(!window.isSecureContext){status.textContent="Use HTTPS or localhost."; return}
+    const client=session(token.value);
+    token.value="";
+    start(client);
+  };
+  $("auth").append(form);
+}
+if(logout) logout.onmessage=exit;
+$("exit").onclick=()=>{if(guard()){logout?.postMessage("logout");exit()}};
+window.addEventListener("pagehide",exit);
+window.addEventListener("beforeunload",e=>{if(dirty||busy){e.preventDefault();e.returnValue=true}});
+
+async function run(fn,writing=false){
+  const n=++generation;
+  status.replaceChildren();
+  const check=()=>{if(n!==generation) throw new DOMException("Cancelled","AbortError")};
+  const call=async (...args)=>{
+    check();
+    const result=await api.call(current.id,...args);
+    check();
+    return result;
+  };
+  if(writing) busy=true;
+  try{await fn(call,check)}
+  catch(e){
+    if(n!==generation) return;
+    if(!current||[401,403].includes(e.status)) exit();
+    else if(!writing||![422,428].includes(e.status)){
+      list.replaceChildren();
+      detail.replaceChildren();
+      dirty=false;
+    }
+    status.textContent=e.status?e.message:failure(503).message;
+    status.focus();
+  }finally{if(n===generation) busy=false}
+}
+function start(client){
+  reset();
+  api=client;
+  $("auth").hidden=true;
+  run(async(_,check)=>{
+    const me=await api.me();
+    check();
+    user=me;
+    $("work").hidden=false;
+    $("exit").hidden=false;
+    $("hybrid").hidden=!service;
+    for(const m of me.matters) matter.add(new Option(m.title,m.id));
+    if(!me.matters.length){
+      $("work").hidden=true;
+      status.textContent="No matters available.";
+      return;
+    }
+    switchMatter();
+  });
+}
+function switchMatter(){
+  if(!guard()){matter.value=current.id;return}
+  dirty=false;
+  current=user.matters.find(m=>m.id===matter.value);
+  $("scope").textContent="Synthetic records only · "+user.member_id+" · "+current.roles.join(", ");
+  $("capture").hidden=!current.roles.includes("editor");
+  $("search").reset();
+  browse("queue",{});
+}
+matter.onchange=switchMatter;
+$("queue").onclick=()=>{if(guard()) browse("queue",{})};
+$("search").onsubmit=e=>{
+  e.preventDefault();
+  if(!guard()||!query.value.trim()) return;
+  const b={query:query.value.trim(),mode:$("mode").value};
+  if(service&&$("hybrid").querySelector("input").checked) b.retrieval="hybrid";
+  browse("search",b);
+};
+
+function browse(action,b){
+  dirty=false;
+  list.replaceChildren(el("p","Loading…"));
+  detail.replaceChildren();
+  run(async call=>{
+    const {items,next_cursor}=await call(action,b);
+    list.replaceChildren(el("h2",action==="queue"?"Review queue":"Search results"),
+      el("p",items.length?items.length+" shown"+(next_cursor?" · More available":""):"No matching decisions available in this view"));
+    for(const row of items){
+      const node=button("",()=>{if(guard()) open(row,node,true,b.mode==="history")});
+      node.append(el("strong",row.question),el("small",row.jurisdictions.join(", ")+" · "+row.language+" · Review "+row.review_on),
+        Object.assign(el("span",row.state+" · "+label(row.applicability)),{className:"tag"}));
+      list.append(node);
+    }
+    if(next_cursor) list.append(button("Next page",()=>{if(guard()) browse(action,{...b,cursor:next_cursor})}));
+    if(items.length) open(items[0],list.querySelector("button"),false,b.mode==="history");
+    else detail.append(el("p","Search another term or choose a different status."));
+  });
+}
+function open(row,node,focus,historical){
+  dirty=false;
+  list.querySelector("[aria-current]")?.removeAttribute("aria-current");
+  node.setAttribute("aria-current","true");
+  detail.replaceChildren(el("p","Loading…"));
+  run(async call=>{
+    const id=row.decision_id;
+    if(historical){
+      let cursor=null;
+      do{
+        const result=await call("history",cursor?{id,cursor}:{id});
+        const match=result.items.find(v=>v.version_id===row.version_id);
+        if(match){
+          detail.replaceChildren(el("strong","History · read only"));
+          render(match);
+          if(focus) detail.focus();
+          return;
+        }
+        cursor=result.next_cursor;
+      }while(cursor);
+      throw failure(404);
+    }
+    const record=await call("detail",{id});
+    const v=[record.published,record.working].find(x=>x?.version_id===row.version_id);
+    if(!v||v.state!==row.state||v.applicability!==row.applicability) throw failure(409);
+    detail.replaceChildren();
+    render(v);
+    if(record.published && record.working && v===record.working){
+      detail.append(el("h3","Previously approved"));
+      render(record.published);
+    }
+    const choices=actions(current.roles,user.member_id,v);
+    if(choices.length){
+      const review=el("form",el("h3","Record a review"));
+      const reason=field(review,"Reason","reason");
+      for(const action of choices) review.append(Object.assign(el("button",action[0].toUpperCase()+action.slice(1)),{value:action}));
+      review.oninput=()=>{dirty=true};
+      review.onsubmit=e=>{
+        e.preventDefault();
+        const action=e.submitter?.value;
+        if(!action||busy||!reason.value.trim()||!confirm(action+" this exact version?"))return;
+        run(async send=>{
+          await send(action,{id,version_id:v.version_id,reason:reason.value},record.revision);
+          busy=false;
+          browse("queue",{});
+          status.textContent="Review recorded.";
+        },true);
+      };
+      detail.append(review);
+    }
+    if(focus) detail.focus();
+  });
+}
+function render(v){
+  detail.append(el("h2",v.question),el("p",v.state+" · "+label(v.applicability)),
+    Object.assign(el("div",el("strong","Outcome"),el("span",v.outcome)),{className:"outcome"}),
+    el("h3","Rationale"),el("p",v.rationale),el("h3","Assumptions"),el("p",v.assumptions.join(" · ")),
+    el("h3","Sources"));
+  for(const c of v.citations){
+    const panel=el("div");
+    const link=button(c.supports+" · "+c.explanation,()=>{
+      if(busy) return;
+      panel.replaceChildren();
+      run(async call=>{
+        const e=await call("get_evidence",{id:c.evidence_id});
+        panel.append(el("blockquote",e.quote),el("small",e.label+" · "+e.locator+" · Version "+e.source_version+" · "+e.provenance),
+          button("Close excerpt",()=>{panel.replaceChildren();link.focus()}));
+        panel.tabIndex=-1;
+        panel.focus();
+      });
+    },"source");
+    detail.append(link,panel);
+  }
+  const timeline=el("details",el("summary","Version "+v.number+" · Decision history"));
+  for(const e of v.events) timeline.append(el("p",e.recorded_at+" · "+e.actor_id+" · "+e.action+" · "+e.reason));
+  detail.append(el("small",v.jurisdictions.join(", ")+" · "+v.language+" · Owner "+v.owner_id),
+    el("small","Effective "+v.effective_on+" · Review "+v.review_on+(v.expires_on?" · Expires "+v.expires_on:"")),timeline);
+}
+
+$("capture").onclick=()=>{
+  if(!guard()) return;
+  generation++;
+  dirty=false;
+  list.replaceChildren(el("h2","New decision"),el("p","Use fictional information only. You will own this draft. Record both supporting excerpts below or enter existing evidence IDs."));
+  const form=el("form",el("h2","Question and scope"));
+  detail.replaceChildren(form);
+  for(const [key,title,type] of [["question","Question"],["jurisdictions","Jurisdiction code, e.g. GB-ENG"],["language","Language code, e.g. en"],
+    ["assumptions","Assumptions and limitations","area"],["alternatives","Alternative considered (optional)"],
+    ["outcome","Outcome","area"],["rationale","Commercial reason","area"],["effective_on","Effective date","date"],["review_on","Review date","date"]]){
+    field(form,title,key,type,key==="alternatives");
+  }
+  for(const key of ["outcome","rationale"]){
+    form.append(el("h3","Evidence for "+key));
+    field(form,"Evidence ID",key+"_id");
+    field(form,"How does it support this statement?",key+"_note");
+  }
+  const save=el("button","Save draft");
+  save.className="primary";
+  form.append(save);
+  form.oninput=()=>{dirty=true};
+  form.onsubmit=e=>{
+    e.preventDefault();
+    if(busy)return;
+    const fields=Object.fromEntries(new FormData(form));
+    run(async call=>{
+      const data=draft(fields,user.member_id);
+      const row=await call("draft",data);
+      busy=false;
+      const saved=el("button",data.question);
+      list.replaceChildren(el("h2","Saved draft"),saved);
+      saved.onclick=()=>{if(guard()) open({decision_id:row.id,version_id:row.version_id,state:"draft",applicability:"unpublished"},saved,true,false)};
+      dirty=false;
+      saved.click();
+      status.textContent="Draft saved. Open your draft to submit it.";
+    },true);
+  };
+  const source=el("form",el("h3","Capture an excerpt"));
+  for(const [name,title] of [["label","Document"],["source_version","Version"],["locator","Page or paragraph"],["digest","Original SHA-256 digest"],["quote","Exact quotation"]]){
+    const input=field(source,title,name,name==="quote"?"area":"text");
+    if(name==="digest") input.pattern="[0-9a-f]{64}";
+  }
+  const target=el("select",new Option("Outcome","outcome"),new Option("Rationale","rationale"));
+  const result=el("p");
+  source.append(el("label","Use for ",target),el("button","Save excerpt"),result);
+  source.oninput=()=>{dirty=true};
+  source.onsubmit=e=>{
+    e.preventDefault();
+    if(busy)return;
+    const slot=target.value;
+    run(async call=>{
+      const item=await call("evidence",Object.fromEntries(new FormData(source)));
+      form.elements[slot+"_id"].value=item.id;
+      result.textContent="Saved for "+slot+" · "+item.id;
+      status.textContent="Evidence saved separately. The draft is still unsaved.";
+    },true);
+  };
+  list.append(source);
+  form.elements.question.focus();
+};
+if(service) exit();
+else start(demo());
+</script>
+</html>

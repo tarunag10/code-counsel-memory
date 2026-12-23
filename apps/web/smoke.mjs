@@ -28,10 +28,10 @@ const server=createServer(async(req,res)=>{
 });
 await new Promise((resolve,reject)=>server.on("error",reject).listen(0,"127.0.0.1",resolve));
 try{
-  for(const width of [1440,360]){
+  for(const width of [1440,360,"portable"]){
     const chrome=process.platform==="darwin"?"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome":"google-chrome";
-    const {stdout}=await promisify(execFile)(chrome,["--headless","--user-data-dir="+dir,"--no-first-run","--disable-background-networking","--window-size="+width+",1000","--virtual-time-budget=3000","--dump-dom","http://127.0.0.1:"+server.address().port+"/index.html"],{timeout:20000});
-    assert.ok(stdout.includes('data-passed="ok"'),"Workspace smoke check failed at width "+width);
+    const {stdout}=await promisify(execFile)(chrome,["--headless","--user-data-dir="+dir,"--no-first-run","--disable-background-networking","--window-size="+(width==="portable"?1100:width)+",1000","--virtual-time-budget=3000","--dump-dom",width==="portable"?new URL("CodeCounsel-Memory.html",import.meta.url).href:"http://127.0.0.1:"+server.address().port+"/index.html"],{timeout:20000});
+    assert.ok(width==="portable"?stdout.includes("<h2>Why did we accept twice the fees?</h2>"):stdout.includes('data-passed="ok"'),"Workspace smoke check failed at width "+width);
     console.log("Browser passed",width);
   }
 } finally {

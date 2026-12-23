@@ -23,11 +23,28 @@ export function demo() {
     label:c.explanation,source_version:"1",locator:i?"Page 1":"Page 2",provenance:"fictional",
     quote:i?"Extra cover confirmed through 30 April 2027.":"Cap is twice the fees for order 42."
   });
+  const additional=[
+    ["E3","Policy change","The supplier withdrew additional cover. Recheck order 42."],
+    ["E4","Parties clause","Only Arbor UK is a party. Subsidiaries are excluded."],
+    ["E5","Renewal schedule","The exception expires at the end of this term. Review renewals separately."],
+    ["E6","Committee minute","Each order and contracting entity requires separate approval."],
+    ["E7","Order record","The contracting entity is Arbor UK alone."],
+    ["E8","Term sheet","The negotiated cap applies for one term only."]
+  ];
+  for(const [id,label,quote] of additional) first.sources.set(id,{
+    id,label,quote,source_version:"1",locator:"Section 1",provenance:"fictional"
+  });
+  function support(i){
+    return i===0?citations:[i+2,i+5].map((n,j)=>({
+      evidence_id:"E"+n, explanation:first.sources.get("E"+n).label,
+      supports:j?"rationale":"outcome"
+    }));
+  }
   samples.forEach(([question,outcome,rationale,state,applicability],i)=>first.rows.push({
     decision_id:"D"+i,version_id:"V"+i,revision:1,number:1,question,outcome,rationale,state,applicability,
     author_id:"Ana",owner_id:"Ana",assumptions:["Arbor UK · Order 42 only"],alternatives:[],
     jurisdictions:["GB-ENG"],language:"en",effective_on:"2026-11-10",review_on:"2027-04-0"+(i+1),
-    citations,dependencies:[],events:[{action:state,actor_id:state==="approved"?"Jia":"Ana",reason:"Committee review",recorded_at:"2026-11-10T10:00:00Z"}]
+    citations:support(i),dependencies:[],events:[{action:state,actor_id:state==="approved"?"Jia":"Ana",reason:"Committee review",recorded_at:"2026-11-10T10:00:00Z"}]
   }));
   let active=true;
   return {
