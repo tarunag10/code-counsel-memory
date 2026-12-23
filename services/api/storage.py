@@ -4,6 +4,8 @@ The application authenticates identity before entry. Do not expose the database
 role to clients. The JSON boundary has no document-level access controls.
 """
 import psycopg
+from uuid import uuid4
+import domain
 from psycopg.types.json import Jsonb
 
 from protocol import Error, identifier
@@ -37,13 +39,34 @@ def ready(dsn: str) -> bool:
         return False
 
 
-def _audit(db, tenant, actor, matter, revision, action):
-    db.execute("""INSERT INTO ccm.audit(tenant_id,member_id,matter_id,revision,action)
-                  VALUES (%s,%s,%s,%s,%s)""", (tenant, actor, matter, revision, action))
+def _audit(db, tenant, actor, matter, revision, action, request_id, operation, status=200):
+    db.execute("""INSERT INTO ccm.audit(tenant_id,member_id,matter_id,revision,action,
+                                     request_id,operation,status)
+                  VALUES (%s,%s,%s,%s,%s,%s,%s,%s)""",
+               (tenant, actor, matter, revision, action, request_id, operation, status))
 
 
 def run(dsn: str, tenant: str, issuer: str, subject: str, matter: str | None,
-        key: str | None, command_hash: str, callback) -> dict:
+        key: str | None, command_hash: str, callback, request_id=None, operation="internal") -> dict:
+    request_id = request_id or str(uuid4())
+    try:
+        return _transaction(dsn, tenant, issuer, subject, matter, key, command_hash,
+                            callback, request_id, operation)
+    except (Error, domain.Error) as exc:
+        # The first transaction has rolled back. Record only a verified active
+        # member, never a supplied target identifier or the submitted text.
+        if exc.status in (403, 404, 409, 412, 422, 428):
+            try:
+                _transaction(dsn, tenant, issuer, subject, None, None, command_hash,
+                             None, request_id, operation, denied=exc.status)
+            except Error as failure:
+                if failure.status != 403:
+                    raise Error(503) from None
+        raise
+
+
+def _transaction(dsn, tenant, issuer, subject, matter, key, command_hash, callback,
+                 request_id, operation, denied=None):
     """Commit successful callbacks and their audit before disclosing the result."""
     identifier(tenant)
     if matter is not None:
@@ -74,6 +97,9 @@ def run(dsn: str, tenant: str, issuer: str, subject: str, matter: str | None,
             if not identity:
                 raise Error(403)
             actor, epoch = identity
+            if denied:
+                _audit(db, tenant, actor, None, None, "denied", request_id, operation, denied)
+                return {}
             if matter is None:
                 rows = db.execute("""
                     SELECT m.id::text,m.title,m.zone,m.restricted,array_agg(g.role ORDER BY g.role)
@@ -82,7 +108,7 @@ def run(dsn: str, tenant: str, issuer: str, subject: str, matter: str | None,
                     WHERE m.tenant_id=%s AND g.member_id=%s AND (NOT m.restricted OR g.restricted_ok)
                     GROUP BY m.tenant_id,m.id ORDER BY m.id
                 """, (tenant, actor)).fetchall()
-                _audit(db, tenant, actor, None, None, "me")
+                _audit(db, tenant, actor, None, None, "me", request_id, operation)
                 return {"tenant_id": tenant, "member_id": actor, "access_epoch": epoch,
                         "matters": [dict(id=i, title=t, zone=z, restricted=r, roles=roles)
                                     for i, t, z, r, roles in rows]}
@@ -112,7 +138,7 @@ def run(dsn: str, tenant: str, issuer: str, subject: str, matter: str | None,
                 if receipt:
                     if receipt[:5] != (matter, revision, epoch, today, command_hash):
                         raise Error(409)
-                    _audit(db, tenant, actor, matter, revision, "replay")
+                    _audit(db, tenant, actor, matter, revision, "replay", request_id, operation)
                     return receipt[5]
 
             owners = {str(row[0]) for row in db.execute("SELECT * FROM ccm.owners(%s)", (matter,))}
@@ -126,7 +152,7 @@ def run(dsn: str, tenant: str, issuer: str, subject: str, matter: str | None,
                                local_day,command_hash,result)
                               VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s)""",
                            (tenant, actor, key, matter, revision, epoch, today, command_hash, Jsonb(result)))
-            _audit(db, tenant, actor, matter, revision, "write" if key else "read")
+            _audit(db, tenant, actor, matter, revision, "write" if key else "read", request_id, operation)
             return result
     except psycopg.Error:
         raise Error(503) from None

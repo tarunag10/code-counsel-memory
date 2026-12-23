@@ -80,6 +80,7 @@ def create_app(dsn, tenants, secret):
     @app.middleware("http")
     async def boundary(request, call_next):
         rid = str(uuid4())
+        request.state.request_id = rid
         try:
             if request.scope["query_string"]:
                 raise Error(400)
@@ -108,7 +109,8 @@ def create_app(dsn, tenants, secret):
     @app.get("/v1/me")
     def me(request: Request):
         cfg, subject = authenticate(request, hosts)
-        return storage.run(dsn, cfg.tenant, cfg.issuer, subject, None, None, digest(["me"]), None)
+        return storage.run(dsn, cfg.tenant, cfg.issuer, subject, None, None, digest(["me"]), None,
+                           request.state.request_id, "me")
 
     @app.post("/v1/matters/{matter}/{action}")
     async def dispatch(request: Request, matter: str, action: str):
@@ -157,7 +159,7 @@ def create_app(dsn, tenants, secret):
             return result
 
         result = await run_in_threadpool(storage.run, dsn, cfg.tenant, cfg.issuer, subject,
-                                         matter, key, command, perform)
+                                         matter, key, command, perform, request.state.request_id, action)
         response = JSONResponse(result, status_code=201 if action in CREATE else 200)
         if "revision" in result:
             response.headers["ETag"] = '"%s"' % result["revision"]

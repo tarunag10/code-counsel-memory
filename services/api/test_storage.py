@@ -180,3 +180,13 @@ class StorageTests(unittest.TestCase):
             row = db.execute("""SELECT data FROM ccm.snapshots WHERE tenant_id=%s
                               ORDER BY revision DESC LIMIT 1""", (self.tenant,)).fetchone()[0]
         self.assertEqual(len(row["versions"][draft["version_id"]]["events"]), 3)
+
+    def test_minimal_denial_survives_rollback(self):
+        request = str(uuid4())
+        with self.assertRaises(storage.Error):
+            storage.run(self.dsn, self.tenant, self.issuer, self.subject, str(uuid4()), None,
+                        "a"*64, None, request, "detail")
+        with psycopg.connect(self.admin) as db:
+            audit = db.execute("""SELECT matter_id, action, status, operation FROM ccm.audit
+                                  WHERE request_id=%s""", (request,)).fetchall()
+            self.assertEqual(audit, [(None, "denied", 404, "detail")])

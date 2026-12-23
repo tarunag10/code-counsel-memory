@@ -49,7 +49,10 @@ CREATE TABLE ccm.receipts (
 CREATE TABLE ccm.audit (
     id uuid PRIMARY KEY DEFAULT gen_random_uuid(), tenant_id uuid NOT NULL,
     member_id uuid NOT NULL, matter_id uuid, revision bigint,
-    action text NOT NULL CHECK (action IN ('me','read','write','replay')),
+    status integer NOT NULL DEFAULT 200 CHECK (status BETWEEN 200 AND 599),
+    request_id uuid NOT NULL DEFAULT gen_random_uuid(),
+    operation text NOT NULL DEFAULT 'internal' CHECK (operation ~ '^[a-z_]{1,32}$'),
+    action text NOT NULL CHECK (action IN ('me','read','write','replay','denied')),
     recorded_at timestamptz NOT NULL DEFAULT clock_timestamp(),
     FOREIGN KEY (tenant_id,member_id) REFERENCES ccm.members,
     FOREIGN KEY (tenant_id,matter_id) REFERENCES ccm.matters
