@@ -1,5 +1,6 @@
 """Synthetic integration service. Keep behind a private test boundary."""
 import os
+from pathlib import Path
 import re
 from dataclasses import dataclass
 from uuid import uuid4
@@ -8,7 +9,7 @@ import jwt
 from cryptography.hazmat.primitives.serialization import load_pem_public_key
 from cryptography.hazmat.primitives.asymmetric.rsa import RSAPublicKey
 from fastapi import FastAPI, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 from starlette.concurrency import run_in_threadpool
 
 import controls
@@ -95,6 +96,19 @@ def create_app(dsn, tenants, secret):
         response.headers["Cache-Control"] = "no-store"
         response.headers["X-Request-ID"] = rid
         return response
+
+    @app.get("/ui/{file}")
+    def workspace(file: str):
+        assets = {"index.html":"text/html", "workspace.html":"text/html",
+                  "workspace.css":"text/css", "workspace.mjs":"text/javascript",
+                  "client.mjs":"text/javascript", "demo.mjs":"text/javascript"}
+        if file not in assets:
+            raise Error(404)
+        path = Path(__file__).resolve().parents[2] / "apps" / "web" / file
+        return Response(path.read_bytes(), media_type=assets[file], headers={
+            "X-Frame-Options":"DENY", "X-Content-Type-Options":"nosniff",
+            "Referrer-Policy":"no-referrer", "Cross-Origin-Resource-Policy":"same-origin",
+            "Content-Security-Policy":"frame-ancestors 'none'; object-src 'none'; base-uri 'none'"})
 
     @app.get("/health/live")
     def live():

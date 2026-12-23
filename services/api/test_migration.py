@@ -90,3 +90,30 @@ class SourcePolicies(unittest.TestCase):
                               WHERE tenant_id=%s AND matter_id=%s AND revision=1""",
                            (self.tenant, self.matter))
         self.assertEqual(self.visible("reviewer"), [])
+
+    def test_provider_expiry_hides_old_payloads_and_blocks_receipts(self):
+        def execute(callback, key):
+            return storage.run(self.dsn, self.tenant, self.issuer, "author", self.matter,
+                               key, "c"*64, callback)
+
+        def add(data, actor, roles, owners, today, _):
+            result = domain.execute(data, actor, roles, owners, today, "evidence",
+                                    dict(self.payload, label="Synthetic import", quote="provider"), None)
+            data["sources"][result["source_id"]].update(provider=True, fresh_until=4102444800,
+                                                         visibility="allowlist", readers=[actor])
+            return result
+
+        created = execute(add, str(uuid4()))
+        self.assertEqual(len(self.visible("author")), 2)
+        self.assertEqual(len(self.visible("reader")), 1)
+
+        def lapse(data, *_):
+            data["sources"][created["source_id"]]["fresh_until"] = 1
+            return {"id": created["id"]}
+
+        key = str(uuid4())
+        execute(lapse, key)
+        self.assertEqual(len(self.visible("author")), 1)
+        with self.assertRaises(storage.Error) as stale:
+            execute(lapse, key)
+        self.assertEqual(stale.exception.status, 409)

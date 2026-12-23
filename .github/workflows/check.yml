@@ -47,4 +47,13 @@ jobs:
           psql "$ADMIN_URL" -v ON_ERROR_STOP=1 -f migrations/rehearse.sql
           psql "$ADMIN_URL" -v ON_ERROR_STOP=1 -c "ALTER ROLE ccm_runtime PASSWORD 'ci_runtime'"
       - run: .venv/bin/python -m unittest discover -v
+      - run: .venv/bin/python benchmark.py
       - run: .venv/bin/python ops_drill.py
+  workspace:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: cd apps/web && node --test && node smoke.mjs

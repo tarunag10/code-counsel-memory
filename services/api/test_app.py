@@ -143,3 +143,11 @@ class Service(unittest.TestCase):
                        digest="b"*64, quote="New terms")
         self.assertEqual(post("add_evidence", updated, 1).status_code, 200)
         self.assertEqual(post("quotes", identity).status_code, 409)
+
+    def test_assets(self):
+        for file in ("index.html","workspace.html","workspace.mjs","workspace.css","client.mjs","demo.mjs"):
+            reply = self.client.get("/ui/"+file)
+            self.assertEqual(reply.status_code, 200)
+            self.assertEqual(reply.headers["x-frame-options"], "DENY")
+            self.assertIn("no-store", reply.headers["cache-control"])
+        self.assertEqual(self.client.get("/ui/client.test.mjs").status_code, 404)
