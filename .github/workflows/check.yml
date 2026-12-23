@@ -14,3 +14,35 @@ jobs:
         with:
           persist-credentials: false
       - run: python3.12 -m unittest discover -s tests -v
+  postgres:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: test_memory
+          POSTGRES_PASSWORD: ci_disposable
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d test_memory"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    defaults:
+      run:
+        working-directory: services/api
+    env:
+      ADMIN_URL: postgresql://postgres:ci_disposable@localhost:5432/test_memory
+      DATABASE_URL: postgresql://ccm_runtime:ci_runtime@localhost:5432/test_memory
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          python3.12 -m venv .venv
+          .venv/bin/python -m pip install --only-binary=:all: -r requirements.txt
+          .venv/bin/python -m pip check
+      - run: |
+          psql "$ADMIN_URL" -v ON_ERROR_STOP=1 -f schema.sql
+          psql "$ADMIN_URL" -v ON_ERROR_STOP=1 -c "ALTER ROLE ccm_runtime PASSWORD 'ci_runtime'"
+      - run: .venv/bin/python -m unittest discover -v
