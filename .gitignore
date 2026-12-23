@@ -1,0 +1,11 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+.env*
+*.pem
+*.key
+*.sqlite*
+private/
+node_modules/
+dist/

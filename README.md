@@ -1,2 +1,52 @@
-# code-counsel-memory
-CodeCounsel Memory | Trace why legal decisions were made, what changed and which decisions need review. Proprietary portfolio research. All rights reserved.
+# CodeCounsel Memory
+
+**Why did we approve this exception, and can anyone still rely on it?**
+
+A customer received an exception because a pilot used a particular hosting provider. A support team then relied on that exception. When the provider changed, someone remembered to replace the pilot approval. Who remembered the support rota?
+
+CodeCounsel Memory connects decisions to their reasons, source references and earlier decisions. Replacing a premise marks downstream decisions for a fresh review. The original record remains available to explain the history.
+
+## A worked example
+
+On 31 March 2026 the first three decisions below were current. On 1 April the fourth became effective.
+
+| Record | Decision | Relies on | Result on 1 April |
+|---|---|---|---|
+| D1 | Singapore pilot | Original minute | Superseded by D4 |
+| D2 | UK customer exception | D1 | Review required |
+| D3 | Mumbai support rota | D2 | Review required |
+| D4 | Replacement pilot approval | New minute | Current |
+| D5 | São Paulo renewal | Independent minute | Current |
+
+[Dive into the fictional ledger](examples/ledger.json) · [Inspect the projection algorithm](memory/core.py) · [Read expected results](evals/cases.json)
+
+## Current scope
+
+The offline Python demonstration performs historical search, date validation, supersession and direct or indirect impact analysis. It runs without a model or network. Scope labels simulate visibility. Anyone with the files can read every example. Source IDs are fictional references without underlying documents. “Current” means that no modelled review condition has triggered. It says nothing about legal validity.
+
+The proposed service adds authenticated access, immutable evidence, independent approvals and review queues. The web application, integrations and model assistance are planned. **Use synthetic data only.**
+
+## Maintainer walkthrough
+
+From the repository root with Python 3.12, no packages required.
+
+```sh
+python3.12 -m memory --as-of 2026-03-31 --search pilot
+python3.12 -m memory --as-of 2026-04-01 --impact D1
+python3.12 -m unittest discover -s tests -v
+```
+
+The second command returns D2 and D3 with their reasons and source IDs. The replacement itself is excluded because replacing a decision does not mean relying on it.
+
+## Engineering plan
+
+| Start here | Purpose |
+|---|---|
+| [Implementation plan](IMPLEMENTATION_PLAN.md) | Build order, goals, deliverables and boundaries |
+| [Service orders](docs/backend.md) | Data model, HTTP operations, atomic transitions and isolation |
+| [Product orders](docs/product.md) | Global cases, interface behaviour, ingestion and human review |
+| [Evaluation and release](docs/assurance.md) | Test design, deployment and incident procedures |
+| [Developer handoff](AGENTS.md) | Rules for an authorised implementer working one ticket at a time |
+| [Security](SECURITY.md) | Disclosure and data handling |
+
+© 2026 Tarun Agarwal. Proprietary portfolio display. [All rights reserved](LICENSE). No additional reuse licence is granted. Please do not submit contributions or confidential information.

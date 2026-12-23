@@ -1,0 +1,90 @@
+[
+  {
+    "id": "D1",
+    "title": "Approve Singapore pilot",
+    "reason": "Only synthetic records on the named hosting provider.",
+    "source": "MINUTES-D1",
+    "tenant": "demo",
+    "group": "commercial",
+    "effective": "2026-01-10",
+    "review": "2027-01-01",
+    "depends_on": [],
+    "supersedes": null
+  },
+  {
+    "id": "D2",
+    "title": "Accept UK customer exception",
+    "reason": "Approval relies on the Singapore pilot controls.",
+    "source": "MINUTES-D2",
+    "tenant": "demo",
+    "group": "commercial",
+    "effective": "2026-02-01",
+    "review": "2027-01-01",
+    "depends_on": [
+      "D1"
+    ],
+    "supersedes": null
+  },
+  {
+    "id": "D3",
+    "title": "Permit Mumbai support rota",
+    "reason": "Remote support limited to this customer exception.",
+    "source": "MINUTES-D3",
+    "tenant": "demo",
+    "group": "commercial",
+    "effective": "2026-03-01",
+    "review": "2027-01-01",
+    "depends_on": [
+      "D2"
+    ],
+    "supersedes": null
+  },
+  {
+    "id": "D4",
+    "title": "Replace Singapore pilot approval",
+    "reason": "Provider changed. Require fresh sign-off for linked uses.",
+    "source": "MINUTES-D4",
+    "tenant": "demo",
+    "group": "commercial",
+    "effective": "2026-04-01",
+    "review": "2027-01-01",
+    "depends_on": [],
+    "supersedes": "D1"
+  },
+  {
+    "id": "D5",
+    "title": "Independent renewal",
+    "reason": "Separate São Paulo reseller on a different system.",
+    "source": "MINUTES-D5",
+    "tenant": "demo",
+    "group": "commercial",
+    "effective": "2026-02-10",
+    "review": "2027-01-01",
+    "depends_on": [],
+    "supersedes": null
+  },
+  {
+    "id": "D6",
+    "title": "Pilot dispute",
+    "reason": "Restricted advice.",
+    "source": "MINUTES-D6",
+    "tenant": "demo",
+    "group": "disputes",
+    "effective": "2026-01-11",
+    "review": "2027-01-01",
+    "depends_on": [],
+    "supersedes": null
+  },
+  {
+    "id": "D7",
+    "title": "Pilot audit",
+    "reason": "Other organisation.",
+    "source": "MINUTES-D7",
+    "tenant": "other",
+    "group": "commercial",
+    "effective": "2026-01-11",
+    "review": "2027-01-01",
+    "depends_on": [],
+    "supersedes": null
+  }
+]

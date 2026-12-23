@@ -1,0 +1,70 @@
+# Building CodeCounsel Memory
+
+**Goal** · A newly assigned lawyer can reconstruct one business decision, distinguish a one-off exception from policy, inspect the exact evidence, identify changed assumptions and route any doubt to its accountable reviewer. A user outside the matter cannot tell that the decision exists.
+
+**First buyer hypothesis** · A commercial legal team that regularly hands complex customer agreements between offices. Test the hypothesis on negotiated exceptions before expanding to investigations, board records or disputes. The first usable service is manual. It must remain usable with every connector and model disabled.
+
+## Progress and execution order
+
+Only G0 has executable behaviour in this revision. The order below resolves dependencies across the two manuals. Within a row proceed left to right. Keep features off outside synthetic environments until the final review. Record completed ticket IDs and evidence here as work lands.
+
+| Goal | Ordered tickets | Evidence required to close | Status |
+|---|---|---|---|
+| G0 Reconstruct a change | Core, CLI, cases | Offline baseline and D1 impact walkthrough | Implemented |
+| G1 Establish a private workspace | B01, B02, P01 | Clean service build, authenticated empty workspace, isolation checks | Next |
+| G2 Capture a reason | B03, B04, P02, P03 | Two citations on one draft, blocked wrong-source link | Planned |
+| G3 Publish safely | B05, P04 | Independent review, stale-write conflict, preserved predecessor | Planned |
+| G4 Recover and reassess | B06, B07, P05, P06 | Revoked access, historical replay and transitive impact | Planned |
+| G5 Govern and import | B08, X01, B09, P07, P09 | Hold, deletion rehearsal, fake import and revocation | Planned |
+| G6 Optional assistance | X02, P08 | Bounded, attributable suggestions with human decisions | Optional |
+| G7 Qualify a release | B10, P10 | Signed scope, restore rehearsal, evaluation and rollback evidence | Planned |
+
+B01–B10 are specified in [service orders](docs/backend.md). P01–P10 are specified in [product orders](docs/product.md). X01 and X02 below fill the contract gaps before dependent interfaces are built. [Evaluation and release](docs/assurance.md) applies throughout. For a manual pilot still build the offline fake import so P09 can be tested. Disable import routes and omit G6. Maintain a list of omitted paths and prove they cannot be reached. No live connector is required to complete the manual pilot.
+
+## Start the next change
+
+Give an authorised coding agent this assignment.
+
+> Implement B01 only. Read AGENTS.md and the shared backend conventions. Create the isolated service skeleton, locked environment, health checks, migration harness, offline API snapshot and verification command. Cover missing settings, unauthorised database role, stale schema and connectivity failure. Preserve the offline demonstration unchanged. Do not add decision routes or a sign-in bypass. Report each check separately and leave B02 open.
+
+Break B01 into three commits. First prove that a clean environment can resolve the lock and start an isolated database. Next prove the process can be alive while readiness returns 503 without leaking configuration. Finally check the migration path and API generation twice from clean state. Until B02 creates a protected table, verify row security with a temporary protected probe table under the runtime role and an explicit manifest. An empty manifest cannot establish readiness for operational traffic.
+
+## Module ownership and contract precedence
+
+| Path | Owner and boundary |
+|---|---|
+| memory/, examples/, tests/, evals/ | G0 reference. No network, identity provider, database or external document reads |
+| services/api/ | B01 onward. Sole authority for identity, transactions, access checks and status |
+| services/api/contracts/ | Generated OpenAPI and reviewed example pairs. X01 and X02 add contract tests here |
+| apps/web/ | P01 onward. Use generated types. Never recompute grants or applicability |
+| services/api/src/ccmemory/workers/ | B09 and X02. Separate processes, independent credentials, same service policies |
+| evals/service/ | G2 onward. Versioned synthetic corpus, expected results and per-case evidence |
+| ops/ | B10. Deployment manifests, backup drills and runbooks with no credentials |
+
+Create directories with their first working file. Where the projection and service differ, backend service rules govern the API. Product orders govern the user journey. Resolve a conflict by adding a failing boundary test and agreeing the contract before coding both sides. A new field requires the migration, response filtering, permission test, retention treatment and generated client in the same change set.
+
+## Reference semantics and deliberate differences
+
+G0 dates are inclusive calendar days. All linked rows must be earlier and in the same simulated scope. Compute replacement membership over visible effective records first, then visit in ascending date and ID order. Superseded takes priority over review due. A dependent of any non-current record requires review, even if the replacement itself is current. A replacement never silently rebinds its predecessor's dependants. Search filters after projection so a narrow query cannot erase context. Impact follows reliance edges only. Unknown and hidden seeds return the same empty list.
+
+The demo shows history as effective on a date using the entire bundled ledger. It cannot reconstruct what a person knew before a later correction was recorded. The service must distinguish effective time, recorded time and current access. Its default search returns current records only. Preserve separate version, publication and applicability fields. Map demo D1 to a prior published version and D4 to its successor in service parity tests. Do not import the demo JSON into a customer account. D1–D5 in the product manual are independent aliases in another corpus. Prefix test IDs with demo/ or arbor/ to prevent collisions.
+
+## X01 · Governance contract after B08
+
+Implement under governance/ with separate routes, service and repository. Extend the B08 controls before implementing P09. Use its approved schedule, tenant and matter checks. Add a permission matrix fixture with two custodians, one reader and a revoked custodian. All paths below inherit /v1 and the backend preconditions.
+
+1. POST /governance/proposals accepts matter_id, action (hold, release_hold, dispose or export), reason, a bounded list of object IDs and optional prior_hold_id. Validate action-specific fields and scope. Resolve all copies server-side. A hold takes effect immediately. For other actions return a pending proposal containing only id, revision, action, state and manifest digest. Store the encrypted manifest and initiating principal separately. Reject mixed scopes atomically.
+2. POST /governance/proposals/{id}/approve binds the digest and revision to a distinct authorised custodian. Recompute the manifest under lock. A changed manifest requires a new proposal. Enqueue after recording approval in the same transaction. Recheck the hold and permission before each step. Stop on any inconsistency, preserve progress and require reconciliation. An export never bypasses content permissions.
+3. GET /governance/proposals/{id} exposes permitted state only. POST /governance/audit/search is read-only, exempt from write headers and restricted to auditors. Accept matter_id, start, end and cursor. Return approved event metadata without document text. Test timing of hold arrival between approval and work, unauthorised read, retry, export expiry and denial after revocation. Roll back by pausing jobs and disabling new requests while keeping active holds enforced.
+
+## X02 · Suggestion contract after G5
+
+Add suggestions/ and a separate worker behind a disabled setting. POST /suggestions accepts matter_id, evidence_ids (1–8 unique authorised immutable segments) and language. Return 202 with job ID. Bind to the actor, region, current access epoch, source digests and configured model version. Store only validated candidates with an expiry under the approved schedule. GET /suggestions/{id} rechecks every input. Remove stale candidates from view and audit the reason privately.
+
+Each candidate has kind (question, fact, rationale or outcome), text (1–2000 characters), language, uncertain (strict boolean) and citations (1–4 segment IDs with exact spans). Limit one response to 12 claims. Validate Unicode code point offsets against the same unmodified segment, half-open intervals, and exact substring equality. A quote confirms text, not inference. Mark reasoning for explicit human review. Reject the entire invalid response. Never turn provider error text into a suggestion.
+
+POST /suggestions/{id}/reviews records the candidate index, disposition (accept, edit, dismiss) and edited text only for edits. Require the job revision. Retain attribution when transferring accepted fields to a B04 draft through its normal validation. No automatic publication. Test invented segments, changed access, prompt instructions, failed provider, late completion and editing unsupported rationale. Rollback cancels open jobs and hides suggestions while preserving the approved record.
+
+## First customer experiment
+
+Run paired handovers using fictional packets with 6–10 corporate lawyers. Counterbalance ordinary folder review and the prototype with equivalent cases. Ask the incoming lawyer to identify scope, quote supporting evidence, state whether reliance remains appropriate and assign follow-up. Record time, incorrect reliance, unnecessary escalation, missed evidence and confidence separately. No live client information. Advance to a limited evaluation only if median time falls by at least 25%, no participant treats a known withdrawn decision as current and at least two teams request another trial. These are proposed decision thresholds. Inspect poor results by task and language before adding automation.

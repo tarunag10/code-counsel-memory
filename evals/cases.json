@@ -1,0 +1,12 @@
+[
+  ["Before first decision", "2026-01-09", [], {}],
+  ["Original approval", "2026-01-10", [], {"D1":"current"}],
+  ["Prior state", "2026-03-31", ["--impact","D1"], {"D2":"current","D3":"current"}],
+  ["Replacement", "2026-04-01", [], {"D1":"superseded","D2":"review_required","D3":"review_required","D4":"current","D5":"current"}],
+  ["Cascade", "2026-04-01", ["--impact","D1"], {"D2":"review_required","D3":"review_required"}],
+  ["Hidden seed", "2026-05-01", ["--impact","D6"], {}],
+  ["No restricted matches", "2026-05-01", ["--search","dispute"], {}],
+  ["Other organisation", "2026-05-01", ["--search","audit"], {}],
+  ["Casefold", "2026-05-01", ["--search","SÃO PAULO"], {"D5":"current"}],
+  ["Review boundary", "2027-01-01", ["--search","renewal"], {"D5":"review_required"}]
+]
