@@ -92,13 +92,13 @@ def finish(data, key, lease, now, file, *, actor, roles, owners, today):
                 body = dict(source_version=str(file.revision), digest=file.digest,
                             locator="entire-text", quote=quote)
                 if src:
-                    src.update(state="available", readers=sorted(file.readers),
+                    src.update(state="available", readers=sorted(file.readers), fresh_until=int(m.now.timestamp())+300,
                                visibility="allowlist")
                     item = m.capture("add_evidence", dict(body, id=src["id"]), src["revision"], provider=True)
                 else:
                     item = m.capture("evidence", dict(body, label="Synthetic import"), None)
                     src = m.sources[item["source_id"]]
-                    src.update(visibility="allowlist", readers=sorted(file.readers), provider=True)
+                    src.update(visibility="allowlist", readers=sorted(file.readers), provider=True, fresh_until=int(m.now.timestamp())+300)
                 m.evidence[item["id"]]["provenance"] = "synthetic_provider"
                 work["external_files"][j["external"]] = dict(
                     source=src["id"], revision=file.revision)

@@ -44,5 +44,7 @@ jobs:
           .venv/bin/python -m pip check
       - run: |
           psql "$ADMIN_URL" -v ON_ERROR_STOP=1 -f schema.sql
+          psql "$ADMIN_URL" -v ON_ERROR_STOP=1 -f migrations/rehearse.sql
           psql "$ADMIN_URL" -v ON_ERROR_STOP=1 -c "ALTER ROLE ccm_runtime PASSWORD 'ci_runtime'"
       - run: .venv/bin/python -m unittest discover -v
+      - run: .venv/bin/python ops_drill.py

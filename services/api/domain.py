@@ -8,6 +8,7 @@ from copy import deepcopy
 from datetime import UTC, date, datetime
 import re
 import unicodedata
+import retrieval
 from uuid import UUID, uuid4
 
 READ_ACTIONS = frozenset({"get_evidence", "impact", "queue", "detail", "history", "search"})
@@ -100,6 +101,8 @@ class Matter:
         require(name in self.roles, 403)
 
     def can_read(self, source):
+        if source and source.get("provider") and source.get("fresh_until", 0) <= self.now.timestamp():
+            return False
         return source and source["state"] in ("available", "retired") and (
             source["visibility"] == "matter" or
             source["visibility"] == "allowlist" and self.actor in source["readers"])
@@ -488,7 +491,9 @@ class Matter:
             mode = "queue"
             query = ""
         else:
-            fields(b, "query", "mode jurisdiction language known_at")
+            fields(b, "query", "mode jurisdiction language known_at retrieval")
+            strategy = b.get("retrieval", "literal")
+            require(strategy in ("literal", "hybrid"))
             mode = b.get("mode", "current")
             require(mode in ("current", "history", "review_required"))
             query = text(b["query"], 256).strip().casefold()
@@ -529,6 +534,8 @@ class Matter:
                 if mode != "history" and mode != applicable:
                     continue
                 count = sum(v[k].casefold().count(query) for k in ("question", "outcome", "rationale"))
+                if strategy == "hybrid":
+                    count = retrieval.rank(query, v["question"], v["outcome"], v["rationale"])
                 if query in (key, v["decision_id"]):
                     count += 100000
                 if not count:

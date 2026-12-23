@@ -2,6 +2,7 @@
 from dataclasses import asdict, replace
 import json
 
+import extraction
 import domain as d
 import suggestions as s
 from protocol import digest
@@ -59,12 +60,13 @@ def quotes(m, jobs, action, b, revision, tenant, matter, epoch):
     m.role("editor")
     now = int(m.now.timestamp())
     if action == "quote_job":
-        d.fields(b, "evidence_ids language")
+        d.fields(b, "evidence_ids language", "strategy")
+        d.require(b.get("strategy","literal") in ("literal","minutes"))
         d.require(b["language"] in d.LANGUAGES)
         ids = [d.uid(i) for i in d.array(b["evidence_ids"], 1)]
         d.require(len(set(ids)) == len(ids) <= 8)
         job = dict(id=d.fresh(), actor=m.actor, ids=ids, language=b["language"],
-                   created=now, expires=now+900, revision=1, reviews=[])
+                   strategy=b.get("strategy","literal"), created=now, expires=now+900, revision=1, reviews=[])
     else:
         d.fields(b, "id" if action == "quotes" else "id index disposition", "text" if action == "review_quote" else "")
         job = jobs.get(d.uid(b["id"]))
@@ -73,7 +75,8 @@ def quotes(m, jobs, action, b, revision, tenant, matter, epoch):
     evidence = [m.citation(i) for i in job["ids"]]
     segments = tuple(s.Segment(e["id"], str(m.sources[e["source_id"]]["revision"]),
                                e["quote"]) for e in evidence)
-    ctx = s.Context(tenant, matter, m.actor, "offline", "literal-v1", epoch, segments, now)
+    model = "minutes-v1" if job.get("strategy") == "minutes" else "literal-v1"
+    ctx = s.Context(tenant, matter, m.actor, "offline", model, epoch, segments, now)
     candidate = s.start(ctx, tuple(job["ids"]), job["language"], expires=job["expires"])
     fingerprint = digest(candidate.binding)
     d.require(job["created"] <= now and job.get("binding", fingerprint) == fingerprint, 409)
@@ -81,7 +84,11 @@ def quotes(m, jobs, action, b, revision, tenant, matter, epoch):
     claims = [dict(kind="fact", text=seg.text, language=job["language"], uncertain=True,
                    citations=[dict(segment_id=seg.id, start=0, end=len(seg.text), quote=seg.text)])
               for seg in segments]
-    candidate = s.complete(candidate, ctx, json.dumps({"claims":claims}, ensure_ascii=False).encode())
+    if model == "minutes-v1":
+        candidate = extraction.extract(candidate, lambda:ctx, extraction.labelled_minutes,
+                                       {("offline","minutes-v1")})
+    else:
+        candidate = s.complete(candidate, ctx, json.dumps({"claims":claims}, ensure_ascii=False).encode())
     if action == "quote_job":
         job["binding"] = fingerprint
         jobs[job["id"]] = job

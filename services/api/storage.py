@@ -1,8 +1,9 @@
 """PostgreSQL snapshot adapter for synthetic, matter-wide access.
 
 The application authenticates identity before entry. Do not expose the database
-role to clients. The JSON boundary has no document-level access controls.
+role to clients. RLS protects excerpts. The domain controls derived content in snapshots.
 """
+import time
 import psycopg
 from uuid import uuid4
 import domain
@@ -16,14 +17,14 @@ def _check(db):
         SELECT current_user='ccm_runtime' AND session_user=current_user
           AND NOT (r.rolsuper OR r.rolbypassrls OR r.rolcreaterole OR r.rolcreatedb)
           AND current_setting('row_security')='on'
-          AND obj_description('ccm'::regnamespace,'pg_namespace')='ccm-001'
-          AND (SELECT count(*)=7 AND bool_and(c.relrowsecurity AND c.relforcerowsecurity
+          AND obj_description('ccm'::regnamespace,'pg_namespace')='ccm-002'
+          AND (SELECT count(*)=8 AND bool_and(c.relrowsecurity AND c.relforcerowsecurity
                   AND c.relowner<>r.oid AND row_security_active(c.oid)
                   AND NOT has_table_privilege(c.oid,'UPDATE,DELETE,TRUNCATE')
                   AND EXISTS (SELECT FROM pg_policy p WHERE p.polrelid=c.oid))
                FROM pg_class c WHERE c.relnamespace='ccm'::regnamespace
                  AND c.relname IN ('tenants','members','matters','grants',
-                                   'receipts','snapshots','audit') AND c.relkind='r')
+                                   'receipts','snapshots','audit','source_payloads') AND c.relkind='r')
         FROM pg_roles r WHERE r.rolname=current_user
     """).fetchone()
     if not valid or not valid[0]:
@@ -37,6 +38,80 @@ def ready(dsn: str) -> bool:
         return True
     except (psycopg.Error, Error):
         return False
+
+
+def _fresh(source, now):
+    if "provider" not in source:
+        return True
+    return (source["provider"] is True and type(source.get("fresh_until")) is int
+            and source["fresh_until"] > now)
+
+
+def _hydrate(db, tenant, matter, actor, data):
+    """Require agreement between DB source RLS and the domain ACL."""
+    sources = data.get("sources", {})
+    evidence = data.get("evidence", {})
+    now = time.time()
+    allowed = {sid for sid, src in sources.items()
+               if _fresh(src, now) and src["state"] in ("available", "retired") and
+               (src["visibility"] == "matter" or
+                src["visibility"] == "allowlist" and actor in src["readers"])}
+    expected = {eid for eid, item in evidence.items() if item["source_id"] in allowed}
+    for eid, sid, label, locator, quote in db.execute("""
+        SELECT evidence_id::text,source_id::text,label,locator,excerpt
+        FROM ccm.source_payloads WHERE tenant_id=%s AND matter_id=%s
+    """, (tenant, matter)):
+        if eid not in expected or sid != evidence[eid]["source_id"]:
+            raise Error(503)
+        expected.remove(eid)
+        if sources[sid].setdefault("label", label) != label:
+            raise Error(503)
+        evidence[eid].update(locator=locator, quote=quote)
+    if expected:
+        raise Error(503)
+    # The synthetic provider always uses this fixed label when restoring access.
+    for src in sources.values():
+        if src.get("provider"):
+            src.setdefault("label", "Synthetic import")
+    return set(evidence)
+
+
+def _detach(data, previous):
+    sources = data.get("sources", {})
+    evidence = data.get("evidence", {})
+    if not previous.issubset(evidence):
+        raise Error(503)
+    payloads = []
+    for eid, item in evidence.items():
+        sid = item["source_id"]
+        if eid not in previous:
+            payloads.append((eid, sid, sources[sid]["label"], item["locator"], item["quote"]))
+        item.pop("locator", None)
+        item.pop("quote", None)
+    for source in sources.values():
+        source.pop("label", None)
+    return payloads
+
+
+def _receipt(result):
+    if "source_id" in result and "quote" in result:
+        return {k:v for k,v in result.items() if k not in ("locator", "quote", "label")}
+    return result
+
+
+def _restore_result(result, data):
+    # A previously valid write receipt may outlive provider visibility, even
+    # without a revision or access epoch change. Refuse stale replays wholesale.
+    now = time.time()
+    if any(not _fresh(src, now) for src in data.get("sources", {}).values()):
+        raise Error(409)
+    if "source_id" in result and "id" in result:
+        evidence = data["evidence"].get(result["id"])
+        if not evidence or "quote" not in evidence or evidence["source_id"] != result["source_id"]:
+            raise Error(409)
+        return dict(result, locator=evidence["locator"], quote=evidence["quote"],
+                    label=data["sources"][evidence["source_id"]]["label"])
+    return result
 
 
 def _audit(db, tenant, actor, matter, revision, action, request_id, operation, status=200):
@@ -130,6 +205,7 @@ def _transaction(dsn, tenant, issuer, subject, matter, key, command_hash, callba
                 SELECT revision,data FROM ccm.snapshots WHERE tenant_id=%s AND matter_id=%s
                 ORDER BY revision DESC LIMIT 1
             """, (tenant, matter)).fetchone() or (0, {})
+            previous = _hydrate(db, tenant, matter, actor, data)
             if key:
                 receipt = db.execute("""
                     SELECT matter_id::text,revision,access_epoch,local_day,command_hash,result
@@ -139,19 +215,24 @@ def _transaction(dsn, tenant, issuer, subject, matter, key, command_hash, callba
                     if receipt[:5] != (matter, revision, epoch, today, command_hash):
                         raise Error(409)
                     _audit(db, tenant, actor, matter, revision, "replay", request_id, operation)
-                    return receipt[5]
+                    return _restore_result(receipt[5], data)
 
             owners = {str(row[0]) for row in db.execute("SELECT * FROM ccm.owners(%s)", (matter,))}
             result = callback(data, actor, roles, owners, today, f"{epoch}:{revision}:{today}")
             if key:
                 revision += 1
+                payloads = _detach(data, previous)
                 db.execute("""INSERT INTO ccm.snapshots(tenant_id,matter_id,revision,data)
                               VALUES (%s,%s,%s,%s)""", (tenant, matter, revision, Jsonb(data)))
+                for payload in payloads:
+                    db.execute("""INSERT INTO ccm.source_payloads
+                                  (tenant_id,matter_id,evidence_id,source_id,label,locator,excerpt)
+                                  VALUES (%s,%s,%s,%s,%s,%s,%s)""", (tenant, matter, *payload))
                 db.execute("""INSERT INTO ccm.receipts
                               (tenant_id,member_id,request_key,matter_id,revision,access_epoch,
                                local_day,command_hash,result)
                               VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s)""",
-                           (tenant, actor, key, matter, revision, epoch, today, command_hash, Jsonb(result)))
+                           (tenant, actor, key, matter, revision, epoch, today, command_hash, Jsonb(_receipt(result))))
             _audit(db, tenant, actor, matter, revision, "write" if key else "read", request_id, operation)
             return result
     except psycopg.Error:
