@@ -11,6 +11,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from starlette.concurrency import run_in_threadpool
 
+import controls
 import domain
 import storage
 from protocol import Error, digest, identifier, paginate, parse
@@ -24,10 +25,10 @@ class Tenant:
     public_key: bytes
 
 
-CREATE = {"draft", "evidence", "dependency"}
-UPDATE = {"add_evidence", "source", "revise", "submit", "approve", "reject", "withdraw", "change"}
-READ = {"search", "impact", "history", "queue", "detail", "get_evidence"}
-LISTS = {"search", "impact", "history", "queue"}
+CREATE = controls.CREATES | {"draft", "evidence", "dependency"}
+UPDATE = controls.UPDATES | {"add_evidence", "source", "revise", "submit", "approve", "reject", "withdraw", "change"}
+READ = controls.READS | {"search", "impact", "history", "queue", "detail", "get_evidence"}
+LISTS = {"holds", "search", "impact", "history", "queue"}
 
 
 def one(request, name):
@@ -145,7 +146,11 @@ def create_app(dsn, tenants, secret):
         command = digest(["POST", matter, action, body, revision])
 
         def perform(data, actor, roles, owners, today, context):
-            result = domain.execute(data, actor, roles, owners, today, action, body, revision)
+            args = data, actor, roles, owners, today, action, body, revision
+            if action in controls.CREATES | controls.UPDATES | controls.READS:
+                result = controls.execute(*args, cfg.tenant, matter, context)
+            else:
+                result = domain.execute(*args)
             if action in LISTS and "items" in result:
                 binding = [cfg.tenant, actor, command, context, today.isoformat()]
                 return paginate(result, secret, binding, limit, cursor)

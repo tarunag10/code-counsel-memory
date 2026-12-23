@@ -95,3 +95,28 @@ class Service(unittest.TestCase):
               {"id":item["source_id"], "source_version":"two", "digest":"b"*64}, etag='"1"')
         self.assertEqual(search("current"), [])
         self.assertEqual(search("review_required")[0]["decision_id"], d["id"])
+
+    def test_hold_replay_and_dual_control(self):
+        import psycopg
+        with psycopg.connect(os.environ["ADMIN_URL"]) as db:
+            db.execute("""INSERT INTO ccm.grants(tenant_id,matter_id,member_id,role)
+                          SELECT tenant_id,matter_id,member_id,'custodian' FROM ccm.grants
+                          WHERE matter_id=%s AND role IN ('editor','reviewer')""", (self.matter,))
+
+        def post(action, body, user="author", revision=None):
+            headers = self.auth(user) | {"Idempotency-Key":str(uuid4())}
+            if revision:
+                headers["If-Match"] = f'"{revision}"'
+            return self.client.post(self.path+action, headers=headers, json=body)
+        held = post("hold", {"reason":"Investigation"})
+        self.assertEqual(held.status_code, 201)
+        body = {"id":held.json()["id"], "reason":"Closed"}
+        proposal = post("request_release", body, revision=1)
+        self.assertEqual(proposal.status_code, 200)
+        body.update(request_id=proposal.json()["request_id"])
+        self.assertEqual(post("release", body, revision=2).status_code, 403)
+        self.assertEqual(post("release", body, "reviewer", 2).status_code, 200)
+        self.assertEqual(post("release", body, "reviewer", 2).status_code, 412)
+        result = self.client.post(self.path+"holds", headers=self.auth("reader"), json={})
+        self.assertEqual(result.status_code, 403)
+        self.assertNotIn("Investigation", result.text)

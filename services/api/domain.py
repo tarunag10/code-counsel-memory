@@ -112,7 +112,7 @@ class Matter:
             require(src["state"] == "available" and item["source_version"] == src["latest"], 409)
         return item
 
-    def capture(self, action, b, rev):
+    def capture(self, action, b, rev, *, provider=False):
         if action == "get_evidence":
             fields(b, "id")
             item = self.citation(b["id"], False)
@@ -122,7 +122,7 @@ class Matter:
             fields(b, "id state visibility readers")
             self.role("custodian")
             src = self.sources.get(uid(b["id"]))
-            require(src, 404)
+            require(src and not src.get("provider"), 404)
             match(src, rev)
             readers = [uid(r) for r in array(b["readers"])]
             require(len(set(readers)) == len(readers) and set(readers) <= self.owners)
@@ -146,7 +146,7 @@ class Matter:
             self.sources[src["id"]] = src
         else:
             src = self.sources.get(uid(b["id"]))
-            require(self.can_read(src), 404)
+            require(self.can_read(src) and (provider or not src.get("provider")), 404)
             match(src, rev)
             require(src["state"] == "available", 409)
             for item in self.evidence.values():
@@ -182,7 +182,11 @@ class Matter:
                     continue
                 if dep["revision"] != binding["observed_revision"]:
                     self.stale.add(key)
-                evidence.extend(c["evidence_id"] for c in dep["changes"])
+                for previous in dep["changes"][:-1]:
+                    source = self.evidence.get(previous["evidence_id"])
+                    if not source or not self.can_read(self.sources.get(source["source_id"])):
+                        self.hidden.add(key)
+                evidence.extend(c["evidence_id"] for c in dep["changes"][-1:])
                 if dep["kind"] == "decision":
                     target = self.decisions.get(dep["target_id"], {})
                     pinned = binding.get("pinned")
@@ -201,6 +205,19 @@ class Matter:
                     self.hidden.add(key)
                 elif src["state"] != "available" or src["latest"] != item["source_version"]:
                     self.stale.add(key)
+        # Valid commands cannot create cycles. Reject reliance on a legacy
+        # cycle (or missing endpoint) and on every node reached from it.
+        incoming = dict.fromkeys(self.versions, 0)
+        for children in reverse.values():
+            for child in children:
+                incoming[child] += 1
+        roots = deque(k for k, n in incoming.items() if not n)
+        while roots:
+            for child in reverse[roots.popleft()]:
+                incoming[child] -= 1
+                if not incoming[child]:
+                    roots.append(child)
+        self.stale.update(k for k, n in incoming.items() if n)
         for task in self.tasks.values():
             if not task.get("closed_at"):
                 self.stale.add(task["version_id"])
@@ -265,7 +282,7 @@ class Matter:
                 link["pinned"] = self.decisions[target]["published"]
                 require(link["pinned"] not in self.stale, 409)
                 self.no_cycle(decision_id, target)
-            for change in dep["changes"]:
+            for change in dep["changes"][-1:]:
                 self.citation(change["evidence_id"])
 
     def no_cycle(self, decision_id, start):
@@ -527,6 +544,7 @@ def execute(data: dict, actor: str, roles: set[str], owners: set[str], today: da
             action: str, body: dict, revision: int | None) -> dict:
     """Commit locally only on success. Callers must commit storage and audit together."""
     require(roles and roles <= {"reader", "editor", "reviewer", "custodian"}, 404)
+    require(actor in owners, 404)
     require(type(body) is dict)
     snapshot = deepcopy(data)
     matter = Matter(snapshot, actor, roles, owners, today)

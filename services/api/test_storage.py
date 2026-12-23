@@ -141,3 +141,42 @@ class StorageTests(unittest.TestCase):
                                    (self.tenant,)).fetchone()[0]
                 self.assertEqual(total, 0)
         self.assertEqual(self.call(key), {"count": 1})
+
+    def test_approval_race(self):
+        from threading import Barrier
+        from datetime import timedelta
+        import domain
+
+        def command(action, body, revision=None, sub="author"):
+            def apply(data, actor, roles, owners, today, context):
+                payload = body(today) if callable(body) else body
+                return domain.execute(data, actor, roles, owners, today, action, payload, revision)
+            return self.call(str(uuid4()), apply, subject=sub)
+
+        e = command("evidence", dict(label="Pilot", locator="p1", source_version="1",
+                                     digest="a"*64, quote="Pilot only"))
+        draft = command("draft", lambda today: dict(
+            question="Pilot?", outcome="Yes", rationale="Limited", assumptions=["Fictional"],
+            alternatives=[], jurisdictions=["GB"], language="en", owner_id=self.actor,
+            effective_on=str(today-timedelta(days=1)), review_on=str(today+timedelta(days=10)),
+            dependencies=[], citations=[dict(evidence_id=e["id"], supports=k, explanation="Minutes")
+                                        for k in ("outcome", "rationale")]))
+        transition = dict(id=draft["id"], version_id=draft["version_id"], reason="Review")
+        command("submit", transition, 1)
+        barrier = Barrier(2)
+
+        def compete(action):
+            barrier.wait(timeout=5)
+            try:
+                return command(action, transition, 2, "reviewer")["state"]
+            except domain.Error as exc:
+                return exc.status
+
+        with ThreadPoolExecutor(2) as pool:
+            outcomes = list(pool.map(compete, ["approve", "reject"]))
+        self.assertEqual(len([v for v in outcomes if v in ("approved", "rejected")]), 1)
+        self.assertTrue(412 in outcomes or 404 in outcomes)
+        with psycopg.connect(self.admin) as db:
+            row = db.execute("""SELECT data FROM ccm.snapshots WHERE tenant_id=%s
+                              ORDER BY revision DESC LIMIT 1""", (self.tenant,)).fetchone()[0]
+        self.assertEqual(len(row["versions"][draft["version_id"]]["events"]), 3)
