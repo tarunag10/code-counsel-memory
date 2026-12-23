@@ -120,3 +120,26 @@ class Service(unittest.TestCase):
         result = self.client.post(self.path+"holds", headers=self.auth("reader"), json={})
         self.assertEqual(result.status_code, 403)
         self.assertNotIn("Investigation", result.text)
+
+    def test_quote_job_and_source_revocation(self):
+        def post(action, payload, revision=None):
+            headers = self.auth()
+            if action not in {"quotes", "search"}:
+                headers["Idempotency-Key"] = str(uuid4())
+            if revision:
+                headers["If-Match"] = f'"{revision}"'
+            return self.client.post(self.path+action, headers=headers, json=payload)
+        source = dict(label="Minutes", source_version="one", digest="a"*64,
+                      locator="p1", quote="  Trial limited to test data.  ")
+        item = post("evidence", source).json()
+        task = post("quote_job", dict(evidence_ids=[item["id"]], language="en")).json()
+        identity = dict(id=task["id"])
+        result = post("quotes", identity).json()
+        self.assertEqual(result["claims"][0]["text"], source["quote"])
+        self.assertEqual(post("review_quote", identity | dict(index=0, disposition="accept"),
+                              1).status_code, 200)
+        self.assertEqual(post("search", {"query":"Trial"}).json()["items"], [])
+        updated = dict(id=item["source_id"], source_version="two", locator="p2",
+                       digest="b"*64, quote="New terms")
+        self.assertEqual(post("add_evidence", updated, 1).status_code, 200)
+        self.assertEqual(post("quotes", identity).status_code, 409)

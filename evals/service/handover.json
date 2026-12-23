@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "examples": [
+    ["en","GB","Temporary pilot","Trial approved","Restricted to one supplier","Scope"],
+    ["hi","IN","अस्थायी परीक्षण","अनुमति दी गई","केवल एक आपूर्तिकर्ता","दायरा"],
+    ["ar","AE","تجربة مؤقتة","تمت الموافقة","لمورد واحد فقط","النطاق"],
+    ["pt-BR","BR","Exceção temporária","Aprovada","Um fornecedor apenas","Escopo"]
+  ],
+  "conditions": {
+    "unchanged": ["current","current","current"],
+    "before_due": ["current","current","current"],
+    "due": ["review_required","review_required","review_required"],
+    "owner_left": ["review_required","review_required","review_required"],
+    "source_retired": ["review_required","review_required","review_required"],
+    "source_revoked": ["hidden","hidden","hidden"],
+    "withdrawn": ["withdrawn","review_required","review_required"],
+    "policy_changed": ["review_required","review_required","review_required"]
+  }
+}

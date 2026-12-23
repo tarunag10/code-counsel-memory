@@ -40,14 +40,8 @@ jobs:
           persist-credentials: false
       - run: |
           python3.12 -m venv .venv
-          .venv/bin/python -m pip install --only-binary=:all: --report /tmp/ccm-install.json -r requirements.txt
+          .venv/bin/python -m pip install --only-binary=:all: --require-hashes -r requirements-linux-py312.lock
           .venv/bin/python -m pip check
-          .venv/bin/python - <<'PYTHON'
-          import json
-          for item in json.load(open("/tmp/ccm-install.json"))["install"]:
-              md = item["metadata"]
-              print("Resolved", md["name"], md["version"], item["download_info"]["archive_info"]["hashes"]["sha256"])
-          PYTHON
       - run: |
           psql "$ADMIN_URL" -v ON_ERROR_STOP=1 -f schema.sql
           psql "$ADMIN_URL" -v ON_ERROR_STOP=1 -c "ALTER ROLE ccm_runtime PASSWORD 'ci_runtime'"
