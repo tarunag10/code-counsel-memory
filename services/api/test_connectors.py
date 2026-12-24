@@ -39,3 +39,15 @@ class Connectors(TestCase):
         for now, doc in [(400,d),(99,d),(120,replace(d,principals=frozenset({"x","y"})))]:
             with self.assertRaises(Denied):
                 validate_source(doc, {"x":"a"}, now)
+
+    def test_checkpoint_waits_for_reconciliation(self):
+        from connectors import Change, apply_round
+        seen = []
+        class Scripted:
+            def sync(self, key, revision, checksum, fetch, *, removed):
+                seen.append(key)
+                return "revoked" if removed else "queued"
+        with self.assertRaises(Denied):
+            apply_round(Scripted(),[Change("late",False),Change("first",True)],
+                        "checkpoint",lambda _: (2,"a"*64), self.fail)
+        self.assertEqual(seen, ["first","late"])

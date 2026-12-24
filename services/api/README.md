@@ -7,7 +7,7 @@ This service exercises the difficult parts of a legal handover with fictional da
 From this directory with CPython 3.12, the following checks require no packages.
 
 ```sh
-python3.12 -m unittest test_protocol test_domain test_governance test_suggestions test_controls test_ingestion test_matrix -v
+python3.12 -m unittest test_protocol test_domain test_governance test_suggestions test_controls test_ingestion test_matrix test_retrieval test_connectors test_ops test_adjudication -v
 ```
 
 For integration, follow the [CI definition](../../.github/workflows/check.yml) in an isolated Linux x86-64 runner. Use a fresh PostgreSQL 16 cluster with database test_memory. Set ADMIN_URL and DATABASE_URL to separate disposable administrator and ccm_runtime connection strings. The bootstrap creates the restricted runtime account. Set its password on the temporary cluster after bootstrap, before running tests. Keep administrative credentials out of application processes. The seed function creates random synthetic tenants. Tests intentionally exercise denied operations. Destroy the disposable cluster after the run.
@@ -17,11 +17,14 @@ python3.12 -m venv .venv
 .venv/bin/python -m pip install --only-binary=:all: --require-hashes -r requirements-linux-py312.lock
 .venv/bin/python -m pip check
 psql "$ADMIN_URL" -v ON_ERROR_STOP=1 -f schema.sql
+psql "$ADMIN_URL" -v ON_ERROR_STOP=1 -f migrations/002_sources.sql
 # Provision the isolated runtime password as in CI before continuing.
 .venv/bin/python -m unittest discover -v
 ```
 
 requirements.txt records direct inputs. To refresh on the same platform use a fresh environment, pip install --only-binary=:all: --report report.json -r requirements.txt, review every package and wheel digest, then update the lock and rerun in another clean environment. Never commit installation reports or reuse these hashes for other platforms.
+
+See [migration 002](db.md), [operations drill](ops.md), [the web client](../../apps/web/README.md) and [integration boundaries](../../docs/priority-checkpoint.md). In CI rehearse.sql performs the upgrade with a seed in place of running 002 twice.
 
 ## Request contract
 
@@ -42,11 +45,11 @@ GET /health/live checks process availability. Keep GET /health/ready internal. I
 | dependency | kind, label and target_id only for a decision |
 | change | id of non-decision dependency, effective_on, summary, evidence_id |
 | impact | dependency_id. Preview excludes inaccessible branches |
-| search | query and optional mode, language, jurisdiction, known_at. Current by default. Historical state and today's applicability are separate |
+| search | query and optional retrieval (literal or hybrid), mode, language, jurisdiction, known_at. Current by default. Historical state and today's applicability are separate |
 | queue | Empty object. Includes visible pending and review-required items |
 | hold, holds | Reason for a new matter hold, empty object to list. Custodian only |
 | request_release, release | id and reason. Release also requires request_id and a different custodian. Changed access epoch invalidates the proposal |
-| quote_job | evidence_ids and language. Creates a private 15-minute literal quotation exercise |
+| quote_job | evidence_ids, language and optional strategy (literal or minutes). Private 15-minute exercise |
 | quotes, review_quote | id. Review adds index, disposition and text only on edit. No auto-drafting or approval |
 
 Writes require a fresh UUID Idempotency-Key. For a retry reuse the same key, body and precondition. Updates also need If-Match with the quoted decimal revision from the prior response. A stale revision returns 412, changed retries 409, missing preconditions 428. Read commands omit both headers. Search, queue, impact, holds and history take limit (1–100) and cursor. Signed cursors expire after five minutes and bind identity, query, local day, access epoch and snapshot revision. On conflict restart at page one. Do not retry rejected commands as new writes without reviewing the current state.
@@ -69,10 +72,10 @@ Use the returned evidence ID in separate outcome and rationale citations. Submit
 
 ## Boundaries to preserve
 
-* PostgreSQL enforces tenant, member and matter policies. Separate source, draft and derived permissions are evaluated in Python. The service database login must never be handed to clients. A compromised application process is outside this isolation model. Per-source database isolation remains necessary before real use.
+* PostgreSQL enforces tenant, member and matter policies. Source payloads also have database policies. Drafts and derived content are filtered in Python. The service database login must never be handed to clients. A compromised application process is outside this isolation model. Derived text still needs independent database isolation.
 * Append-only JSONB snapshots simplify rollback on command failure. The implementation serialises a tenant's requests and copies the matter on every mutation. It caps decisions at 1,000 per matter. Database growth, snapshot retention, migration, load and recovery qualification are open. Receipt replay requires the same local day, epoch and revision. No automatic purge exists.
 * Successful reads, writes and retries append an audit entry. Verified member denials inside storage use a separate transaction without guessed target IDs. Pre-authentication failures, pre-storage parsing failures and unauthorised identities are outside that sink. The audit status uses 200 for successful transactions including creations. An external immutable sink is outstanding.
 * Search uses Unicode case folding and substring matching. Known-at reconstructs recorded events under current visibility. It does not infer historical permissions or applicable law. Human-entered language and jurisdiction labels use a limited pilot list. The [matrix](../../evals/service/handover.json) runs 4 languages × 8 conditions × 4 roles, separately from the broader qualification programme.
 * The hold register records requests and releases. No disposal worker exists. The [manifest and suggestion simulations](governance.md) remain isolated from destructive actions. The connected quotation exercise rechecks source versions, access epoch, actor and expiry. It has no inference provider.
-* [Import logic](ingestion.py) is an internal simulation with monotonically increasing provider revisions, claims, lease expiry, retries, permission checks, revocation and quarantine. It requires a trusted caller to pass fresh metadata and serialize state. No network adapter, durable scheduler, parser sandbox or ACL freshness monitor is enabled. Never use this path to ingest customer documents.
+* [Import logic](ingestion.py) is an internal simulation with monotonically increasing provider revisions, claims, lease expiry, retries, permission checks, revocation and quarantine. It requires a trusted caller to pass fresh metadata and serialize state. The durable worker and Graph feed reader require explicit invocation. No live scheduler, provider ACL resolver or parser sandbox is enabled. Never use this path to ingest customer documents.
 * Rollback for this test build means stopping the test process, preserving the redacted failing check and recreating an empty isolated cluster at a reviewed revision. No migration or rollback of a real customer database is supported.

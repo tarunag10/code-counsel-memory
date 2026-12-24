@@ -6,6 +6,12 @@ A customer received an exception because a pilot used a particular hosting provi
 
 CodeCounsel Memory connects decisions to their reasons, source references and earlier decisions. Replacing a premise marks downstream decisions for a fresh review. The original record remains available to explain the history.
 
+## Try the fictional case
+
+[Offline demonstration](apps/web/CodeCounsel-Memory.html) · [Workspace guide](apps/web/README.md) · [Ten-priority checkpoint](docs/priority-checkpoint.md)
+
+For the maintainer walkthrough, download the HTML file from GitHub and open it in a browser. Review the supporting excerpt for order 42, switch matters or record a fictional decision. The portable edition makes no network requests and resets on refresh.
+
 ## A worked example
 
 On 31 March 2026 the first three decisions below were current. On 1 April the fourth became effective.
@@ -26,7 +32,7 @@ The offline Python demonstration performs historical search, date validation, su
 
 The [authenticated decision service](services/api/README.md) adds PostgreSQL matter isolation, source access checks, evidence versions, independent approvals, impact analysis, review queues, matter holds and human review of cited excerpts. [Follow a complete handover](services/api/test_app.py) or inspect the [multilingual evaluation](services/api/test_matrix.py).
 
-**Use synthetic data only.** The service is an integration build. It has no deployed web interface, live document connector, model provider or production clearance.
+**Use synthetic data only.** The service is an integration build. The browser workspace and database recovery drill are tested in CI. No live organisation, model provider or production deployment is configured.
 
 ## Maintainer walkthrough
 

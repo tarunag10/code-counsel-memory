@@ -1,5 +1,9 @@
 # Decision workspace
 
+[CodeCounsel-Memory.html](CodeCounsel-Memory.html) is a single-file offline build. Use Download raw file on GitHub and open the saved HTML locally. The build denies outbound connections. It contains only fictional data. Run `node portable.mjs` after edits. CI checks the committed file for drift and opens it directly in headless Chrome.
+
+The API serves the demo at /ui/index.html and the test client at /ui/workspace.html. No separate host is required.
+
 Two distinct entry points share the same accessible workspace. Both are for synthetic tests only.
 
 * **index.html** starts the isolated fictional Arbor demo. It makes no API requests. Select the first question, expand each supporting excerpt and record a review, or search the current decisions for “renewal”. Select Birch to test an empty matter. Refresh to discard the entire session.

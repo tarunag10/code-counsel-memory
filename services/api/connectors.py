@@ -110,3 +110,19 @@ class Graph:
                 return sorted(final.values(), key=lambda c: not c.deleted), self._url(page["@odata.deltaLink"])
             url = self._url(page["@odata.nextLink"])
         raise Denied("provider pagination limit")
+
+
+def apply_round(worker, changes, cursor, resolve_revision, fetch):
+    """Return checkpoint only after every event is reconciled.
+
+    The trusted revision resolver assigns durable monotone revisions for both
+    content and permission changes. Never use opaque vendor tags as integers.
+    A retry must map the same event to the same local revision.
+    """
+    for event in sorted(changes, key=lambda c: not c.deleted):
+        revision, checksum = resolve_revision(event)
+        state = worker.sync(event.external_id, revision, checksum, fetch, removed=event.deleted)
+        if not event.deleted and state in ("complete","expired"):
+            state = worker.refresh(event.external_id, revision, fetch)
+        check(state in ("fresh","revoked","superseded"))
+    return cursor

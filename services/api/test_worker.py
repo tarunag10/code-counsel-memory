@@ -27,3 +27,17 @@ class Durable(TestCase):
             raise TimeoutError()
         self.assertEqual(worker.sync("A",1,"a"*64,timeout), "queued")
         self.assertEqual(worker.sync("A",1,"a"*64,self.fail), "queued")
+
+    def test_refresh_rechecks_acl_and_cannot_reactivate_revocation(self):
+        tenant, issuer, subject, matter, actor = seed()
+        w = Worker(os.environ["DATABASE_URL"],tenant,issuer,subject,matter,"demo",{"u":actor})
+        raw = b"Draft consent"
+        def source(name):
+            return Source(1,raw,frozenset({"u"}),True,int(time.time()))
+        checksum = sha256(raw).hexdigest()
+        self.assertEqual(w.sync("x",1,checksum,source), "complete")
+        self.assertEqual(w.refresh("x",1,source), "fresh")
+        revoked = lambda name: Source(1,raw,frozenset(),True,int(time.time()))
+        self.assertEqual(w.refresh("x",1,revoked), "quarantined")
+        self.assertEqual(w.refresh("x",1,source), "quarantined")
+        self.assertEqual(w.sync("x",1,checksum,self.fail), "quarantined")

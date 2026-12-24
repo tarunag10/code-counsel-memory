@@ -6,7 +6,7 @@
 
 ## Progress and execution order
 
-G0 is complete. G1–G6 have executable components in the [service build](services/api/README.md). The statuses below are scoped to synthetic integration. Product screens and production release remain open. The order below resolves dependencies across the two manuals. Within a row proceed left to right. Keep features off outside synthetic environments until the final review. Record completed ticket IDs and evidence here as work lands.
+G0 is complete. G1–G6 have executable components in the [service build](services/api/README.md). The statuses below are scoped to synthetic integration. The [ten-priority checkpoint](docs/priority-checkpoint.md) records working screens, migration 002 and the remaining release gates. The order below resolves dependencies across the two manuals. Within a row proceed left to right. Keep features off outside synthetic environments until the final review. Record completed ticket IDs and evidence here as work lands.
 
 | Goal | Ordered tickets | Evidence required to close | Status |
 |---|---|---|---|
@@ -16,16 +16,14 @@ G0 is complete. G1–G6 have executable components in the [service build](servic
 | G3 Publish safely | B05, P04 | Independent review, stale-write conflict, preserved predecessor | Approval pilot |
 | G4 Recover and reassess | B06, B07, P05, P06 | Revoked access, historical replay and transitive impact | Search and impact pilot |
 | G5 Govern and import | B08, X01, B09, P07, P09 | Hold, deletion rehearsal, fake import and revocation | Hold register and offline imports |
-| G6 Optional assistance | X02, P08 | Bounded, attributable suggestions with human decisions | Literal quotes only |
-| G7 Qualify a release | B10, P10 | Signed scope, restore rehearsal, evaluation and rollback evidence | Planned |
+| G6 Optional assistance | X02, P08 | Bounded, attributable suggestions with human decisions | Labelled minutes and quotation review |
+| G7 Qualify a release | B10, P10 | Signed scope, restore rehearsal, evaluation and rollback evidence | CI benchmark and restore rehearsal |
 
 B01–B10 are specified in [service orders](docs/backend.md). P01–P10 are specified in [product orders](docs/product.md). X01 and X02 below fill the contract gaps before dependent interfaces are built. [Evaluation and release](docs/assurance.md) applies throughout. For a manual pilot still build the offline fake import so P09 can be tested. Disable import routes and omit G6. Maintain a list of omitted paths and prove they cannot be reached. No live connector is required to complete the manual pilot.
 
 ## Start the next change
 
-Start with B01 hardening. Keep the current integration tests green. Replace bootstrap-only schema setup with reviewed incremental migrations, add a generated typed contract and test restore from an earlier fixture. Then move per-source permissions into normalised protected tables in B02–B04. Run identical cases against both adapters and compare allowed fields as well as rejected operations. Do not replace the reference adapter until the cutover tests pass.
-
-The current pilot uses a command endpoint, pinned RSA public keys and tenant-serialised JSONB snapshots. The service README records deviations. Keep the planned production contract distinct. P01–P10 are outstanding. B08 still needs external audit delivery and enforceable retention. B09 still needs a durable worker. G7 requires load, disaster recovery and named release reviews.
+Continue B02–B04 hardening using the [next migration acceptance criteria](docs/priority-checkpoint.md). Migration 002 protects original payloads. Derived records still need independent database policies. The workspace currently implements selected manual flows in dependency-free ES modules. Typed API generation, remaining interface work, identity rollout and the complete production evaluation programme remain open.
 
 ## Module ownership and contract precedence
 
