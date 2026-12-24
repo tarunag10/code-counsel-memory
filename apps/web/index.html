@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>CodeCounsel Memory · Synthetic demo</title>
+<link rel="stylesheet" href="workspace.css">
+<a class="skip" href="#main">Skip to decisions</a>
+<header><strong>CodeCounsel / Memory</strong><em id="identity">Synthetic demo</em><button id="exit">Exit</button></header>
+<main id="main">
+  <section id="auth" hidden></section>
+  <div id="work" hidden>
+    <div class="bar">
+      <h1>Decisions</h1>
+      <label>Matter <select id="matter"></select></label>
+    </div>
+    <div class="bar"><span id="scope"></span>
+      <nav><button id="queue">Review queue</button><button id="capture">New decision</button></nav>
+    </div>
+    <form id="search" role="search" class="bar">
+      <input type="search" required aria-label="Search decisions" maxlength="256" placeholder="Search decisions, reasons and outcomes">
+      <label>Status <select id="mode"><option value="current">Current</option><option value="review_required">Recheck</option><option value="history">History</option></select></label>
+      <label id="hybrid" hidden><input type="checkbox"> Hybrid</label>
+      <button class="primary">Search</button>
+    </form>
+    <div class="split">
+      <section id="list" aria-label="Decision list"></section>
+      <article id="detail" tabindex="-1"></article>
+    </div>
+  </div>
+  <p id="status" role="status" tabindex="-1"></p>
+  <noscript>This workspace requires JavaScript.</noscript>
+</main>
+<script type="module" src="workspace.mjs"></script>
+</html>
