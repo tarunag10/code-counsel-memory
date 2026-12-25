@@ -14,9 +14,11 @@ jobs:
         with:
           persist-credentials: false
       - run: python3.12 -m unittest discover -s tests -v
+      - name: Hardening check
+        run: python3.12 ops/hardening.py
   postgres:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 12
     services:
       postgres:
         image: postgres:16
@@ -53,6 +55,8 @@ jobs:
           psql "$ADMIN_URL" -v ON_ERROR_STOP=1 -c "ALTER ROLE ccm_runtime PASSWORD 'ci_runtime'"
       - run: .venv/bin/python -m unittest discover -v
       - run: .venv/bin/python benchmark.py
+      - name: B10 benchmark smoke
+        run: .venv/bin/python benchmark.py --b10 --smoke
       - run: .venv/bin/python ops_drill.py
       - name: Synthetic service evaluation
         run: .venv/bin/python ../../evals/service/runner.py

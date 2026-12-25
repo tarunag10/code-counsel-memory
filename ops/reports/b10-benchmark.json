@@ -1,0 +1,267 @@
+{
+  "dataset": {
+    "allowlist_sources_per_matter": 3,
+    "build_seconds": 17.7,
+    "decisions_per_matter": 1000,
+    "decisions_total": 100000,
+    "matters_per_tenant": 10,
+    "payloads": 1200,
+    "restricted_matters": 40,
+    "retired_sources_per_matter": 1,
+    "sampled_five_version_decisions": 1000,
+    "seeding_seconds": 17.79,
+    "sources": 1200,
+    "tenant_ids": [
+      "8d73d963-b513-5e81-8cdd-6925ac9261e8",
+      "2fe6f879-f3a6-5a43-9ca0-faa4bde85b89",
+      "20711182-0882-554c-8bdb-e6f29d52fe17",
+      "6192f8f2-4526-5f95-b768-b29f48ea7490",
+      "3af23af0-f170-5dd1-ad24-4ae7e9386e9b",
+      "e9ae9f11-c1dc-5113-bc2d-8fab4b061a8f",
+      "ef8177c4-5a2c-54cd-a8c9-3a3951d30986",
+      "9dd00f58-e21b-5696-8b43-36e1019fddab",
+      "bb225092-613d-535a-968a-8fe809613489",
+      "a1b04065-a926-5622-a0b9-f7877c3348f4"
+    ],
+    "tenants": 10,
+    "versions_total": 104000,
+    "writer_decisions": 2000
+  },
+  "denied_reads": 1403,
+  "failure_count": 2428,
+  "failures": [
+    "reader 10: Error: 503",
+    "writer 1 revise: Error: 503",
+    "writer 4 revise: Error: 503",
+    "writer 0 revise: Error: 503",
+    "writer 2 revise: Error: 503",
+    "reader 0: Error: 503",
+    "reader 9: Error: 503",
+    "reader 19: Error: 503",
+    "reader 8: Error: 503",
+    "reader 18: Error: 503",
+    "reader 7: Error: 503",
+    "reader 17: Error: 503",
+    "reader 16 denied: Error: 503",
+    "reader 6 denied: Error: 503",
+    "writer 1 revise: Error: 503",
+    "writer 4 revise: Error: 503",
+    "writer 2 revise: Error: 503",
+    "reader 15: Error: 503",
+    "writer 0 revise: Error: 503",
+    "reader 5: Error: 503",
+    "reader 4: Error: 503",
+    "reader 14: Error: 503",
+    "reader 13: Error: 503",
+    "reader 3: Error: 503",
+    "reader 12: Error: 503",
+    "reader 2: Error: 503",
+    "reader 11 denied: Error: 503",
+    "reader 1 denied: Error: 503",
+    "reader 10: Error: 503",
+    "reader 0: Error: 503",
+    "writer 4 revise: Error: 503",
+    "writer 2 revise: Error: 503",
+    "writer 1 revise: Error: 503",
+    "writer 0 revise: Error: 503",
+    "reader 9: Error: 503",
+    "reader 19: Error: 503",
+    "reader 8: Error: 503",
+    "reader 18: Error: 503",
+    "reader 7: Error: 503",
+    "reader 17: Error: 503",
+    "writer 1 revise: Error: 503",
+    "writer 0 revise: Error: 503",
+    "writer 2 revise: Error: 503",
+    "writer 4 revise: Error: 503",
+    "reader 16 denied: Error: 503",
+    "reader 6 denied: Error: 503",
+    "reader 15: Error: 503",
+    "reader 5: Error: 503",
+    "reader 4: Error: 503",
+    "reader 13: Error: 503"
+  ],
+  "generated_at": "2026-12-25T16:28:33.290860+00:00",
+  "hardware": {
+    "cpu_count": 8,
+    "cpu_model": "Apple M1",
+    "machine": "arm64",
+    "memory_bytes": 8589934592,
+    "processor": "arm",
+    "python": "3.12.13",
+    "release": "25.6.0",
+    "system": "Darwin"
+  },
+  "lock_waits": {
+    "approximate_wait_session_seconds": 9758.4,
+    "max_concurrent_waiters": 23,
+    "max_observed_wait_seconds": 4.149,
+    "samples": 2703,
+    "samples_with_waiters": 2685
+  },
+  "mode": "b10",
+  "postgres": {
+    "schema_marker": "ccm-003",
+    "settings": {
+      "effective_cache_size": "524288",
+      "fsync": "on",
+      "max_connections": "100",
+      "max_parallel_workers": "8",
+      "server_version": "16.16 (Homebrew)",
+      "shared_buffers": "16384",
+      "synchronous_commit": "on",
+      "work_mem": "4096"
+    },
+    "version": "PostgreSQL 16.16 (Homebrew) on aarch64-apple-darwin25.6.0, compiled by Apple clang version 21.0.0 (clang-2100.4.1.1), 64-bit"
+  },
+  "runs": {
+    "cold": {
+      "elapsed_seconds": 60.0,
+      "latency_ms": {
+        "approval_cycle": {
+          "max": 40735.96,
+          "mean": 32238.74,
+          "p50": 25831.0,
+          "p95": 40735.96,
+          "p99": 40735.96,
+          "samples": 4
+        },
+        "approve": {
+          "max": 11281.21,
+          "mean": 8867.07,
+          "p50": 11101.35,
+          "p95": 11281.21,
+          "p99": 11281.21,
+          "samples": 3
+        },
+        "revise": {
+          "max": 21691.03,
+          "mean": 10860.05,
+          "p50": 11044.89,
+          "p95": 21691.03,
+          "p99": 21691.03,
+          "samples": 9
+        },
+        "search": {
+          "max": 4524.69,
+          "mean": 723.51,
+          "p50": 507.71,
+          "p95": 2633.77,
+          "p99": 4205.34,
+          "samples": 675
+        },
+        "submit": {
+          "max": 14826.28,
+          "mean": 7865.74,
+          "p50": 6398.3,
+          "p95": 14826.28,
+          "p99": 14826.28,
+          "samples": 5
+        }
+      },
+      "operations": 696,
+      "ops_per_second": 11.6
+    },
+    "overall": {
+      "elapsed_seconds": 912.08,
+      "latency_ms": {
+        "approval_cycle": {
+          "max": 40735.96,
+          "mean": 24619.52,
+          "p50": 25346.47,
+          "p95": 34011.26,
+          "p99": 39529.25,
+          "samples": 112
+        },
+        "approve": {
+          "max": 17892.03,
+          "mean": 7860.67,
+          "p50": 7191.76,
+          "p95": 14025.39,
+          "p99": 15862.49,
+          "samples": 112
+        },
+        "revise": {
+          "max": 21691.03,
+          "mean": 8313.33,
+          "p50": 8066.31,
+          "p95": 14093.05,
+          "p99": 15254.25,
+          "samples": 176
+        },
+        "search": {
+          "max": 4783.1,
+          "mean": 1022.42,
+          "p50": 520.41,
+          "p95": 3822.35,
+          "p99": 4334.76,
+          "samples": 6621
+        },
+        "submit": {
+          "max": 17209.99,
+          "mean": 8622.1,
+          "p50": 8041.74,
+          "p95": 14328.15,
+          "p99": 14913.88,
+          "samples": 139
+        }
+      },
+      "operations": 7160,
+      "ops_per_second": 7.85
+    },
+    "warm": {
+      "elapsed_seconds": 852.08,
+      "latency_ms": {
+        "approval_cycle": {
+          "max": 39529.25,
+          "mean": 24337.33,
+          "p50": 25221.65,
+          "p95": 31971.71,
+          "p99": 34357.67,
+          "samples": 108
+        },
+        "approve": {
+          "max": 17892.03,
+          "mean": 7832.97,
+          "p50": 7191.76,
+          "p95": 14025.39,
+          "p99": 15862.49,
+          "samples": 109
+        },
+        "revise": {
+          "max": 14761.34,
+          "mean": 8176.08,
+          "p50": 8066.31,
+          "p95": 13461.32,
+          "p99": 14622.06,
+          "samples": 167
+        },
+        "search": {
+          "max": 4783.1,
+          "mean": 1056.36,
+          "p50": 522.03,
+          "p95": 3873.1,
+          "p99": 4354.35,
+          "samples": 5946
+        },
+        "submit": {
+          "max": 17209.99,
+          "mean": 8650.32,
+          "p50": 8041.74,
+          "p95": 14234.1,
+          "p99": 14913.88,
+          "samples": 134
+        }
+      },
+      "operations": 6464,
+      "ops_per_second": 7.59
+    }
+  },
+  "workload": {
+    "cold_window_seconds": 60.0,
+    "duration_seconds": 900.0,
+    "operations": "search (first page of 25) for readers; revise->submit->approve for writers",
+    "readers": 20,
+    "writers": 5
+  }
+}

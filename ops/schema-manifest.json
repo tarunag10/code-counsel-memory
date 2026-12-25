@@ -1,0 +1,63 @@
+{
+  "schema_version": "ccm-003",
+  "role": "ccm_runtime",
+  "markers": [
+    "ccm-001",
+    "ccm-002",
+    "ccm-003"
+  ],
+  "tables": [
+    "audit",
+    "derived_records",
+    "grants",
+    "matters",
+    "members",
+    "receipts",
+    "snapshots",
+    "source_payloads",
+    "tenants"
+  ],
+  "policies": {
+    "audit": [
+      "append_audit"
+    ],
+    "derived_records": [
+      "append_derived",
+      "read_derived"
+    ],
+    "grants": [
+      "own_grants"
+    ],
+    "matters": [
+      "visible_matters"
+    ],
+    "members": [
+      "self_only"
+    ],
+    "receipts": [
+      "own_receipts"
+    ],
+    "snapshots": [
+      "append_snapshot",
+      "visible_snapshots"
+    ],
+    "source_payloads": [
+      "capture_payload",
+      "read_payload"
+    ],
+    "tenants": [
+      "tenant_scope"
+    ]
+  },
+  "functions": [
+    "bump_epoch",
+    "derived_matter_access",
+    "derived_snapshot",
+    "derived_sources_visible",
+    "derived_state_visible",
+    "guard_sources",
+    "owners",
+    "payload_visible",
+    "tenant_activation"
+  ]
+}

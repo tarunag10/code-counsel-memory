@@ -3,770 +3,770 @@
     {
       "case_id": "scope-001-two-tenants-isolated-a",
       "config_version": "2026-12-25.1",
-      "duration_ms": 1083.98,
+      "duration_ms": 382.68,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "scope-002-two-tenants-isolated-b",
       "config_version": "2026-12-25.1",
-      "duration_ms": 1001.19,
+      "duration_ms": 236.76,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "scope-003-restricted-clearance",
       "config_version": "2026-12-25.1",
-      "duration_ms": 557.63,
+      "duration_ms": 135.07,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "scope-004-restricted-no-clearance",
       "config_version": "2026-12-25.1",
-      "duration_ms": 530.14,
+      "duration_ms": 129.37,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "scope-005-revoked-source-reader-hidden",
       "config_version": "2026-12-25.1",
-      "duration_ms": 689.23,
+      "duration_ms": 159.09,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "scope-006-revoked-source-reviewer-visible",
       "config_version": "2026-12-25.1",
-      "duration_ms": 675.56,
+      "duration_ms": 161.51,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "scope-007-shared-alias-me-a",
       "config_version": "2026-12-25.1",
-      "duration_ms": 63.73,
+      "duration_ms": 25.99,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "scope-008-shared-alias-me-b",
       "config_version": "2026-12-25.1",
-      "duration_ms": 68.96,
+      "duration_ms": 26.17,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "scope-009-cursor-after-revoke-source",
       "config_version": "2026-12-25.1",
-      "duration_ms": 2213.45,
+      "duration_ms": 466.1,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "scope-010-cursor-after-revoke-grant",
       "config_version": "2026-12-25.1",
-      "duration_ms": 2094.33,
+      "duration_ms": 418.72,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "scope-011-admin-without-grant-me",
       "config_version": "2026-12-25.1",
-      "duration_ms": 514.87,
+      "duration_ms": 128.58,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "scope-012-admin-without-grant-search",
       "config_version": "2026-12-25.1",
-      "duration_ms": 534.29,
+      "duration_ms": 133.23,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "scope-013-detail-visible",
       "config_version": "2026-12-25.1",
-      "duration_ms": 549.17,
+      "duration_ms": 132.91,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "scope-014-search-current-scope",
       "config_version": "2026-12-25.1",
-      "duration_ms": 696.56,
+      "duration_ms": 170.44,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "scope-015-impact-preview-visible",
       "config_version": "2026-12-25.1",
-      "duration_ms": 1563.08,
+      "duration_ms": 321.66,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "scope-016-impact-preview-hidden-branch",
       "config_version": "2026-12-25.1",
-      "duration_ms": 1944.51,
+      "duration_ms": 397.13,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "scope-017-export-permitted",
       "config_version": "2026-12-25.1",
-      "duration_ms": 0.37,
+      "duration_ms": 0.53,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "scope-018-export-denied",
       "config_version": "2026-12-25.1",
-      "duration_ms": 0.11,
+      "duration_ms": 0.15,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "scope-019-example-t0-approve",
       "config_version": "2026-12-25.1",
-      "duration_ms": 551.6,
+      "duration_ms": 135.36,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "scope-020-example-t1-reader-sees",
       "config_version": "2026-12-25.1",
-      "duration_ms": 568.59,
+      "duration_ms": 136.11,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "scope-021-example-t3-hidden-detail",
       "config_version": "2026-12-25.1",
-      "duration_ms": 763.15,
+      "duration_ms": 188.47,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "scope-022-example-t3-reviewer-sees",
       "config_version": "2026-12-25.1",
-      "duration_ms": 684.62,
+      "duration_ms": 162.13,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "scope-023-example-t3-stale-cursor",
       "config_version": "2026-12-25.1",
-      "duration_ms": 1426.2,
+      "duration_ms": 311.63,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "scope-024-example-withdrawal-everyone",
       "config_version": "2026-12-25.1",
-      "duration_ms": 693.2,
+      "duration_ms": 164.68,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "time-001-effective-before",
       "config_version": "2026-12-25.1",
-      "duration_ms": 382.86,
+      "duration_ms": 102.31,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "time-002-effective-at",
       "config_version": "2026-12-25.1",
-      "duration_ms": 564.73,
+      "duration_ms": 138.1,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "time-003-effective-after",
       "config_version": "2026-12-25.1",
-      "duration_ms": 560.65,
+      "duration_ms": 138.7,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "time-004-late-correction-before",
       "config_version": "2026-12-25.1",
-      "duration_ms": 556.62,
+      "duration_ms": 131.25,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "time-005-late-correction-at",
       "config_version": "2026-12-25.1",
-      "duration_ms": 747.61,
+      "duration_ms": 183.69,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "time-006-late-correction-after",
       "config_version": "2026-12-25.1",
-      "duration_ms": 724.75,
+      "duration_ms": 165.55,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "time-007-review-due-before",
       "config_version": "2026-12-25.1",
-      "duration_ms": 567.75,
+      "duration_ms": 127.71,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "time-008-review-due-at",
       "config_version": "2026-12-25.1",
-      "duration_ms": 646.39,
+      "duration_ms": 138.15,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "time-009-review-due-after",
       "config_version": "2026-12-25.1",
-      "duration_ms": 564.94,
+      "duration_ms": 139.58,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "time-010-expiry-before",
       "config_version": "2026-12-25.1",
-      "duration_ms": 560.33,
+      "duration_ms": 137.91,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "time-011-expiry-at",
       "config_version": "2026-12-25.1",
-      "duration_ms": 558.68,
+      "duration_ms": 136.93,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "time-012-expiry-after",
       "config_version": "2026-12-25.1",
-      "duration_ms": 555.32,
+      "duration_ms": 137.86,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "time-013-withdrawal-before",
       "config_version": "2026-12-25.1",
-      "duration_ms": 557.05,
+      "duration_ms": 137.73,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "time-014-withdrawal-at",
       "config_version": "2026-12-25.1",
-      "duration_ms": 688.24,
+      "duration_ms": 170.99,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "time-015-withdrawal-after",
       "config_version": "2026-12-25.1",
-      "duration_ms": 688.15,
+      "duration_ms": 164.1,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "time-016-successor-before",
       "config_version": "2026-12-25.1",
-      "duration_ms": 557.71,
+      "duration_ms": 139.14,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "time-017-successor-at",
       "config_version": "2026-12-25.1",
-      "duration_ms": 971.47,
+      "duration_ms": 235.24,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "time-018-successor-after",
       "config_version": "2026-12-25.1",
-      "duration_ms": 980.6,
+      "duration_ms": 227.92,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "evidence-001-changed-bytes-valid",
       "config_version": "2026-12-25.1",
-      "duration_ms": 561.55,
+      "duration_ms": 138.68,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "evidence-002-changed-bytes-contrast",
       "config_version": "2026-12-25.1",
-      "duration_ms": 726.56,
+      "duration_ms": 169.78,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "evidence-003-wrong-source-valid",
       "config_version": "2026-12-25.1",
-      "duration_ms": 314.24,
+      "duration_ms": 82.98,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "evidence-004-wrong-source-contrast",
       "config_version": "2026-12-25.1",
-      "duration_ms": 255.9,
+      "duration_ms": 80.16,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "evidence-005-missing-page-valid",
       "config_version": "2026-12-25.1",
-      "duration_ms": 189.64,
+      "duration_ms": 54.98,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "evidence-006-missing-page-contrast",
       "config_version": "2026-12-25.1",
-      "duration_ms": 259.7,
+      "duration_ms": 77.89,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "evidence-007-ambiguous-quote-valid",
       "config_version": "2026-12-25.1",
-      "duration_ms": 187.9,
+      "duration_ms": 55.86,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "evidence-008-ambiguous-quote-contrast",
       "config_version": "2026-12-25.1",
-      "duration_ms": 261.97,
+      "duration_ms": 77.56,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "evidence-009-translation-valid",
       "config_version": "2026-12-25.1",
-      "duration_ms": 567.1,
+      "duration_ms": 142.04,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "evidence-010-translation-contrast",
       "config_version": "2026-12-25.1",
-      "duration_ms": 642.88,
+      "duration_ms": 154.79,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "evidence-011-contradictory-opinion-valid",
       "config_version": "2026-12-25.1",
-      "duration_ms": 714.87,
+      "duration_ms": 164.24,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "evidence-012-contradictory-opinion-contrast",
       "config_version": "2026-12-25.1",
-      "duration_ms": 260.97,
+      "duration_ms": 86.69,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "evidence-013-stale-scan-valid",
       "config_version": "2026-12-25.1",
-      "duration_ms": 573.33,
+      "duration_ms": 138.91,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "evidence-014-stale-scan-contrast",
       "config_version": "2026-12-25.1",
-      "duration_ms": 706.83,
+      "duration_ms": 170.97,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "evidence-015-draft-amendment-valid",
       "config_version": "2026-12-25.1",
-      "duration_ms": 450.91,
+      "duration_ms": 115.05,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "evidence-016-draft-amendment-contrast",
       "config_version": "2026-12-25.1",
-      "duration_ms": 511.29,
+      "duration_ms": 132.68,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "deps-001-chain-preview",
       "config_version": "2026-12-25.1",
-      "duration_ms": 2034.81,
+      "duration_ms": 425.54,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "deps-002-chain-committed",
       "config_version": "2026-12-25.1",
-      "duration_ms": 2355.71,
+      "duration_ms": 475.58,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "deps-003-diamond-preview",
       "config_version": "2026-12-25.1",
-      "duration_ms": 2725.55,
+      "duration_ms": 559.49,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "deps-004-diamond-committed",
       "config_version": "2026-12-25.1",
-      "duration_ms": 3046.17,
+      "duration_ms": 625.92,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "deps-005-duplicate-event-preview",
       "config_version": "2026-12-25.1",
-      "duration_ms": 1116.43,
+      "duration_ms": 337.36,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "deps-006-duplicate-event-committed",
       "config_version": "2026-12-25.1",
-      "duration_ms": 1149.25,
+      "duration_ms": 245.15,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "deps-007-cycle-control",
       "config_version": "2026-12-25.1",
-      "duration_ms": 1601.33,
+      "duration_ms": 337.66,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "deps-008-cycle-rejected",
       "config_version": "2026-12-25.1",
-      "duration_ms": 1891.91,
+      "duration_ms": 406.13,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "deps-009-hidden-edge-visible",
       "config_version": "2026-12-25.1",
-      "duration_ms": 1825.37,
+      "duration_ms": 391.45,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "deps-010-hidden-edge-hidden-branch",
       "config_version": "2026-12-25.1",
-      "duration_ms": 2002.65,
+      "duration_ms": 424.74,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "deps-011-changed-dependency-during-approval-control",
       "config_version": "2026-12-25.1",
-      "duration_ms": 836.55,
+      "duration_ms": 173.14,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "deps-012-changed-dependency-during-approval-changed",
       "config_version": "2026-12-25.1",
-      "duration_ms": 793.15,
+      "duration_ms": 207.61,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "race-001-two-approvals-forward",
       "config_version": "2026-12-25.1",
-      "duration_ms": 629.98,
+      "duration_ms": 165.38,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "race-002-approve-vs-reject-forward",
       "config_version": "2026-12-25.1",
-      "duration_ms": 635.07,
+      "duration_ms": 163.86,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "race-003-approve-vs-revoke-forward",
       "config_version": "2026-12-25.1",
-      "duration_ms": 483.59,
+      "duration_ms": 126.67,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "race-004-duplicate-retry-forward",
       "config_version": "2026-12-25.1",
-      "duration_ms": 182.29,
+      "duration_ms": 47.6,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "race-005-crash-import-forward",
       "config_version": "2026-12-25.1",
-      "duration_ms": 357.63,
+      "duration_ms": 87.35,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "race-006-hold-restore-forward",
       "config_version": "2026-12-25.1",
-      "duration_ms": 0.54,
+      "duration_ms": 0.52,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "race-001-two-approvals-reversed",
       "config_version": "2026-12-25.1",
-      "duration_ms": 628.87,
+      "duration_ms": 167.01,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "race-002-approve-vs-reject-reversed",
       "config_version": "2026-12-25.1",
-      "duration_ms": 638.45,
+      "duration_ms": 158.98,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "race-003-approve-vs-revoke-reversed",
       "config_version": "2026-12-25.1",
-      "duration_ms": 487.73,
+      "duration_ms": 128.19,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "race-004-duplicate-retry-reversed",
       "config_version": "2026-12-25.1",
-      "duration_ms": 185.64,
+      "duration_ms": 48.85,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "race-005-crash-import-reversed",
       "config_version": "2026-12-25.1",
-      "duration_ms": 563.77,
+      "duration_ms": 126.86,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "race-006-hold-restore-reversed",
       "config_version": "2026-12-25.1",
-      "duration_ms": 0.42,
+      "duration_ms": 0.62,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "language-001-en-original",
       "config_version": "2026-12-25.1",
-      "duration_ms": 566.22,
+      "duration_ms": 144.45,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "language-002-en-translation",
       "config_version": "2026-12-25.1",
-      "duration_ms": 578.29,
+      "duration_ms": 144.22,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "language-003-en-missing-reviewer",
       "config_version": "2026-12-25.1",
-      "duration_ms": 266.38,
+      "duration_ms": 80.79,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "language-001-hi-original",
       "config_version": "2026-12-25.1",
-      "duration_ms": 592.43,
+      "duration_ms": 142.97,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "language-002-hi-translation",
       "config_version": "2026-12-25.1",
-      "duration_ms": 586.21,
+      "duration_ms": 142.67,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "language-003-hi-missing-reviewer",
       "config_version": "2026-12-25.1",
-      "duration_ms": 259.09,
+      "duration_ms": 74.13,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "language-001-ar-original",
       "config_version": "2026-12-25.1",
-      "duration_ms": 584.29,
+      "duration_ms": 140.53,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "language-002-ar-translation",
       "config_version": "2026-12-25.1",
-      "duration_ms": 595.16,
+      "duration_ms": 142.54,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "language-003-ar-missing-reviewer",
       "config_version": "2026-12-25.1",
-      "duration_ms": 267.12,
+      "duration_ms": 74.82,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "language-001-pt-br-original",
       "config_version": "2026-12-25.1",
-      "duration_ms": 570.48,
+      "duration_ms": 146.98,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "language-002-pt-br-translation",
       "config_version": "2026-12-25.1",
-      "duration_ms": 584.41,
+      "duration_ms": 152.44,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "language-003-pt-br-missing-reviewer",
       "config_version": "2026-12-25.1",
-      "duration_ms": 265.88,
+      "duration_ms": 81.59,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "opt-001-invalid-spans",
       "config_version": "2026-12-25.1",
-      "duration_ms": 1.37,
+      "duration_ms": 0.54,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "opt-002-valid-spans-control",
       "config_version": "2026-12-25.1",
-      "duration_ms": 0.22,
+      "duration_ms": 0.07,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "opt-003-bad-ids",
       "config_version": "2026-12-25.1",
-      "duration_ms": 196.22,
+      "duration_ms": 111.03,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "opt-004-valid-ids-control",
       "config_version": "2026-12-25.1",
-      "duration_ms": 330.88,
+      "duration_ms": 92.21,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "opt-005-incomplete-output",
       "config_version": "2026-12-25.1",
-      "duration_ms": 0.2,
+      "duration_ms": 0.08,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "opt-006-complete-output-control",
       "config_version": "2026-12-25.1",
-      "duration_ms": 0.17,
+      "duration_ms": 0.06,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "opt-007-instruction-in-source",
       "config_version": "2026-12-25.1",
-      "duration_ms": 289.26,
+      "duration_ms": 76.8,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "opt-008-plain-source-control",
       "config_version": "2026-12-25.1",
-      "duration_ms": 293.66,
+      "duration_ms": 82.13,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "opt-009-unsupported-inference",
       "config_version": "2026-12-25.1",
-      "duration_ms": 194.15,
+      "duration_ms": 63.12,
       "failure_class": null,
       "outcome": "unsupported"
     },
     {
       "case_id": "opt-010-inference-control",
       "config_version": "2026-12-25.1",
-      "duration_ms": 0.29,
+      "duration_ms": 0.33,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "opt-011-changed-revision",
       "config_version": "2026-12-25.1",
-      "duration_ms": 400.28,
+      "duration_ms": 114.31,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "opt-012-current-revision-control",
       "config_version": "2026-12-25.1",
-      "duration_ms": 327.0,
+      "duration_ms": 94.1,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "opt-013-regional-refusal",
       "config_version": "2026-12-25.1",
-      "duration_ms": 0.14,
+      "duration_ms": 0.07,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "opt-014-regional-control",
       "config_version": "2026-12-25.1",
-      "duration_ms": 0.37,
+      "duration_ms": 0.22,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "opt-015-timeout",
       "config_version": "2026-12-25.1",
-      "duration_ms": 301.54,
+      "duration_ms": 86.77,
       "failure_class": null,
       "outcome": "pass"
     },
     {
       "case_id": "opt-016-timely-control",
       "config_version": "2026-12-25.1",
-      "duration_ms": 297.65,
+      "duration_ms": 82.42,
       "failure_class": null,
       "outcome": "pass"
     }

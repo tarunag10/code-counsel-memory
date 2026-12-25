@@ -1,0 +1,51 @@
+{
+  "release": "C04b synthetic integration release candidate",
+  "schema_version": "ccm-003",
+  "synthetic_only": true,
+  "deployment_scope": "Synthetic integration tenant on a disposable PostgreSQL 16 cluster",
+  "allowed_region": "synthetic-local (no production cloud region assigned)",
+  "data_region": "Local disposable PostgreSQL 16 cluster in UTC; no customer data",
+  "data_classes": [
+    "synthetic fixtures"
+  ],
+  "network": {
+    "outbound": "none",
+    "inbound": "loopback only"
+  },
+  "allowed_hosts": [
+    "localhost",
+    "127.0.0.1"
+  ],
+  "identity": {
+    "issuer": "https://issuer.example",
+    "production_identity_provider": false
+  },
+  "feature_flags": {
+    "manual_review": true,
+    "evidence_capture": true,
+    "search": true,
+    "workspace": true,
+    "imports": false,
+    "exports": false,
+    "suggestions": false,
+    "governance_http": false,
+    "connectors": false,
+    "model_inference": false
+  },
+  "disabled_paths": [
+    "/v1/governance/*",
+    "/v1/suggestions",
+    "/v1/suggestions/*",
+    "connector network feeds",
+    "external model inference provider",
+    "production import routes",
+    "production export routes"
+  ],
+  "credentials": "No credentials are stored in ops/. Use disposable test values only.",
+  "limits": {
+    "decisions_per_matter": 1000,
+    "statement_timeout": "8s",
+    "lock_timeout": "4s",
+    "drill_window_seconds": 600
+  }
+}

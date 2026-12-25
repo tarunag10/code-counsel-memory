@@ -1,5 +1,6 @@
 """CI-only PostgreSQL restore drill on a fresh disposable local cluster."""
 from pathlib import Path
+import json
 import os
 import subprocess
 import tempfile
@@ -101,8 +102,18 @@ def drill(root):
     after = ops.export(root, audit_key, more, prior=checkpoint)
     ops.require(after[0] == checkpoint[0]+2)
     ops.require(snapshot(admin)[0] == manifest)
-    print(f"Disposable restore verified in {time.monotonic()-began:.3f}s, "
+    elapsed = time.monotonic() - began
+    print(f"Disposable restore verified in {elapsed:.3f}s, "
           f"{len(restored.tables)} tables, {len(rows)} audit entries, 0 missing")
+    print("restore:", json.dumps(dict(
+        elapsed_seconds=round(elapsed, 3), tables=len(restored.tables),
+        rows={name: count for name, (count, _) in sorted(restored.tables.items())},
+        rows_total=sum(count for count, _ in restored.tables.values()),
+        archive_bytes=len(blob),
+        audit_entries=len(rows),
+        audit_last_recorded_at=max((row["recorded_at"] for row in rows), default=None),
+        audit_events_added=after[0] - checkpoint[0],
+        reconciled=True, missing=0), sort_keys=True))
 
 
 if __name__ == "__main__":
