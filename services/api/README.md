@@ -18,13 +18,14 @@ python3.12 -m venv .venv
 .venv/bin/python -m pip check
 psql "$ADMIN_URL" -v ON_ERROR_STOP=1 -f schema.sql
 psql "$ADMIN_URL" -v ON_ERROR_STOP=1 -f migrations/002_sources.sql
+psql "$ADMIN_URL" -v ON_ERROR_STOP=1 -f migrations/003_derived.sql
 # Provision the isolated runtime password as in CI before continuing.
 .venv/bin/python -m unittest discover -v
 ```
 
 requirements.txt records direct inputs. To refresh on the same platform use a fresh environment, pip install --only-binary=:all: --report report.json -r requirements.txt, review every package and wheel digest, then update the lock and rerun in another clean environment. Never commit installation reports or reuse these hashes for other platforms.
 
-See [migration 002](db.md), [operations drill](ops.md), [the web client](../../apps/web/README.md) and [integration boundaries](../../docs/priority-checkpoint.md). In CI rehearse.sql performs the upgrade with a seed in place of running 002 twice.
+See [migration 002 and 003](db.md), [operations drill](ops.md), [the web client](../../apps/web/README.md) and [integration boundaries](../../docs/priority-checkpoint.md). In CI rehearse.sql performs the 002 upgrade with a seed, then 003 applies on top of that seeded revision.
 
 ## Request contract
 
@@ -72,7 +73,7 @@ Use the returned evidence ID in separate outcome and rationale citations. Submit
 
 ## Boundaries to preserve
 
-* PostgreSQL enforces tenant, member and matter policies. Source payloads also have database policies. Drafts and derived content are filtered in Python. The service database login must never be handed to clients. A compromised application process is outside this isolation model. Derived text still needs independent database isolation.
+* PostgreSQL enforces tenant, member and matter policies. Source payloads and derived decision records also have forced database policies tied to current grants and latest source permissions and freshness. Matter snapshots omit decision, version, event, dependency and task fields; the service hydrates them from the database for a verified member. Draft visibility and publication guards remain in Python. The service database login must never be handed to clients. A compromised application process is outside this isolation model.
 * Append-only JSONB snapshots simplify rollback on command failure. The implementation serialises a tenant's requests and copies the matter on every mutation. It caps decisions at 1,000 per matter. Database growth, snapshot retention, migration, load and recovery qualification are open. Receipt replay requires the same local day, epoch and revision. No automatic purge exists.
 * Successful reads, writes and retries append an audit entry. Verified member denials inside storage use a separate transaction without guessed target IDs. Pre-authentication failures, pre-storage parsing failures and unauthorised identities are outside that sink. The audit status uses 200 for successful transactions including creations. An external immutable sink is outstanding.
 * Search uses Unicode case folding and substring matching. Known-at reconstructs recorded events under current visibility. It does not infer historical permissions or applicable law. Human-entered language and jurisdiction labels use a limited pilot list. The [matrix](../../evals/service/handover.json) runs 4 languages × 8 conditions × 4 roles, separately from the broader qualification programme.

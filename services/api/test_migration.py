@@ -117,3 +117,138 @@ class SourcePolicies(unittest.TestCase):
         with self.assertRaises(storage.Error) as stale:
             execute(lapse, key)
         self.assertEqual(stale.exception.status, 409)
+
+
+class DerivedMigration(unittest.TestCase):
+    def test_003_marker_and_old_binary_readiness_fails(self):
+        dsn, admin = os.environ["DATABASE_URL"], os.environ["ADMIN_URL"]
+        self.assertTrue(storage.ready(dsn))
+        with psycopg.connect(dsn) as db:
+            marker, = db.execute(
+                "SELECT obj_description('ccm'::regnamespace,'pg_namespace')").fetchone()
+            self.assertEqual(marker, "ccm-003")
+            old = db.execute("""
+                SELECT current_user='ccm_runtime' AND session_user=current_user
+                  AND NOT (r.rolsuper OR r.rolbypassrls OR r.rolcreaterole OR r.rolcreatedb)
+                  AND current_setting('row_security')='on'
+                  AND obj_description('ccm'::regnamespace,'pg_namespace')='ccm-002'
+                  AND (SELECT count(*)=8 AND bool_and(c.relrowsecurity AND c.relforcerowsecurity
+                          AND c.relowner<>r.oid AND row_security_active(c.oid)
+                          AND NOT has_table_privilege(c.oid,'UPDATE,DELETE,TRUNCATE')
+                          AND EXISTS (SELECT FROM pg_policy p WHERE p.polrelid=c.oid))
+                       FROM pg_class c WHERE c.relnamespace='ccm'::regnamespace
+                         AND c.relname IN ('tenants','members','matters','grants',
+                                           'receipts','snapshots','audit','source_payloads')
+                         AND c.relkind='r')
+                FROM pg_roles r WHERE r.rolname=current_user
+            """).fetchone()[0]
+            self.assertIs(old, False)
+            current = db.execute("""
+                SELECT (SELECT count(*)=9 AND bool_and(c.relrowsecurity AND c.relforcerowsecurity
+                          AND c.relowner<>r.oid AND row_security_active(c.oid)
+                          AND NOT has_table_privilege(c.oid,'UPDATE,DELETE,TRUNCATE')
+                          AND EXISTS (SELECT FROM pg_policy p WHERE p.polrelid=c.oid))
+                       FROM pg_class c WHERE c.relnamespace='ccm'::regnamespace
+                         AND c.relname IN ('tenants','members','matters','grants','receipts',
+                                           'snapshots','audit','source_payloads','derived_records')
+                         AND c.relkind='r')
+                FROM pg_roles r WHERE r.rolname=current_user
+            """).fetchone()[0]
+            self.assertTrue(current)
+        with psycopg.connect(admin) as db:
+            marker, = db.execute(
+                "SELECT obj_description('ccm'::regnamespace,'pg_namespace')").fetchone()
+            self.assertEqual(marker, "ccm-003")
+
+    def test_003_backfills_seeded_002_snapshot(self):
+        import json
+        from pathlib import Path
+        from uuid import uuid4
+        from psycopg import sql
+        from psycopg.conninfo import conninfo_to_dict, make_conninfo
+
+        admin = conninfo_to_dict(os.environ["ADMIN_URL"])
+        name = "test_memory_mig_" + uuid4().hex[:8]
+        target = admin | {"dbname": name}
+        root = Path(__file__).resolve().parent
+        schema = (root / "schema.sql").read_text().replace(
+            "CREATE ROLE ccm_runtime LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOBYPASSRLS;\n", "")
+        ids = {key: str(uuid4()) for key in
+               ("tenant", "matter", "source", "evidence", "decision", "version", "dependency")}
+        fixture = {
+            "sources": {ids["source"]: dict(
+                id=ids["source"], revision=1, state="available", label="Legacy Label \u03a9",
+                visibility="matter", readers=[], latest="1")},
+            "evidence": {ids["evidence"]: dict(
+                id=ids["evidence"], source_id=ids["source"], source_version="1",
+                digest="a" * 64, locator="Legacy Locator", quote="  Legacy Quote \u03a9  ")},
+            "decisions": {ids["decision"]: dict(
+                id=ids["decision"], revision=1, published=ids["version"], working=None,
+                versions=[ids["version"]])},
+            "versions": {ids["version"]: dict(
+                question="Legacy Question \u03a9", outcome="Legacy Outcome \u03a9",
+                rationale="Legacy Rationale \u03a9", assumptions=["Legacy Assumption"],
+                alternatives=[], jurisdictions=["GB"], language="en",
+                effective_on="2026-01-01", review_on="2026-12-01", expires_on=None,
+                owner_id=ids["decision"],
+                citations=[dict(evidence_id=ids["evidence"], supports="outcome",
+                                explanation="Legacy Explanation \u03a9")],
+                dependencies=[], events=[dict(action="approved", reason="Legacy Reason \u03a9",
+                                              actor_id=ids["decision"], ordinal=1,
+                                              recorded_at="2026-01-01T00:00:00+00:00")])},
+            "dependencies": {ids["dependency"]: dict(
+                id=ids["dependency"], kind="policy", label="Legacy Policy \u03a9", revision=1,
+                changes=[dict(id=str(uuid4()), actor_id=ids["decision"],
+                              recorded_at="2026-01-01T00:00:00+00:00",
+                              summary="Legacy Summary \u03a9", evidence_id=ids["evidence"],
+                              effective_on="2026-01-01", revision=2)])},
+            "tasks": {f"{ids['version']}/dependency/{uuid4()}": dict(
+                version_id=ids["version"], cause="dependency", cause_ref=str(uuid4()),
+                opened_at="2026-01-01T00:00:00+00:00")},
+        }
+        try:
+            with psycopg.connect(os.environ["ADMIN_URL"], autocommit=True) as db:
+                db.execute(sql.SQL("CREATE DATABASE {} TEMPLATE template0").format(sql.Identifier(name)))
+            with psycopg.connect(make_conninfo(**target), autocommit=True) as db:
+                db.execute(schema)
+                db.execute("INSERT INTO ccm.tenants(id) VALUES (%s)", (ids["tenant"],))
+                db.execute("""INSERT INTO ccm.matters(tenant_id,id,title) VALUES (%s,%s,'Migration')""",
+                           (ids["tenant"], ids["matter"]))
+                db.execute("""INSERT INTO ccm.snapshots(tenant_id,matter_id,revision,data)
+                              VALUES (%s,%s,1,%s::jsonb)""",
+                           (ids["tenant"], ids["matter"], json.dumps(fixture)))
+                db.execute((root / "migrations" / "002_sources.sql").read_text())
+                db.execute((root / "migrations" / "003_derived.sql").read_text())
+                marker, = db.execute(
+                    "SELECT obj_description('ccm'::regnamespace,'pg_namespace')").fetchone()
+                self.assertEqual(marker, "ccm-003")
+                data, = db.execute("""SELECT data FROM ccm.snapshots WHERE tenant_id=%s""",
+                                   (ids["tenant"],)).fetchone()
+                self.assertFalse(set(data) & {"decisions", "versions", "dependencies", "tasks"})
+                text = json.dumps(data)
+                self.assertNotIn("\u03a9", text)
+                quote, = db.execute("SELECT excerpt FROM ccm.source_payloads WHERE tenant_id=%s",
+                                    (ids["tenant"],)).fetchone()
+                self.assertEqual(quote, "  Legacy Quote \u03a9  ")
+                rows = db.execute("""SELECT kind,payload,evidence_ids::text
+                                     FROM ccm.derived_records WHERE tenant_id=%s""",
+                                  (ids["tenant"],)).fetchall()
+                self.assertEqual({kind for kind, _, _ in rows},
+                                 {"decision", "version", "dependency", "task"})
+                version = next(payload for kind, payload, _ in rows if kind == "version")
+                self.assertEqual(version["rationale"], "Legacy Rationale \u03a9")
+                self.assertEqual(version["events"][0]["reason"], "Legacy Reason \u03a9")
+                dependency = next(payload for kind, payload, _ in rows if kind == "dependency")
+                self.assertEqual(dependency["changes"][0]["summary"], "Legacy Summary \u03a9")
+                evidence_text = next(ids for kind, _, ids in rows if kind == "version")
+                self.assertIn(ids["evidence"], evidence_text)
+                with self.assertRaises(psycopg.errors.CheckViolation):
+                    db.execute("""INSERT INTO ccm.snapshots(tenant_id,matter_id,revision,data)
+                                  SELECT tenant_id,matter_id,2,data || '{"decisions":{}}'::jsonb
+                                  FROM ccm.snapshots WHERE tenant_id=%s AND matter_id=%s
+                                    AND revision=1""",
+                               (ids["tenant"], ids["matter"]))
+        finally:
+            with psycopg.connect(os.environ["ADMIN_URL"], autocommit=True) as db:
+                db.execute(sql.SQL("DROP DATABASE IF EXISTS {} WITH (FORCE)").format(
+                    sql.Identifier(name)))

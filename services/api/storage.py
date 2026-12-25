@@ -1,11 +1,12 @@
 """PostgreSQL snapshot adapter for synthetic, matter-wide access.
 
 The application authenticates identity before entry. Do not expose the database
-role to clients. RLS protects excerpts. The domain controls derived content in snapshots.
+role to clients. RLS protects excerpts and derived records. The domain keeps
+review and publication guards over hydrated content.
 """
 import time
 import psycopg
-from uuid import uuid4
+from uuid import UUID, uuid4
 import domain
 from psycopg.types.json import Jsonb
 
@@ -17,14 +18,15 @@ def _check(db):
         SELECT current_user='ccm_runtime' AND session_user=current_user
           AND NOT (r.rolsuper OR r.rolbypassrls OR r.rolcreaterole OR r.rolcreatedb)
           AND current_setting('row_security')='on'
-          AND obj_description('ccm'::regnamespace,'pg_namespace')='ccm-002'
-          AND (SELECT count(*)=8 AND bool_and(c.relrowsecurity AND c.relforcerowsecurity
+          AND obj_description('ccm'::regnamespace,'pg_namespace')='ccm-003'
+          AND (SELECT count(*)=9 AND bool_and(c.relrowsecurity AND c.relforcerowsecurity
                   AND c.relowner<>r.oid AND row_security_active(c.oid)
                   AND NOT has_table_privilege(c.oid,'UPDATE,DELETE,TRUNCATE')
                   AND EXISTS (SELECT FROM pg_policy p WHERE p.polrelid=c.oid))
                FROM pg_class c WHERE c.relnamespace='ccm'::regnamespace
                  AND c.relname IN ('tenants','members','matters','grants',
-                                   'receipts','snapshots','audit','source_payloads') AND c.relkind='r')
+                                   'receipts','snapshots','audit','source_payloads',
+                                   'derived_records') AND c.relkind='r')
         FROM pg_roles r WHERE r.rolname=current_user
     """).fetchone()
     if not valid or not valid[0]:
@@ -47,8 +49,14 @@ def _fresh(source, now):
             and source["fresh_until"] > now)
 
 
-def _hydrate(db, tenant, matter, actor, data):
+def _hydrate(db, tenant, matter, actor, data, revision=0):
     """Require agreement between DB source RLS and the domain ACL."""
+    if revision:
+        rows = db.execute("""SELECT kind,object_id,payload FROM ccm.derived_snapshot(%s,%s,%s)""",
+                          (tenant, matter, revision)).fetchall()
+        for kind, oid, payload in rows:
+            data.setdefault({"decision":"decisions", "version":"versions",
+                             "dependency":"dependencies", "task":"tasks"}[kind], {})[oid] = payload
     sources = data.get("sources", {})
     evidence = data.get("evidence", {})
     now = time.time()
@@ -91,6 +99,26 @@ def _detach(data, previous):
     for source in sources.values():
         source.pop("label", None)
     return payloads
+
+
+def _detach_derived(data):
+    """Move decision, version, event, dependency and task data out of the snapshot."""
+    dependencies = data.get("dependencies", {}) or {}
+    rows = []
+    for kind, key in (("decision","decisions"), ("version","versions"),
+                      ("dependency","dependencies"), ("task","tasks")):
+        for oid, payload in (data.pop(key, {}) or {}).items():
+            ids = set()
+            if kind == "version":
+                ids.update(c.get("evidence_id") for c in payload.get("citations", []))
+                for binding in payload.get("dependencies", []):
+                    dep = dependencies.get(binding.get("dependency_id"), {})
+                    ids.update(c.get("evidence_id") for c in dep.get("changes", []))
+            elif kind == "dependency":
+                ids.update(c.get("evidence_id") for c in payload.get("changes", []))
+            evidence = [UUID(e) for e in sorted(x for x in ids if x)]
+            rows.append((kind, str(oid), payload, evidence))
+    return rows
 
 
 def _receipt(result):
@@ -205,7 +233,7 @@ def _transaction(dsn, tenant, issuer, subject, matter, key, command_hash, callba
                 SELECT revision,data FROM ccm.snapshots WHERE tenant_id=%s AND matter_id=%s
                 ORDER BY revision DESC LIMIT 1
             """, (tenant, matter)).fetchone() or (0, {})
-            previous = _hydrate(db, tenant, matter, actor, data)
+            previous = _hydrate(db, tenant, matter, actor, data, revision)
             if key:
                 receipt = db.execute("""
                     SELECT matter_id::text,revision,access_epoch,local_day,command_hash,result
@@ -221,9 +249,15 @@ def _transaction(dsn, tenant, issuer, subject, matter, key, command_hash, callba
             result = callback(data, actor, roles, owners, today, f"{epoch}:{revision}:{today}")
             if key:
                 revision += 1
+                derived = _detach_derived(data)
                 payloads = _detach(data, previous)
                 db.execute("""INSERT INTO ccm.snapshots(tenant_id,matter_id,revision,data)
                               VALUES (%s,%s,%s,%s)""", (tenant, matter, revision, Jsonb(data)))
+                for kind, oid, payload, evidence in derived:
+                    db.execute("""INSERT INTO ccm.derived_records
+                                  (tenant_id,matter_id,revision,kind,object_id,payload,evidence_ids)
+                                  VALUES (%s,%s,%s,%s,%s,%s,%s)""",
+                               (tenant, matter, revision, kind, oid, Jsonb(payload), evidence))
                 for payload in payloads:
                     db.execute("""INSERT INTO ccm.source_payloads
                                   (tenant_id,matter_id,evidence_id,source_id,label,locator,excerpt)

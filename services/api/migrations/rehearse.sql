@@ -14,7 +14,11 @@ INSERT INTO ccm.matters(tenant_id,id,title) VALUES
 INSERT INTO ccm.snapshots(tenant_id,matter_id,revision,data)
 SELECT '00000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000002',n,
 '{"sources":{"00000000-0000-0000-0000-000000000003":{"id":"00000000-0000-0000-0000-000000000003","state":"available","visibility":"matter","readers":[],"label":"Migration test"}},
-"evidence":{"00000000-0000-0000-0000-000000000004":{"id":"00000000-0000-0000-0000-000000000004","source_id":"00000000-0000-0000-0000-000000000003","locator":"1","quote":"  test Ω  "}}}'::jsonb
+"evidence":{"00000000-0000-0000-0000-000000000004":{"id":"00000000-0000-0000-0000-000000000004","source_id":"00000000-0000-0000-0000-000000000003","locator":"1","quote":"  test Ω  "}},
+"decisions":{"00000000-0000-0000-0000-000000000005":{"id":"00000000-0000-0000-0000-000000000005","revision":1,"published":"00000000-0000-0000-0000-000000000006","working":null,"versions":["00000000-0000-0000-0000-000000000006"]}},
+"versions":{"00000000-0000-0000-0000-000000000006":{"question":"Derived question","outcome":"Derived outcome","rationale":"Derived rationale","events":[{"action":"approved","reason":"Derived reason"}],"citations":[{"evidence_id":"00000000-0000-0000-0000-000000000004","supports":"outcome","explanation":"Derived explanation"}],"dependencies":[]}},
+"dependencies":{"00000000-0000-0000-0000-000000000007":{"id":"00000000-0000-0000-0000-000000000007","kind":"policy","label":"Derived policy","revision":1,"changes":[{"evidence_id":"00000000-0000-0000-0000-000000000004","summary":"Derived summary"}]}},
+"tasks":{"00000000-0000-0000-0000-000000000006/policy/00000000-0000-0000-0000-000000000007":{"version_id":"00000000-0000-0000-0000-000000000006","cause":"policy","cause_ref":"00000000-0000-0000-0000-000000000007"}}}'::jsonb
 FROM generate_series(1,2) AS n;
 COMMIT;
 \ir 002_sources.sql

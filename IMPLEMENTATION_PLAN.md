@@ -11,7 +11,7 @@ G0 is complete. G1–G6 have executable components in the [service build](servic
 | Goal | Ordered tickets | Evidence required to close | Status |
 |---|---|---|---|
 | G0 Reconstruct a change | Core, CLI, cases | Offline baseline and D1 impact walkthrough | Implemented |
-| G1 Establish a private workspace | B01, B02, P01 | Clean service build, authenticated empty workspace, isolation checks | Authenticated service pilot |
+| G1 Establish a private workspace | B01, B02, P01, C01 | Clean service build, authenticated empty workspace, isolation checks, derived-field isolation | Authenticated service pilot; C01 migration 003 verified in synthetic integration |
 | G2 Capture a reason | B03, B04, P02, P03 | Two citations on one draft, blocked wrong-source link | Evidence and draft pilot |
 | G3 Publish safely | B05, P04 | Independent review, stale-write conflict, preserved predecessor | Approval pilot |
 | G4 Recover and reassess | B06, B07, P05, P06 | Revoked access, historical replay and transitive impact | Search and impact pilot |
@@ -23,7 +23,7 @@ B01–B10 are specified in [service orders](docs/backend.md). P01–P10 are spec
 
 ## Start the next change
 
-Continue B02–B04 hardening using the [next migration acceptance criteria](docs/priority-checkpoint.md). Migration 002 protects original payloads. Derived records still need independent database policies. The workspace currently implements selected manual flows in dependency-free ES modules. Typed API generation, remaining interface work, identity rollout and the complete production evaluation programme remain open.
+Continue B02–B04 hardening using the [ten-priority checkpoint](docs/priority-checkpoint.md). C01 landed migration 003: derived decision records, versions, event reasons, dependencies and tasks leave matter snapshots for forced-RLS records, verified by restricted replacement isolation tests and old-binary readiness. Holds and quotation review notes still live in snapshots. The workspace currently implements selected manual flows in dependency-free ES modules. Typed API generation, remaining interface work, identity rollout and the complete production evaluation programme remain open.
 
 ## Module ownership and contract precedence
 
