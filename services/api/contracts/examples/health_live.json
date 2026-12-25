@@ -1,0 +1,29 @@
+{
+  "family": "health",
+  "name": "health_live",
+  "request": {
+    "body": null,
+    "headers": {
+      "Authorization": "Bearer synthetic-rs256-token"
+    },
+    "method": "GET",
+    "path": "/health/live"
+  },
+  "request_schema": null,
+  "response": {
+    "body": {
+      "status": "live"
+    },
+    "headers": {
+      "Cache-Control": "no-store",
+      "X-Request-ID": "10000000-0000-4000-8000-000000000091"
+    },
+    "status": 200
+  },
+  "response_schema": "HealthResponse",
+  "route": {
+    "method": "GET",
+    "path": "/health/live"
+  },
+  "status": "served"
+}

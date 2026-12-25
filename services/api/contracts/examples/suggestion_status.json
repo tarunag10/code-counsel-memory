@@ -1,0 +1,50 @@
+{
+  "family": "suggestions",
+  "name": "suggestion_status",
+  "reference_module": "suggestions",
+  "request": {
+    "body": null,
+    "headers": {
+      "Authorization": "Bearer synthetic-rs256-token"
+    },
+    "method": "GET",
+    "path": "/v1/suggestions/10000000-0000-4000-8000-000000000085"
+  },
+  "request_schema": null,
+  "response": {
+    "body": {
+      "claims": [
+        {
+          "citations": [
+            {
+              "end": 27,
+              "quote": "Trial limited to test data.",
+              "segment_id": "10000000-0000-4000-8000-000000000042",
+              "start": 0
+            }
+          ],
+          "kind": "fact",
+          "language": "en",
+          "text": "Trial limited to test data.",
+          "uncertain": true
+        }
+      ],
+      "expires": 1776254400,
+      "id": "10000000-0000-4000-8000-000000000085",
+      "reviews": [],
+      "revision": 2,
+      "status": "completed"
+    },
+    "headers": {
+      "Cache-Control": "no-store",
+      "X-Request-ID": "10000000-0000-4000-8000-000000000091"
+    },
+    "status": 200
+  },
+  "response_schema": "SuggestionJobResponse",
+  "route": {
+    "method": "GET",
+    "path": "/v1/suggestions/{id}"
+  },
+  "status": "reference_only"
+}

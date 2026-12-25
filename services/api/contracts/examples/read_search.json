@@ -1,0 +1,50 @@
+{
+  "action": "search",
+  "family": "reads",
+  "name": "read_search",
+  "request": {
+    "body": {
+      "jurisdiction": "GB-ENG",
+      "language": "en",
+      "mode": "current",
+      "query": "twice the fees"
+    },
+    "headers": {
+      "Authorization": "Bearer synthetic-rs256-token",
+      "Content-Type": "application/json"
+    },
+    "method": "POST",
+    "path": "/v1/matters/10000000-0000-4000-8000-000000000021/search"
+  },
+  "request_schema": "SearchRequest",
+  "response": {
+    "body": {
+      "items": [
+        {
+          "applicability": "current",
+          "decision_id": "10000000-0000-4000-8000-000000000031",
+          "jurisdictions": [
+            "GB-ENG"
+          ],
+          "language": "en",
+          "question": "Why did we accept twice the fees?",
+          "review_on": "2027-10-01",
+          "state": "approved",
+          "version_id": "10000000-0000-4000-8000-000000000032"
+        }
+      ],
+      "next_cursor": null
+    },
+    "headers": {
+      "Cache-Control": "no-store",
+      "X-Request-ID": "10000000-0000-4000-8000-000000000091"
+    },
+    "status": 200
+  },
+  "response_schema": "SearchResponse",
+  "route": {
+    "method": "POST",
+    "path": "/v1/matters/{matter}/{action}"
+  },
+  "status": "served"
+}

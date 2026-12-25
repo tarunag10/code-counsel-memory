@@ -7,7 +7,7 @@ This service exercises the difficult parts of a legal handover with fictional da
 From this directory with CPython 3.12, the following checks require no packages.
 
 ```sh
-python3.12 -m unittest test_protocol test_domain test_governance test_suggestions test_controls test_ingestion test_matrix test_retrieval test_connectors test_ops test_adjudication -v
+python3.12 -m unittest test_protocol test_domain test_governance test_suggestions test_contracts test_controls test_ingestion test_matrix test_retrieval test_connectors test_ops test_adjudication -v
 ```
 
 For integration, follow the [CI definition](../../.github/workflows/check.yml) in an isolated Linux x86-64 runner. Use a fresh PostgreSQL 16 cluster with database test_memory. Set ADMIN_URL and DATABASE_URL to separate disposable administrator and ccm_runtime connection strings. The bootstrap creates the restricted runtime account. Set its password on the temporary cluster after bootstrap, before running tests. Keep administrative credentials out of application processes. The seed function creates random synthetic tenants. Tests intentionally exercise denied operations. Destroy the disposable cluster after the run.
@@ -71,12 +71,25 @@ A verified editor captures an excerpt. This digest is illustrative. The service 
 
 Use the returned evidence ID in separate outcome and rationale citations. Submit the draft at revision 1. A different reviewer approves the exact version at revision 2. Capture a changed source with add_evidence against its own revision. The decision now leaves current search and appears in the review queue. [The handover test](test_app.py) checks this sequence through the HTTP boundary.
 
+## Typed contracts and examples
+
+Generate the deterministic OpenAPI 3.1 contract from the FastAPI app and the browser route/enum projection with the service environment:
+
+```sh
+.venv/bin/python contracts/generate.py
+# optional local drift check: .venv/bin/python contracts/generate.py --check
+```
+
+This writes [openapi.json](contracts/openapi.json) and [contracts.generated.mjs](../../apps/web/contracts.generated.mjs). The browser client imports generated route paths and the generated read-action list. CI regenerates both files and runs `git diff --exit-code`, so a stale contract fails the build. The OpenAPI document is sorted, uses OpenAPI 3.1 and includes the action-to-schema map in `x-actions` for the pilot command transport.
+
+Reviewed synthetic request/response pairs live in [contracts/examples](contracts/examples/README.md). [test_contracts.py](test_contracts.py) validates every pair against the generated component schemas, checks route classification, and exercises the X01/X02 reference contracts. Examples for governance and suggestions are marked `reference_only`: `app.py` does not yet register `/v1/governance/*` or `/v1/suggestions*`; their schemas and tests describe [governance.py](governance.py) and [suggestions.py](suggestions.py). The target resource routes in [the backend orders](../../docs/backend.md) remain planned. See [the governance notes](governance.md) for the reference pause behavior and remaining integration gates.
+
 ## Boundaries to preserve
 
 * PostgreSQL enforces tenant, member and matter policies. Source payloads and derived decision records also have forced database policies tied to current grants and latest source permissions and freshness. Matter snapshots omit decision, version, event, dependency and task fields; the service hydrates them from the database for a verified member. Draft visibility and publication guards remain in Python. The service database login must never be handed to clients. A compromised application process is outside this isolation model.
 * Append-only JSONB snapshots simplify rollback on command failure. The implementation serialises a tenant's requests and copies the matter on every mutation. It caps decisions at 1,000 per matter. Database growth, snapshot retention, migration, load and recovery qualification are open. Receipt replay requires the same local day, epoch and revision. No automatic purge exists.
 * Successful reads, writes and retries append an audit entry. Verified member denials inside storage use a separate transaction without guessed target IDs. Pre-authentication failures, pre-storage parsing failures and unauthorised identities are outside that sink. The audit status uses 200 for successful transactions including creations. An external immutable sink is outstanding.
 * Search uses Unicode case folding and substring matching. Known-at reconstructs recorded events under current visibility. It does not infer historical permissions or applicable law. Human-entered language and jurisdiction labels use a limited pilot list. The [matrix](../../evals/service/handover.json) runs 4 languages × 8 conditions × 4 roles, separately from the broader qualification programme.
-* The hold register records requests and releases. No disposal worker exists. The [manifest and suggestion simulations](governance.md) remain isolated from destructive actions. The connected quotation exercise rechecks source versions, access epoch, actor and expiry. It has no inference provider.
+* The hold register records requests and releases. No disposal worker exists. The [manifest and suggestion simulations](governance.md) remain isolated from destructive actions. `Governance.pause()`/`resume()` cycle the reference rehearsal to test rollback while active holds stay enforced. The connected quotation exercise rechecks source versions, access epoch, actor and expiry. It has no inference provider.
 * [Import logic](ingestion.py) is an internal simulation with monotonically increasing provider revisions, claims, lease expiry, retries, permission checks, revocation and quarantine. It requires a trusted caller to pass fresh metadata and serialize state. The durable worker and Graph feed reader require explicit invocation. No live scheduler, provider ACL resolver or parser sandbox is enabled. Never use this path to ingest customer documents.
 * Rollback for this test build means stopping the test process, preserving the redacted failing check and recreating an empty isolated cluster at a reviewed revision. No migration or rollback of a real customer database is supported.

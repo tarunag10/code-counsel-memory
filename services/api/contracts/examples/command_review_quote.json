@@ -1,0 +1,40 @@
+{
+  "action": "review_quote",
+  "family": "commands",
+  "name": "command_review_quote",
+  "request": {
+    "body": {
+      "disposition": "edit",
+      "id": "10000000-0000-4000-8000-000000000071",
+      "index": 0,
+      "text": "Trial limited to synthetic records only."
+    },
+    "headers": {
+      "Authorization": "Bearer synthetic-rs256-token",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "10000000-0000-4000-8000-0000000000a1",
+      "If-Match": "\"1\""
+    },
+    "method": "POST",
+    "path": "/v1/matters/10000000-0000-4000-8000-000000000021/review_quote"
+  },
+  "request_schema": "ReviewQuoteRequest",
+  "response": {
+    "body": {
+      "id": "10000000-0000-4000-8000-000000000071",
+      "revision": 2
+    },
+    "headers": {
+      "Cache-Control": "no-store",
+      "ETag": "\"2\"",
+      "X-Request-ID": "10000000-0000-4000-8000-000000000091"
+    },
+    "status": 200
+  },
+  "response_schema": "QuoteStateResponse",
+  "route": {
+    "method": "POST",
+    "path": "/v1/matters/{matter}/{action}"
+  },
+  "status": "served"
+}

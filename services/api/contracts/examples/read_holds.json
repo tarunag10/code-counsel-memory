@@ -1,0 +1,48 @@
+{
+  "action": "holds",
+  "family": "reads",
+  "name": "read_holds",
+  "request": {
+    "body": {},
+    "headers": {
+      "Authorization": "Bearer synthetic-rs256-token",
+      "Content-Type": "application/json"
+    },
+    "method": "POST",
+    "path": "/v1/matters/10000000-0000-4000-8000-000000000021/holds"
+  },
+  "request_schema": "HoldsRequest",
+  "response": {
+    "body": {
+      "items": [
+        {
+          "active": true,
+          "events": [
+            {
+              "action": "hold",
+              "actor": "10000000-0000-4000-8000-000000000011",
+              "at": "2027-04-15T12:00:00+00:00",
+              "reason": "Regulatory inquiry",
+              "request_id": null
+            }
+          ],
+          "id": "10000000-0000-4000-8000-000000000061",
+          "request": null,
+          "revision": 1
+        }
+      ],
+      "next_cursor": null
+    },
+    "headers": {
+      "Cache-Control": "no-store",
+      "X-Request-ID": "10000000-0000-4000-8000-000000000091"
+    },
+    "status": 200
+  },
+  "response_schema": "HoldsResponse",
+  "route": {
+    "method": "POST",
+    "path": "/v1/matters/{matter}/{action}"
+  },
+  "status": "served"
+}

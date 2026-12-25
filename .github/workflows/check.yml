@@ -42,6 +42,10 @@ jobs:
           python3.12 -m venv .venv
           .venv/bin/python -m pip install --only-binary=:all: --require-hashes -r requirements-linux-py312.lock
           .venv/bin/python -m pip check
+      - name: Check generated contracts
+        run: |
+          .venv/bin/python contracts/generate.py
+          git -C ../.. diff --exit-code -- services/api/contracts/openapi.json apps/web/contracts.generated.mjs
       - run: |
           psql "$ADMIN_URL" -v ON_ERROR_STOP=1 -f schema.sql
           psql "$ADMIN_URL" -v ON_ERROR_STOP=1 -f migrations/rehearse.sql

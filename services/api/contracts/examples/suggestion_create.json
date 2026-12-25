@@ -1,0 +1,39 @@
+{
+  "family": "suggestions",
+  "name": "suggestion_create",
+  "reference_module": "suggestions",
+  "request": {
+    "body": {
+      "evidence_ids": [
+        "10000000-0000-4000-8000-000000000042"
+      ],
+      "language": "en",
+      "matter_id": "10000000-0000-4000-8000-000000000021"
+    },
+    "headers": {
+      "Authorization": "Bearer synthetic-rs256-token",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "10000000-0000-4000-8000-0000000000a1"
+    },
+    "method": "POST",
+    "path": "/v1/suggestions"
+  },
+  "request_schema": "SuggestionCreateRequest",
+  "response": {
+    "body": {
+      "id": "10000000-0000-4000-8000-000000000085",
+      "status": "queued"
+    },
+    "headers": {
+      "Cache-Control": "no-store",
+      "X-Request-ID": "10000000-0000-4000-8000-000000000091"
+    },
+    "status": 202
+  },
+  "response_schema": "SuggestionAcceptedResponse",
+  "route": {
+    "method": "POST",
+    "path": "/v1/suggestions"
+  },
+  "status": "reference_only"
+}

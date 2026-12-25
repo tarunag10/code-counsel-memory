@@ -1,0 +1,52 @@
+{
+  "action": "quotes",
+  "family": "reads",
+  "name": "read_quotes",
+  "request": {
+    "body": {
+      "id": "10000000-0000-4000-8000-000000000071"
+    },
+    "headers": {
+      "Authorization": "Bearer synthetic-rs256-token",
+      "Content-Type": "application/json"
+    },
+    "method": "POST",
+    "path": "/v1/matters/10000000-0000-4000-8000-000000000021/quotes"
+  },
+  "request_schema": "QuotesRequest",
+  "response": {
+    "body": {
+      "claims": [
+        {
+          "citations": [
+            {
+              "end": 27,
+              "quote": "Trial limited to test data.",
+              "segment_id": "10000000-0000-4000-8000-000000000042",
+              "start": 0
+            }
+          ],
+          "kind": "fact",
+          "language": "en",
+          "text": "Trial limited to test data.",
+          "uncertain": true
+        }
+      ],
+      "expires": 1776254400,
+      "id": "10000000-0000-4000-8000-000000000071",
+      "reviews": [],
+      "revision": 1
+    },
+    "headers": {
+      "Cache-Control": "no-store",
+      "X-Request-ID": "10000000-0000-4000-8000-000000000091"
+    },
+    "status": 200
+  },
+  "response_schema": "QuotesResponse",
+  "route": {
+    "method": "POST",
+    "path": "/v1/matters/{matter}/{action}"
+  },
+  "status": "served"
+}

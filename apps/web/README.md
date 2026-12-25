@@ -20,6 +20,6 @@ For an authorised demo run from this directory, use a loopback static server, fo
 
 ## Tests and boundaries
 
-Run Node 22 or later with `node --test` then `node smoke.mjs` in this directory. The smoke check uses a disposable loopback server and a temporary headless Chrome profile at desktop and narrow widths. It exercises the synthetic UI only. Chrome must be installed. No npm packages are needed.
+Run Node 22 or later with `node --test` then `node smoke.mjs` in this directory. The smoke check uses a disposable loopback server and a temporary headless Chrome profile at desktop and narrow widths. It exercises the synthetic UI only. Chrome must be installed. No npm packages are needed. `contracts.generated.mjs` is read-only generated output from `services/api/contracts/generate.py`; the client imports its route paths and read-action list. Regenerate the portable HTML with `node portable.mjs` after contract or client edits.
 
 The dependency-free ES module pilot covers parts of P01–P05 against the command API. It does not implement a complete production web application. Structured entity, translation, arbitrary owner assignment, revisions, withdrawal, dependency creation, full document previews and case-by-case comparison remain outstanding. The demo simulates only the visible flow with a fixed set of fictional states. It cannot validate grants, actual calendar applicability or persistence. Outstanding checks include a real test issuer browser journey, accessibility audit, screen-reader testing, CSP deployment and session expiry across devices.

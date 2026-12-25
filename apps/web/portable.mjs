@@ -2,10 +2,11 @@
 import {readFile,writeFile} from "node:fs/promises";
 import {createHash} from "node:crypto";
 const read=name=>readFile(new URL(name,import.meta.url),"utf8");
-const [template,client,demo,workspace,style]=await Promise.all(
-  ["index.html","client.mjs","demo.mjs","workspace.mjs","workspace.css"].map(read));
+const [template,contracts,client,demo,workspace,style]=await Promise.all(
+  ["index.html","contracts.generated.mjs","client.mjs","demo.mjs","workspace.mjs","workspace.css"].map(read));
 const plain=text=>text.replace(/^import .*$/gm,"").replace(/^export /gm,"");
-const js = [plain(client.replace(/export function session[\s\S]+?(?=export const label)/,"")),
+const js = [plain(contracts),
+            plain(client.replace(/export function session[\s\S]+?(?=export const label)/,"")),
             plain(demo),plain(workspace).replace('const service=document.documentElement.hasAttribute("data-service");',
             "const service=false;").replace('else start((await import("./demo.mjs")).demo());',"else start(demo());")].join("\n");
 if(/<\/script|\bfetch\b|import\(/i.test(js)) throw Error("Unresolved dependency");

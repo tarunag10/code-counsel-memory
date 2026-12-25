@@ -1,0 +1,38 @@
+{
+  "action": "hold",
+  "family": "commands",
+  "name": "command_hold",
+  "request": {
+    "body": {
+      "reason": "Regulatory inquiry"
+    },
+    "headers": {
+      "Authorization": "Bearer synthetic-rs256-token",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "10000000-0000-4000-8000-0000000000a1"
+    },
+    "method": "POST",
+    "path": "/v1/matters/10000000-0000-4000-8000-000000000021/hold"
+  },
+  "request_schema": "HoldRequest",
+  "response": {
+    "body": {
+      "active": true,
+      "id": "10000000-0000-4000-8000-000000000061",
+      "request_id": null,
+      "revision": 1
+    },
+    "headers": {
+      "Cache-Control": "no-store",
+      "ETag": "\"1\"",
+      "X-Request-ID": "10000000-0000-4000-8000-000000000091"
+    },
+    "status": 201
+  },
+  "response_schema": "HoldStateResponse",
+  "route": {
+    "method": "POST",
+    "path": "/v1/matters/{matter}/{action}"
+  },
+  "status": "served"
+}

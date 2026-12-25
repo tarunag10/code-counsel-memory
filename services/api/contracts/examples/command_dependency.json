@@ -1,0 +1,40 @@
+{
+  "action": "dependency",
+  "family": "commands",
+  "name": "command_dependency",
+  "request": {
+    "body": {
+      "kind": "policy",
+      "label": "Supplier insurance policy"
+    },
+    "headers": {
+      "Authorization": "Bearer synthetic-rs256-token",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "10000000-0000-4000-8000-0000000000a1"
+    },
+    "method": "POST",
+    "path": "/v1/matters/10000000-0000-4000-8000-000000000021/dependency"
+  },
+  "request_schema": "DependencyRequest",
+  "response": {
+    "body": {
+      "changes": [],
+      "id": "10000000-0000-4000-8000-000000000051",
+      "kind": "policy",
+      "label": "Supplier insurance policy",
+      "revision": 1
+    },
+    "headers": {
+      "Cache-Control": "no-store",
+      "ETag": "\"1\"",
+      "X-Request-ID": "10000000-0000-4000-8000-000000000091"
+    },
+    "status": 201
+  },
+  "response_schema": "DependencyResponse",
+  "route": {
+    "method": "POST",
+    "path": "/v1/matters/{matter}/{action}"
+  },
+  "status": "served"
+}

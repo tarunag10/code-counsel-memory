@@ -145,7 +145,7 @@ class Service(unittest.TestCase):
         self.assertEqual(post("quotes", identity).status_code, 409)
 
     def test_assets(self):
-        for file in ("index.html","workspace.html","workspace.mjs","workspace.css","client.mjs","demo.mjs"):
+        for file in ("index.html","workspace.html","workspace.mjs","workspace.css","client.mjs","demo.mjs","contracts.generated.mjs"):
             reply = self.client.get("/ui/"+file)
             self.assertEqual(reply.status_code, 200)
             self.assertEqual(reply.headers["x-frame-options"], "DENY")

@@ -8,7 +8,7 @@ import assert from "node:assert/strict";
 const dir=await mkdtemp(tmpdir()+"/memory-");
 const server=createServer(async(req,res)=>{
   const file=req.url.slice(1);
-  if(!["index.html","workspace.mjs","workspace.css","client.mjs","demo.mjs","probe.mjs"].includes(file)) return res.writeHead(404).end();
+  if(!["index.html","workspace.mjs","workspace.css","client.mjs","demo.mjs","contracts.generated.mjs","probe.mjs"].includes(file)) return res.writeHead(404).end();
   res.setHeader("Content-Type",file.endsWith(".mjs")?"text/javascript":file.endsWith(".css")?"text/css":"text/html");
   if(file==="probe.mjs") return res.end(`
     import "./workspace.mjs";

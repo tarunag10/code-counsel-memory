@@ -1,0 +1,3104 @@
+{
+  "components": {
+    "schemas": {
+      "Action": {
+        "enum": [
+          "add_evidence",
+          "approve",
+          "change",
+          "dependency",
+          "detail",
+          "draft",
+          "evidence",
+          "get_evidence",
+          "history",
+          "hold",
+          "holds",
+          "impact",
+          "queue",
+          "quote_job",
+          "quotes",
+          "reject",
+          "release",
+          "request_release",
+          "review_quote",
+          "revise",
+          "search",
+          "source",
+          "submit",
+          "withdraw"
+        ],
+        "type": "string"
+      },
+      "AddEvidenceRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "digest": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "locator": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "quote": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "source_version": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "digest",
+          "id",
+          "locator",
+          "quote",
+          "source_version"
+        ],
+        "type": "object"
+      },
+      "Applicability": {
+        "enum": [
+          "current",
+          "review_required",
+          "superseded",
+          "unpublished",
+          "withdrawn"
+        ],
+        "type": "string"
+      },
+      "ChangeRecord": {
+        "additionalProperties": false,
+        "properties": {
+          "actor_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "effective_on": {
+            "format": "date",
+            "type": "string"
+          },
+          "evidence_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "recorded_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "revision": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "summary": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "actor_id",
+          "effective_on",
+          "evidence_id",
+          "id",
+          "recorded_at",
+          "revision",
+          "summary"
+        ],
+        "type": "object"
+      },
+      "ChangeRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "effective_on": {
+            "format": "date",
+            "type": "string"
+          },
+          "evidence_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "summary": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "effective_on",
+          "evidence_id",
+          "id",
+          "summary"
+        ],
+        "type": "object"
+      },
+      "ChangeResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "change_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "revision": {
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "change_id",
+          "id",
+          "revision"
+        ],
+        "type": "object"
+      },
+      "Citation": {
+        "additionalProperties": false,
+        "properties": {
+          "evidence_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "explanation": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "supports": {
+            "$ref": "#/components/schemas/CitationSupports"
+          }
+        },
+        "required": [
+          "evidence_id",
+          "explanation",
+          "supports"
+        ],
+        "type": "object"
+      },
+      "CitationSupports": {
+        "enum": [
+          "assumption",
+          "outcome",
+          "rationale"
+        ],
+        "type": "string"
+      },
+      "Claim": {
+        "additionalProperties": false,
+        "properties": {
+          "citations": {
+            "items": {
+              "$ref": "#/components/schemas/ClaimCitation"
+            },
+            "maxItems": 4,
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "kind": {
+            "$ref": "#/components/schemas/ClaimKind"
+          },
+          "language": {
+            "pattern": "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$",
+            "type": "string"
+          },
+          "text": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "uncertain": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "citations",
+          "kind",
+          "language",
+          "text",
+          "uncertain"
+        ],
+        "type": "object"
+      },
+      "ClaimCitation": {
+        "additionalProperties": false,
+        "properties": {
+          "end": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "quote": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "segment_id": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "start": {
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "end",
+          "quote",
+          "segment_id",
+          "start"
+        ],
+        "type": "object"
+      },
+      "ClaimKind": {
+        "enum": [
+          "fact",
+          "outcome",
+          "question",
+          "rationale"
+        ],
+        "type": "string"
+      },
+      "DecisionResult": {
+        "additionalProperties": false,
+        "properties": {
+          "applicability": {
+            "$ref": "#/components/schemas/Applicability"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "revision": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "state": {
+            "$ref": "#/components/schemas/DecisionState"
+          },
+          "version_id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "applicability",
+          "id",
+          "revision",
+          "state",
+          "version_id"
+        ],
+        "type": "object"
+      },
+      "DecisionState": {
+        "enum": [
+          "approved",
+          "draft",
+          "pending",
+          "rejected",
+          "superseded",
+          "withdrawn"
+        ],
+        "type": "string"
+      },
+      "DependencyBinding": {
+        "additionalProperties": false,
+        "properties": {
+          "dependency_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "observed_revision": {
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "dependency_id",
+          "observed_revision"
+        ],
+        "type": "object"
+      },
+      "DependencyKind": {
+        "enum": [
+          "authority",
+          "contract",
+          "decision",
+          "fact",
+          "policy"
+        ],
+        "type": "string"
+      },
+      "DependencyRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/DependencyKind"
+          },
+          "label": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "target_id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "label"
+        ],
+        "type": "object"
+      },
+      "DependencyResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "changes": {
+            "items": {
+              "$ref": "#/components/schemas/ChangeRecord"
+            },
+            "maxItems": 100,
+            "type": "array"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/DependencyKind"
+          },
+          "label": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "revision": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "target_id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "changes",
+          "id",
+          "kind",
+          "label",
+          "revision"
+        ],
+        "type": "object"
+      },
+      "DetailRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "DetailResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "published": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/VersionDescription"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "revision": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "working": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/VersionDescription"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "published",
+          "revision",
+          "working"
+        ],
+        "type": "object"
+      },
+      "Disposition": {
+        "enum": [
+          "accept",
+          "dismiss",
+          "edit"
+        ],
+        "type": "string"
+      },
+      "DraftRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "alternatives": {
+            "items": {
+              "maxLength": 8000,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 100,
+            "type": "array"
+          },
+          "assumptions": {
+            "items": {
+              "maxLength": 8000,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "type": "array"
+          },
+          "citations": {
+            "items": {
+              "$ref": "#/components/schemas/Citation"
+            },
+            "maxItems": 100,
+            "minItems": 2,
+            "type": "array"
+          },
+          "dependencies": {
+            "items": {
+              "$ref": "#/components/schemas/DependencyBinding"
+            },
+            "maxItems": 100,
+            "type": "array"
+          },
+          "effective_on": {
+            "format": "date",
+            "type": "string"
+          },
+          "expires_on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "jurisdictions": {
+            "items": {
+              "$ref": "#/components/schemas/Jurisdiction"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "type": "array"
+          },
+          "language": {
+            "$ref": "#/components/schemas/Language"
+          },
+          "outcome": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "owner_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "question": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "rationale": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "review_on": {
+            "format": "date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "alternatives",
+          "assumptions",
+          "citations",
+          "dependencies",
+          "effective_on",
+          "jurisdictions",
+          "language",
+          "outcome",
+          "owner_id",
+          "question",
+          "rationale",
+          "review_on"
+        ],
+        "type": "object"
+      },
+      "ErrorResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "fields": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 100,
+            "type": "array"
+          },
+          "request_id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "fields",
+          "request_id"
+        ],
+        "type": "object"
+      },
+      "Event": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "$ref": "#/components/schemas/EventAction"
+          },
+          "actor_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "ordinal": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "reason": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "recorded_at": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "action",
+          "actor_id",
+          "ordinal",
+          "reason",
+          "recorded_at"
+        ],
+        "type": "object"
+      },
+      "EventAction": {
+        "enum": [
+          "approved",
+          "draft",
+          "pending",
+          "rejected",
+          "superseded",
+          "withdrawn"
+        ],
+        "type": "string"
+      },
+      "EvidenceDetailResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "captured_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "captured_by": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "digest": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "label": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "locator": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "provenance": {
+            "enum": [
+              "caller_asserted"
+            ],
+            "type": "string"
+          },
+          "quote": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "revision": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "source_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "source_version": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "state": {
+            "$ref": "#/components/schemas/SourceState"
+          }
+        },
+        "required": [
+          "captured_at",
+          "captured_by",
+          "digest",
+          "id",
+          "label",
+          "locator",
+          "provenance",
+          "quote",
+          "revision",
+          "source_id",
+          "source_version",
+          "state"
+        ],
+        "type": "object"
+      },
+      "EvidenceRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "digest": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "label": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "locator": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "quote": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "source_version": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "digest",
+          "label",
+          "locator",
+          "quote",
+          "source_version"
+        ],
+        "type": "object"
+      },
+      "EvidenceResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "captured_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "captured_by": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "digest": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "label": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "locator": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "provenance": {
+            "enum": [
+              "caller_asserted"
+            ],
+            "type": "string"
+          },
+          "quote": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "revision": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "source_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "source_version": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "captured_at",
+          "captured_by",
+          "digest",
+          "id",
+          "label",
+          "locator",
+          "provenance",
+          "quote",
+          "revision",
+          "source_id",
+          "source_version"
+        ],
+        "type": "object"
+      },
+      "GetEvidenceRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "GovernanceAction": {
+        "enum": [
+          "dispose",
+          "export",
+          "hold",
+          "release_hold"
+        ],
+        "type": "string"
+      },
+      "GovernanceApproveRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "digest": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "revision": {
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "digest",
+          "revision"
+        ],
+        "type": "object"
+      },
+      "GovernanceAuditEvent": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "$ref": "#/components/schemas/GovernanceAction"
+          },
+          "actor": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "proposal_id": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "revision": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "state": {
+            "$ref": "#/components/schemas/GovernanceState"
+          }
+        },
+        "required": [
+          "action",
+          "actor",
+          "proposal_id",
+          "revision",
+          "state"
+        ],
+        "type": "object"
+      },
+      "GovernanceAuditSearchRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "cursor": {
+            "type": "string"
+          },
+          "end": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "matter_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "start": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "GovernanceAuditSearchResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/GovernanceAuditEvent"
+            },
+            "maxItems": 100,
+            "type": "array"
+          },
+          "next_cursor": {
+            "$ref": "#/components/schemas/PageCursor"
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor"
+        ],
+        "type": "object"
+      },
+      "GovernanceProposal": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "$ref": "#/components/schemas/GovernanceAction"
+          },
+          "digest": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "id": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "revision": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "state": {
+            "$ref": "#/components/schemas/GovernanceState"
+          }
+        },
+        "required": [
+          "action",
+          "digest",
+          "id",
+          "revision",
+          "state"
+        ],
+        "type": "object"
+      },
+      "GovernanceProposalRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "$ref": "#/components/schemas/GovernanceAction"
+          },
+          "matter_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "object_ids": {
+            "items": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "prior_hold_id": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "action",
+          "matter_id",
+          "object_ids",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "GovernanceState": {
+        "enum": [
+          "active",
+          "approved",
+          "pending",
+          "released"
+        ],
+        "type": "string"
+      },
+      "HealthResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "enum": [
+              "live",
+              "ready"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "type": "object"
+      },
+      "HistoryRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "cursor": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "limit": {
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "HistoryResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/VersionDescription"
+            },
+            "maxItems": 100,
+            "type": "array"
+          },
+          "next_cursor": {
+            "$ref": "#/components/schemas/PageCursor"
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor"
+        ],
+        "type": "object"
+      },
+      "HoldEvent": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "hold",
+              "release",
+              "request_release"
+            ],
+            "type": "string"
+          },
+          "actor": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "request_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "action",
+          "actor",
+          "at",
+          "reason",
+          "request_id"
+        ],
+        "type": "object"
+      },
+      "HoldRecord": {
+        "additionalProperties": false,
+        "properties": {
+          "active": {
+            "type": "boolean"
+          },
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/HoldEvent"
+            },
+            "maxItems": 100,
+            "type": "array"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "request": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HoldRequestRecord"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "revision": {
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "active",
+          "events",
+          "id",
+          "request",
+          "revision"
+        ],
+        "type": "object"
+      },
+      "HoldRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "reason": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "reason"
+        ],
+        "type": "object"
+      },
+      "HoldRequestRecord": {
+        "additionalProperties": false,
+        "properties": {
+          "actor": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "epoch": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "actor",
+          "epoch",
+          "id"
+        ],
+        "type": "object"
+      },
+      "HoldStateResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "active": {
+            "type": "boolean"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "request_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "revision": {
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "active",
+          "id",
+          "request_id",
+          "revision"
+        ],
+        "type": "object"
+      },
+      "HoldsRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "cursor": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "limit": {
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "HoldsResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/HoldRecord"
+            },
+            "maxItems": 100,
+            "type": "array"
+          },
+          "next_cursor": {
+            "$ref": "#/components/schemas/PageCursor"
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor"
+        ],
+        "type": "object"
+      },
+      "ImpactItem": {
+        "additionalProperties": false,
+        "properties": {
+          "decision_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "depth": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "version_id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "decision_id",
+          "depth",
+          "version_id"
+        ],
+        "type": "object"
+      },
+      "ImpactRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "cursor": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "dependency_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "limit": {
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "dependency_id"
+        ],
+        "type": "object"
+      },
+      "ImpactResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ImpactItem"
+            },
+            "maxItems": 1000,
+            "type": "array"
+          },
+          "next_cursor": {
+            "$ref": "#/components/schemas/PageCursor"
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor"
+        ],
+        "type": "object"
+      },
+      "Jurisdiction": {
+        "enum": [
+          "AE",
+          "AU",
+          "BR",
+          "CA",
+          "DE",
+          "EU",
+          "FR",
+          "GB",
+          "GB-ENG",
+          "GB-NIR",
+          "GB-SCT",
+          "GB-WLS",
+          "IN",
+          "JP",
+          "SG",
+          "US",
+          "US-CA",
+          "US-NY"
+        ],
+        "type": "string"
+      },
+      "Language": {
+        "enum": [
+          "ar",
+          "de",
+          "en",
+          "en-GB",
+          "en-IN",
+          "en-US",
+          "es",
+          "fr",
+          "hi",
+          "ja",
+          "pt-BR"
+        ],
+        "type": "string"
+      },
+      "MatterSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "restricted": {
+            "type": "boolean"
+          },
+          "roles": {
+            "items": {
+              "$ref": "#/components/schemas/Role"
+            },
+            "maxItems": 4,
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "title": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "zone": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "restricted",
+          "roles",
+          "title",
+          "zone"
+        ],
+        "type": "object"
+      },
+      "MeResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "access_epoch": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "matters": {
+            "items": {
+              "$ref": "#/components/schemas/MatterSummary"
+            },
+            "maxItems": 100,
+            "type": "array"
+          },
+          "member_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "tenant_id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "access_epoch",
+          "matters",
+          "member_id",
+          "tenant_id"
+        ],
+        "type": "object"
+      },
+      "PageCursor": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "QueueRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "cursor": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "limit": {
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "QueueResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/SearchItem"
+            },
+            "maxItems": 100,
+            "type": "array"
+          },
+          "next_cursor": {
+            "$ref": "#/components/schemas/PageCursor"
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor"
+        ],
+        "type": "object"
+      },
+      "QuoteJobRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "evidence_ids": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "maxItems": 8,
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "language": {
+            "$ref": "#/components/schemas/Language"
+          },
+          "strategy": {
+            "$ref": "#/components/schemas/QuoteStrategy"
+          }
+        },
+        "required": [
+          "evidence_ids",
+          "language"
+        ],
+        "type": "object"
+      },
+      "QuoteStateResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "revision": {
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "revision"
+        ],
+        "type": "object"
+      },
+      "QuoteStrategy": {
+        "enum": [
+          "literal",
+          "minutes"
+        ],
+        "type": "string"
+      },
+      "QuotesRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "QuotesResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "claims": {
+            "items": {
+              "$ref": "#/components/schemas/Claim"
+            },
+            "maxItems": 12,
+            "type": "array"
+          },
+          "expires": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "reviews": {
+            "items": {
+              "$ref": "#/components/schemas/Review"
+            },
+            "maxItems": 100,
+            "type": "array"
+          },
+          "revision": {
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "claims",
+          "expires",
+          "id",
+          "reviews",
+          "revision"
+        ],
+        "type": "object"
+      },
+      "ReleaseRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "request_id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "reason",
+          "request_id"
+        ],
+        "type": "object"
+      },
+      "RequestReleaseRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "RetrievalStrategy": {
+        "enum": [
+          "hybrid",
+          "literal"
+        ],
+        "type": "string"
+      },
+      "Review": {
+        "additionalProperties": false,
+        "properties": {
+          "actor": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "disposition": {
+            "$ref": "#/components/schemas/Disposition"
+          },
+          "index": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "text": {
+            "anyOf": [
+              {
+                "maxLength": 2000,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "actor",
+          "disposition",
+          "index",
+          "text"
+        ],
+        "type": "object"
+      },
+      "ReviewQuoteRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "disposition": {
+            "$ref": "#/components/schemas/Disposition"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "index": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "text": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "disposition",
+          "id",
+          "index"
+        ],
+        "type": "object"
+      },
+      "ReviseRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "alternatives": {
+            "items": {
+              "maxLength": 8000,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 100,
+            "type": "array"
+          },
+          "assumptions": {
+            "items": {
+              "maxLength": 8000,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "type": "array"
+          },
+          "base_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "citations": {
+            "items": {
+              "$ref": "#/components/schemas/Citation"
+            },
+            "maxItems": 100,
+            "minItems": 2,
+            "type": "array"
+          },
+          "dependencies": {
+            "items": {
+              "$ref": "#/components/schemas/DependencyBinding"
+            },
+            "maxItems": 100,
+            "type": "array"
+          },
+          "effective_on": {
+            "format": "date",
+            "type": "string"
+          },
+          "expires_on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "jurisdictions": {
+            "items": {
+              "$ref": "#/components/schemas/Jurisdiction"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "type": "array"
+          },
+          "language": {
+            "$ref": "#/components/schemas/Language"
+          },
+          "outcome": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "owner_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "question": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "rationale": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "review_on": {
+            "format": "date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "alternatives",
+          "assumptions",
+          "base_id",
+          "citations",
+          "dependencies",
+          "effective_on",
+          "id",
+          "jurisdictions",
+          "language",
+          "outcome",
+          "owner_id",
+          "question",
+          "rationale",
+          "reason",
+          "review_on"
+        ],
+        "type": "object"
+      },
+      "Role": {
+        "enum": [
+          "custodian",
+          "editor",
+          "reader",
+          "reviewer"
+        ],
+        "type": "string"
+      },
+      "SearchItem": {
+        "additionalProperties": false,
+        "properties": {
+          "applicability": {
+            "$ref": "#/components/schemas/Applicability"
+          },
+          "decision_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "jurisdictions": {
+            "items": {
+              "$ref": "#/components/schemas/Jurisdiction"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "type": "array"
+          },
+          "language": {
+            "$ref": "#/components/schemas/Language"
+          },
+          "question": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "review_on": {
+            "format": "date",
+            "type": "string"
+          },
+          "state": {
+            "$ref": "#/components/schemas/DecisionState"
+          },
+          "version_id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "applicability",
+          "decision_id",
+          "jurisdictions",
+          "language",
+          "question",
+          "review_on",
+          "state",
+          "version_id"
+        ],
+        "type": "object"
+      },
+      "SearchMode": {
+        "enum": [
+          "current",
+          "history",
+          "review_required"
+        ],
+        "type": "string"
+      },
+      "SearchRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "cursor": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "jurisdiction": {
+            "$ref": "#/components/schemas/Jurisdiction"
+          },
+          "known_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "language": {
+            "$ref": "#/components/schemas/Language"
+          },
+          "limit": {
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "mode": {
+            "$ref": "#/components/schemas/SearchMode"
+          },
+          "query": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "retrieval": {
+            "$ref": "#/components/schemas/RetrievalStrategy"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      },
+      "SearchResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/SearchItem"
+            },
+            "maxItems": 100,
+            "type": "array"
+          },
+          "next_cursor": {
+            "$ref": "#/components/schemas/PageCursor"
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor"
+        ],
+        "type": "object"
+      },
+      "SourceRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "readers": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "maxItems": 100,
+            "minItems": 0,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "state": {
+            "$ref": "#/components/schemas/SourceState"
+          },
+          "visibility": {
+            "$ref": "#/components/schemas/SourceVisibility"
+          }
+        },
+        "required": [
+          "id",
+          "readers",
+          "state",
+          "visibility"
+        ],
+        "type": "object"
+      },
+      "SourceResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "revision": {
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "revision"
+        ],
+        "type": "object"
+      },
+      "SourceState": {
+        "enum": [
+          "available",
+          "quarantined",
+          "retired"
+        ],
+        "type": "string"
+      },
+      "SourceVisibility": {
+        "enum": [
+          "allowlist",
+          "matter"
+        ],
+        "type": "string"
+      },
+      "StoredDependencyBinding": {
+        "additionalProperties": false,
+        "properties": {
+          "dependency_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "observed_revision": {
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "dependency_id",
+          "observed_revision"
+        ],
+        "type": "object"
+      },
+      "SuggestionAcceptedResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/SuggestionStatus"
+          }
+        },
+        "required": [
+          "id",
+          "status"
+        ],
+        "type": "object"
+      },
+      "SuggestionCreateRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "evidence_ids": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "maxItems": 8,
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "language": {
+            "pattern": "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$",
+            "type": "string"
+          },
+          "matter_id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "evidence_ids",
+          "language",
+          "matter_id"
+        ],
+        "type": "object"
+      },
+      "SuggestionJobResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "claims": {
+            "items": {
+              "$ref": "#/components/schemas/Claim"
+            },
+            "maxItems": 12,
+            "type": "array"
+          },
+          "expires": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "reviews": {
+            "items": {
+              "$ref": "#/components/schemas/Review"
+            },
+            "maxItems": 100,
+            "type": "array"
+          },
+          "revision": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "status": {
+            "$ref": "#/components/schemas/SuggestionStatus"
+          }
+        },
+        "required": [
+          "claims",
+          "expires",
+          "id",
+          "reviews",
+          "revision",
+          "status"
+        ],
+        "type": "object"
+      },
+      "SuggestionReviewRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "disposition": {
+            "$ref": "#/components/schemas/Disposition"
+          },
+          "index": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "revision": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "text": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "disposition",
+          "index",
+          "revision"
+        ],
+        "type": "object"
+      },
+      "SuggestionReviewResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "revision": {
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "revision"
+        ],
+        "type": "object"
+      },
+      "SuggestionStatus": {
+        "enum": [
+          "completed",
+          "queued"
+        ],
+        "type": "string"
+      },
+      "TransitionRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "version_id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "reason",
+          "version_id"
+        ],
+        "type": "object"
+      },
+      "UIResponse": {
+        "type": "string"
+      },
+      "VersionDescription": {
+        "additionalProperties": false,
+        "properties": {
+          "alternatives": {
+            "items": {
+              "maxLength": 8000,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 100,
+            "type": "array"
+          },
+          "applicability": {
+            "$ref": "#/components/schemas/Applicability"
+          },
+          "assumptions": {
+            "items": {
+              "maxLength": 8000,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "type": "array"
+          },
+          "author_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "base_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "citations": {
+            "items": {
+              "$ref": "#/components/schemas/Citation"
+            },
+            "maxItems": 100,
+            "minItems": 2,
+            "type": "array"
+          },
+          "decision_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "dependencies": {
+            "items": {
+              "$ref": "#/components/schemas/StoredDependencyBinding"
+            },
+            "maxItems": 100,
+            "type": "array"
+          },
+          "effective_on": {
+            "format": "date",
+            "type": "string"
+          },
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/Event"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "type": "array"
+          },
+          "expires_on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "jurisdictions": {
+            "items": {
+              "$ref": "#/components/schemas/Jurisdiction"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "type": "array"
+          },
+          "language": {
+            "$ref": "#/components/schemas/Language"
+          },
+          "number": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "outcome": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "owner_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "question": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "rationale": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "recorded_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "review_on": {
+            "format": "date",
+            "type": "string"
+          },
+          "state": {
+            "$ref": "#/components/schemas/DecisionState"
+          },
+          "version_id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "alternatives",
+          "applicability",
+          "assumptions",
+          "author_id",
+          "base_id",
+          "citations",
+          "decision_id",
+          "dependencies",
+          "effective_on",
+          "events",
+          "expires_on",
+          "jurisdictions",
+          "language",
+          "number",
+          "outcome",
+          "owner_id",
+          "question",
+          "rationale",
+          "recorded_at",
+          "review_on",
+          "state",
+          "version_id"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "Synthetic integration build. Generated from the FastAPI app; run services/api/contracts/generate.py to refresh.",
+    "title": "CodeCounsel Memory service contract",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/health/live": {
+      "get": {
+        "operationId": "live_health_live_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            },
+            "description": "Process is live"
+          }
+        },
+        "summary": "Live"
+      }
+    },
+    "/health/ready": {
+      "get": {
+        "operationId": "ready_health_ready_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            },
+            "description": "Process and storage are ready"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Security dependency unavailable"
+          }
+        },
+        "summary": "Ready"
+      }
+    },
+    "/ui/{file}": {
+      "get": {
+        "operationId": "workspace_ui__file__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "file",
+            "required": true,
+            "schema": {
+              "enum": [
+                "client.mjs",
+                "contracts.generated.mjs",
+                "demo.mjs",
+                "index.html",
+                "workspace.css",
+                "workspace.html",
+                "workspace.mjs"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "text/css": {
+                "schema": {
+                  "$ref": "#/components/schemas/UIResponse"
+                }
+              },
+              "text/html": {
+                "schema": {
+                  "$ref": "#/components/schemas/UIResponse"
+                }
+              },
+              "text/javascript": {
+                "schema": {
+                  "$ref": "#/components/schemas/UIResponse"
+                }
+              }
+            },
+            "description": "Static workspace asset"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unknown asset"
+          }
+        },
+        "summary": "Workspace"
+      }
+    },
+    "/v1/matters/{matter}/{action}": {
+      "post": {
+        "description": "Pilot command transport. POST /v1/matters/{matter}/{action} selects the request and response schema by action; reads omit write headers, creates require Idempotency-Key and updates also require If-Match.",
+        "operationId": "dispatch_v1_matters__matter___action__post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "matter",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "action",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Action"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "If-Match",
+            "required": false,
+            "schema": {
+              "pattern": "^\"[1-9][0-9]{0,17}\"$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/AddEvidenceRequest"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ChangeRequest"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DependencyRequest"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DetailRequest"
+                  },
+                  {
+                    "$ref": "#/components/schemas/DraftRequest"
+                  },
+                  {
+                    "$ref": "#/components/schemas/EvidenceRequest"
+                  },
+                  {
+                    "$ref": "#/components/schemas/GetEvidenceRequest"
+                  },
+                  {
+                    "$ref": "#/components/schemas/HistoryRequest"
+                  },
+                  {
+                    "$ref": "#/components/schemas/HoldRequest"
+                  },
+                  {
+                    "$ref": "#/components/schemas/HoldsRequest"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ImpactRequest"
+                  },
+                  {
+                    "$ref": "#/components/schemas/QueueRequest"
+                  },
+                  {
+                    "$ref": "#/components/schemas/QuoteJobRequest"
+                  },
+                  {
+                    "$ref": "#/components/schemas/QuotesRequest"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ReleaseRequest"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RequestReleaseRequest"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ReviewQuoteRequest"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ReviseRequest"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SearchRequest"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SourceRequest"
+                  },
+                  {
+                    "$ref": "#/components/schemas/TransitionRequest"
+                  }
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/ChangeResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/DecisionResult"
+                    },
+                    {
+                      "$ref": "#/components/schemas/DetailResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/EvidenceDetailResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/EvidenceResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/HistoryResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/HoldStateResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/HoldsResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ImpactResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/QueueResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/QuoteStateResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/QuotesResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/SearchResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/SourceResponse"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Successful read or update response"
+          },
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/DecisionResult"
+                    },
+                    {
+                      "$ref": "#/components/schemas/DependencyResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/EvidenceResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/HoldStateResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/QuoteStateResponse"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Created resource"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Error response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Error response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Error response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Error response"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Error response"
+          },
+          "412": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Error response"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Error response"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Error response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Error response"
+          },
+          "428": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Error response"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Error response"
+          }
+        },
+        "summary": "Dispatch",
+        "x-actions": {
+          "add_evidence": {
+            "headers": [
+              "Idempotency-Key",
+              "If-Match"
+            ],
+            "kind": "update",
+            "list": false,
+            "method": "POST",
+            "request_schema": "AddEvidenceRequest",
+            "response_schema": "EvidenceResponse",
+            "status": 200
+          },
+          "approve": {
+            "headers": [
+              "Idempotency-Key",
+              "If-Match"
+            ],
+            "kind": "update",
+            "list": false,
+            "method": "POST",
+            "request_schema": "TransitionRequest",
+            "response_schema": "DecisionResult",
+            "status": 200
+          },
+          "change": {
+            "headers": [
+              "Idempotency-Key",
+              "If-Match"
+            ],
+            "kind": "update",
+            "list": false,
+            "method": "POST",
+            "request_schema": "ChangeRequest",
+            "response_schema": "ChangeResponse",
+            "status": 200
+          },
+          "dependency": {
+            "headers": [
+              "Idempotency-Key"
+            ],
+            "kind": "create",
+            "list": false,
+            "method": "POST",
+            "request_schema": "DependencyRequest",
+            "response_schema": "DependencyResponse",
+            "status": 201
+          },
+          "detail": {
+            "headers": [],
+            "kind": "read",
+            "list": false,
+            "method": "POST",
+            "request_schema": "DetailRequest",
+            "response_schema": "DetailResponse",
+            "status": 200
+          },
+          "draft": {
+            "headers": [
+              "Idempotency-Key"
+            ],
+            "kind": "create",
+            "list": false,
+            "method": "POST",
+            "request_schema": "DraftRequest",
+            "response_schema": "DecisionResult",
+            "status": 201
+          },
+          "evidence": {
+            "headers": [
+              "Idempotency-Key"
+            ],
+            "kind": "create",
+            "list": false,
+            "method": "POST",
+            "request_schema": "EvidenceRequest",
+            "response_schema": "EvidenceResponse",
+            "status": 201
+          },
+          "get_evidence": {
+            "headers": [],
+            "kind": "read",
+            "list": false,
+            "method": "POST",
+            "request_schema": "GetEvidenceRequest",
+            "response_schema": "EvidenceDetailResponse",
+            "status": 200
+          },
+          "history": {
+            "headers": [],
+            "kind": "read",
+            "list": true,
+            "method": "POST",
+            "request_schema": "HistoryRequest",
+            "response_schema": "HistoryResponse",
+            "status": 200
+          },
+          "hold": {
+            "headers": [
+              "Idempotency-Key"
+            ],
+            "kind": "create",
+            "list": false,
+            "method": "POST",
+            "request_schema": "HoldRequest",
+            "response_schema": "HoldStateResponse",
+            "status": 201
+          },
+          "holds": {
+            "headers": [],
+            "kind": "read",
+            "list": true,
+            "method": "POST",
+            "request_schema": "HoldsRequest",
+            "response_schema": "HoldsResponse",
+            "status": 200
+          },
+          "impact": {
+            "headers": [],
+            "kind": "read",
+            "list": true,
+            "method": "POST",
+            "request_schema": "ImpactRequest",
+            "response_schema": "ImpactResponse",
+            "status": 200
+          },
+          "queue": {
+            "headers": [],
+            "kind": "read",
+            "list": true,
+            "method": "POST",
+            "request_schema": "QueueRequest",
+            "response_schema": "QueueResponse",
+            "status": 200
+          },
+          "quote_job": {
+            "headers": [
+              "Idempotency-Key"
+            ],
+            "kind": "create",
+            "list": false,
+            "method": "POST",
+            "request_schema": "QuoteJobRequest",
+            "response_schema": "QuoteStateResponse",
+            "status": 201
+          },
+          "quotes": {
+            "headers": [],
+            "kind": "read",
+            "list": false,
+            "method": "POST",
+            "request_schema": "QuotesRequest",
+            "response_schema": "QuotesResponse",
+            "status": 200
+          },
+          "reject": {
+            "headers": [
+              "Idempotency-Key",
+              "If-Match"
+            ],
+            "kind": "update",
+            "list": false,
+            "method": "POST",
+            "request_schema": "TransitionRequest",
+            "response_schema": "DecisionResult",
+            "status": 200
+          },
+          "release": {
+            "headers": [
+              "Idempotency-Key",
+              "If-Match"
+            ],
+            "kind": "update",
+            "list": false,
+            "method": "POST",
+            "request_schema": "ReleaseRequest",
+            "response_schema": "HoldStateResponse",
+            "status": 200
+          },
+          "request_release": {
+            "headers": [
+              "Idempotency-Key",
+              "If-Match"
+            ],
+            "kind": "update",
+            "list": false,
+            "method": "POST",
+            "request_schema": "RequestReleaseRequest",
+            "response_schema": "HoldStateResponse",
+            "status": 200
+          },
+          "review_quote": {
+            "headers": [
+              "Idempotency-Key",
+              "If-Match"
+            ],
+            "kind": "update",
+            "list": false,
+            "method": "POST",
+            "request_schema": "ReviewQuoteRequest",
+            "response_schema": "QuoteStateResponse",
+            "status": 200
+          },
+          "revise": {
+            "headers": [
+              "Idempotency-Key",
+              "If-Match"
+            ],
+            "kind": "update",
+            "list": false,
+            "method": "POST",
+            "request_schema": "ReviseRequest",
+            "response_schema": "DecisionResult",
+            "status": 200
+          },
+          "search": {
+            "headers": [],
+            "kind": "read",
+            "list": true,
+            "method": "POST",
+            "request_schema": "SearchRequest",
+            "response_schema": "SearchResponse",
+            "status": 200
+          },
+          "source": {
+            "headers": [
+              "Idempotency-Key",
+              "If-Match"
+            ],
+            "kind": "update",
+            "list": false,
+            "method": "POST",
+            "request_schema": "SourceRequest",
+            "response_schema": "SourceResponse",
+            "status": 200
+          },
+          "submit": {
+            "headers": [
+              "Idempotency-Key",
+              "If-Match"
+            ],
+            "kind": "update",
+            "list": false,
+            "method": "POST",
+            "request_schema": "TransitionRequest",
+            "response_schema": "DecisionResult",
+            "status": 200
+          },
+          "withdraw": {
+            "headers": [
+              "Idempotency-Key",
+              "If-Match"
+            ],
+            "kind": "update",
+            "list": false,
+            "method": "POST",
+            "request_schema": "TransitionRequest",
+            "response_schema": "DecisionResult",
+            "status": 200
+          }
+        }
+      }
+    },
+    "/v1/me": {
+      "get": {
+        "operationId": "me_v1_me_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeResponse"
+                }
+              }
+            },
+            "description": "Active member and visible matters"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Error response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Error response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Error response"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Error response"
+          }
+        },
+        "summary": "Me"
+      }
+    }
+  }
+}

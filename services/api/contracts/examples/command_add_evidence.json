@@ -1,0 +1,50 @@
+{
+  "action": "add_evidence",
+  "family": "commands",
+  "name": "command_add_evidence",
+  "request": {
+    "body": {
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "id": "10000000-0000-4000-8000-000000000041",
+      "locator": "Paragraph 3",
+      "quote": "Extra cover confirmed through 30 April 2027.",
+      "source_version": "2"
+    },
+    "headers": {
+      "Authorization": "Bearer synthetic-rs256-token",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "10000000-0000-4000-8000-0000000000a1",
+      "If-Match": "\"1\""
+    },
+    "method": "POST",
+    "path": "/v1/matters/10000000-0000-4000-8000-000000000021/add_evidence"
+  },
+  "request_schema": "AddEvidenceRequest",
+  "response": {
+    "body": {
+      "captured_at": "2027-04-15T12:00:00+00:00",
+      "captured_by": "10000000-0000-4000-8000-000000000011",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "id": "10000000-0000-4000-8000-000000000043",
+      "label": "Pilot committee minute",
+      "locator": "Paragraph 3",
+      "provenance": "caller_asserted",
+      "quote": "Extra cover confirmed through 30 April 2027.",
+      "revision": 2,
+      "source_id": "10000000-0000-4000-8000-000000000041",
+      "source_version": "2"
+    },
+    "headers": {
+      "Cache-Control": "no-store",
+      "ETag": "\"2\"",
+      "X-Request-ID": "10000000-0000-4000-8000-000000000091"
+    },
+    "status": 200
+  },
+  "response_schema": "EvidenceResponse",
+  "route": {
+    "method": "POST",
+    "path": "/v1/matters/{matter}/{action}"
+  },
+  "status": "served"
+}

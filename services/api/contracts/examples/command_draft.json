@@ -1,0 +1,66 @@
+{
+  "action": "draft",
+  "family": "commands",
+  "name": "command_draft",
+  "request": {
+    "body": {
+      "alternatives": [],
+      "assumptions": [
+        "Synthetic order 42 only"
+      ],
+      "citations": [
+        {
+          "evidence_id": "10000000-0000-4000-8000-000000000042",
+          "explanation": "Synthetic committee minute.",
+          "supports": "outcome"
+        },
+        {
+          "evidence_id": "10000000-0000-4000-8000-000000000042",
+          "explanation": "Insurance confirmation in the minute.",
+          "supports": "rationale"
+        }
+      ],
+      "dependencies": [],
+      "effective_on": "2027-04-01",
+      "expires_on": null,
+      "jurisdictions": [
+        "GB-ENG"
+      ],
+      "language": "en",
+      "outcome": "The liability cap is twice the fees for order 42 only.",
+      "owner_id": "10000000-0000-4000-8000-000000000011",
+      "question": "Why did we accept twice the fees?",
+      "rationale": "The supplier confirmed additional insurance for the order 42 pilot.",
+      "review_on": "2027-10-01"
+    },
+    "headers": {
+      "Authorization": "Bearer synthetic-rs256-token",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "10000000-0000-4000-8000-0000000000a1"
+    },
+    "method": "POST",
+    "path": "/v1/matters/10000000-0000-4000-8000-000000000021/draft"
+  },
+  "request_schema": "DraftRequest",
+  "response": {
+    "body": {
+      "applicability": "unpublished",
+      "id": "10000000-0000-4000-8000-000000000031",
+      "revision": 1,
+      "state": "draft",
+      "version_id": "10000000-0000-4000-8000-000000000032"
+    },
+    "headers": {
+      "Cache-Control": "no-store",
+      "ETag": "\"1\"",
+      "X-Request-ID": "10000000-0000-4000-8000-000000000091"
+    },
+    "status": 201
+  },
+  "response_schema": "DecisionResult",
+  "route": {
+    "method": "POST",
+    "path": "/v1/matters/{matter}/{action}"
+  },
+  "status": "served"
+}

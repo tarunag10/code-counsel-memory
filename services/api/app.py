@@ -101,7 +101,8 @@ def create_app(dsn, tenants, secret):
     def workspace(file: str):
         assets = {"index.html":"text/html", "workspace.html":"text/html",
                   "workspace.css":"text/css", "workspace.mjs":"text/javascript",
-                  "client.mjs":"text/javascript", "demo.mjs":"text/javascript"}
+                  "client.mjs":"text/javascript", "demo.mjs":"text/javascript",
+                  "contracts.generated.mjs":"text/javascript"}
         if file not in assets:
             raise Error(404)
         path = Path(__file__).resolve().parents[2] / "apps" / "web" / file

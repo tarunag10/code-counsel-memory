@@ -1,0 +1,42 @@
+{
+  "action": "approve",
+  "family": "commands",
+  "name": "command_approve",
+  "request": {
+    "body": {
+      "id": "10000000-0000-4000-8000-000000000031",
+      "reason": "Reviewed exact version",
+      "version_id": "10000000-0000-4000-8000-000000000032"
+    },
+    "headers": {
+      "Authorization": "Bearer synthetic-rs256-token",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "10000000-0000-4000-8000-0000000000a1",
+      "If-Match": "\"2\""
+    },
+    "method": "POST",
+    "path": "/v1/matters/10000000-0000-4000-8000-000000000021/approve"
+  },
+  "request_schema": "TransitionRequest",
+  "response": {
+    "body": {
+      "applicability": "current",
+      "id": "10000000-0000-4000-8000-000000000031",
+      "revision": 3,
+      "state": "approved",
+      "version_id": "10000000-0000-4000-8000-000000000032"
+    },
+    "headers": {
+      "Cache-Control": "no-store",
+      "ETag": "\"3\"",
+      "X-Request-ID": "10000000-0000-4000-8000-000000000091"
+    },
+    "status": 200
+  },
+  "response_schema": "DecisionResult",
+  "route": {
+    "method": "POST",
+    "path": "/v1/matters/{matter}/{action}"
+  },
+  "status": "served"
+}

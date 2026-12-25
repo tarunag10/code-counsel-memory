@@ -66,6 +66,14 @@ class Governance:
         self._records = {}
         self._events = []
         self._hold_epoch = 0
+        self._paused = False
+
+    def pause(self):
+        """Roll back new work while reads continue and active holds remain enforced."""
+        self._paused = True
+
+    def resume(self):
+        self._paused = False
 
     def _access(self, ctx, actor, *, auditor=False):
         _check((ctx.tenant, ctx.matter) == self._scope and _label(actor))
@@ -121,6 +129,7 @@ class Governance:
         return p
 
     def propose(self, ctx, actor, action, objects, reason, *, prior_hold_id=None):
+        _check(not self._paused)
         digest, _ = self._manifest(ctx, actor, action, objects, prior_hold_id, reason)
         state = "active" if action == "hold" else "pending"
         p = Proposal(str(uuid4()), 1, action, state, digest)
@@ -141,6 +150,7 @@ class Governance:
         return sum(len(row[2]) for row in rows)
 
     def approve(self, ctx, actor, proposal_id, revision, digest):
+        _check(not self._paused)
         p = self.get(ctx, actor, proposal_id)
         _check(p.state == "pending" and type(revision) is int and
                revision == p.revision and digest == p.digest)

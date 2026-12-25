@@ -1,0 +1,49 @@
+{
+  "action": "evidence",
+  "family": "commands",
+  "name": "command_evidence",
+  "request": {
+    "body": {
+      "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "label": "Pilot committee minute",
+      "locator": "Paragraph 2",
+      "quote": "Trial limited to test data.",
+      "source_version": "1"
+    },
+    "headers": {
+      "Authorization": "Bearer synthetic-rs256-token",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "10000000-0000-4000-8000-0000000000a1"
+    },
+    "method": "POST",
+    "path": "/v1/matters/10000000-0000-4000-8000-000000000021/evidence"
+  },
+  "request_schema": "EvidenceRequest",
+  "response": {
+    "body": {
+      "captured_at": "2027-04-15T12:00:00+00:00",
+      "captured_by": "10000000-0000-4000-8000-000000000011",
+      "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "id": "10000000-0000-4000-8000-000000000042",
+      "label": "Pilot committee minute",
+      "locator": "Paragraph 2",
+      "provenance": "caller_asserted",
+      "quote": "Trial limited to test data.",
+      "revision": 1,
+      "source_id": "10000000-0000-4000-8000-000000000041",
+      "source_version": "1"
+    },
+    "headers": {
+      "Cache-Control": "no-store",
+      "ETag": "\"1\"",
+      "X-Request-ID": "10000000-0000-4000-8000-000000000091"
+    },
+    "status": 201
+  },
+  "response_schema": "EvidenceResponse",
+  "route": {
+    "method": "POST",
+    "path": "/v1/matters/{matter}/{action}"
+  },
+  "status": "served"
+}

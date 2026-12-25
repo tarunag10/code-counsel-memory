@@ -1,0 +1,43 @@
+{
+  "family": "governance",
+  "name": "governance_propose",
+  "reference_module": "governance",
+  "request": {
+    "body": {
+      "action": "dispose",
+      "matter_id": "10000000-0000-4000-8000-000000000021",
+      "object_ids": [
+        "record-1"
+      ],
+      "reason": "Retention schedule"
+    },
+    "headers": {
+      "Authorization": "Bearer synthetic-rs256-token",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "10000000-0000-4000-8000-0000000000a1"
+    },
+    "method": "POST",
+    "path": "/v1/governance/proposals"
+  },
+  "request_schema": "GovernanceProposalRequest",
+  "response": {
+    "body": {
+      "action": "dispose",
+      "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "id": "10000000-0000-4000-8000-000000000081",
+      "revision": 1,
+      "state": "pending"
+    },
+    "headers": {
+      "Cache-Control": "no-store",
+      "X-Request-ID": "10000000-0000-4000-8000-000000000091"
+    },
+    "status": 201
+  },
+  "response_schema": "GovernanceProposal",
+  "route": {
+    "method": "POST",
+    "path": "/v1/governance/proposals"
+  },
+  "status": "reference_only"
+}

@@ -1,0 +1,41 @@
+{
+  "action": "release",
+  "family": "commands",
+  "name": "command_release",
+  "request": {
+    "body": {
+      "id": "10000000-0000-4000-8000-000000000061",
+      "reason": "Inquiry closed",
+      "request_id": "10000000-0000-4000-8000-000000000062"
+    },
+    "headers": {
+      "Authorization": "Bearer synthetic-rs256-token",
+      "Content-Type": "application/json",
+      "Idempotency-Key": "10000000-0000-4000-8000-0000000000a1",
+      "If-Match": "\"2\""
+    },
+    "method": "POST",
+    "path": "/v1/matters/10000000-0000-4000-8000-000000000021/release"
+  },
+  "request_schema": "ReleaseRequest",
+  "response": {
+    "body": {
+      "active": false,
+      "id": "10000000-0000-4000-8000-000000000061",
+      "request_id": null,
+      "revision": 3
+    },
+    "headers": {
+      "Cache-Control": "no-store",
+      "ETag": "\"3\"",
+      "X-Request-ID": "10000000-0000-4000-8000-000000000091"
+    },
+    "status": 200
+  },
+  "response_schema": "HoldStateResponse",
+  "route": {
+    "method": "POST",
+    "path": "/v1/matters/{matter}/{action}"
+  },
+  "status": "served"
+}

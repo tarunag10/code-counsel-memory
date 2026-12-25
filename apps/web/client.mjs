@@ -1,3 +1,5 @@
+import {ROUTES, READ_ACTIONS} from "./contracts.generated.mjs";
+
 const messages = new Map([
   [401,"Session expired. Sign in again."], [403,"Access changed. Refresh your session."],
   [404,"This item is unavailable."], [409,"The record or page changed. Refresh before continuing."],
@@ -25,11 +27,12 @@ export function session(token, fetcher=fetch) {
     return result;
   }
   return {
-    me:()=>send("/v1/me"),
+    me:()=>send(ROUTES.ME.path),
     async call(id,action,body,revision) {
       if(!/^[a-zA-Z0-9-]+$/.test(id)||!/^[a-z_]+$/.test(action)) throw failure(404);
-      const write=!["queue","detail","history","get_evidence","search"].includes(action);
-      return send("/v1/matters/"+id+"/"+action,body,write,revision);
+      const write=!READ_ACTIONS.includes(action);
+      return send(ROUTES.MATTER.path.replace("{matter}",id).replace("{action}",action),
+        body,write,revision);
     },
     end(){token=""; controller.abort()}
   };
