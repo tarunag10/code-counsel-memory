@@ -126,8 +126,15 @@ def base_schemas():
             "ordinal": {"type": "integer", "minimum": 1},
             "recorded_at": DATETIME,
         }),
+        "Translation": obj({
+            "language": ref("Language"),
+            "text": NONEMPTY,
+            "reviewer_id": UUID,
+        }),
         "VersionDescription": obj({
             "question": NONEMPTY,
+            "entity": nullable(NONEMPTY),
+            "translation": nullable(ref("Translation")),
             "outcome": NONEMPTY,
             "rationale": NONEMPTY,
             "assumptions": arr(NONEMPTY, minimum=1, maximum=100),
@@ -379,6 +386,8 @@ def base_schemas():
 def request_schemas():
     draft_props = {
         "question": NONEMPTY,
+        "entity": nullable(NONEMPTY),
+        "translation": nullable(ref("Translation")),
         "outcome": NONEMPTY,
         "rationale": NONEMPTY,
         "assumptions": arr(NONEMPTY, minimum=1, maximum=100),
@@ -392,7 +401,8 @@ def request_schemas():
         "citations": arr(ref("Citation"), minimum=2, maximum=100),
         "dependencies": arr(ref("DependencyBinding"), maximum=100),
     }
-    draft_required = [key for key in draft_props if key != "expires_on"]
+    draft_required = [key for key in draft_props
+                      if key not in ("expires_on", "entity", "translation")]
     page = {
         "limit": {"type": "integer", "minimum": 1, "maximum": 100},
         "cursor": {"type": "string", "minLength": 1},

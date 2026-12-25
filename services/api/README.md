@@ -7,7 +7,7 @@ This service exercises the difficult parts of a legal handover with fictional da
 From this directory with CPython 3.12, the following checks require no packages.
 
 ```sh
-python3.12 -m unittest test_protocol test_domain test_governance test_suggestions test_contracts test_controls test_ingestion test_matrix test_retrieval test_connectors test_ops test_adjudication -v
+python3.12 -m unittest test_protocol test_domain test_governance test_suggestions test_contracts test_controls test_ingestion test_matrix test_retrieval test_connectors test_ops test_adjudication test_admin -v
 ```
 
 For integration, follow the [CI definition](../../.github/workflows/check.yml) in an isolated Linux x86-64 runner. Use a fresh PostgreSQL 16 cluster with database test_memory. Set ADMIN_URL and DATABASE_URL to separate disposable administrator and ccm_runtime connection strings. The bootstrap creates the restricted runtime account. Set its password on the temporary cluster after bootstrap, before running tests. Keep administrative credentials out of application processes. The seed function creates random synthetic tenants. Tests intentionally exercise denied operations. Destroy the disposable cluster after the run.
@@ -26,6 +26,45 @@ psql "$ADMIN_URL" -v ON_ERROR_STOP=1 -f migrations/003_derived.sql
 requirements.txt records direct inputs. To refresh on the same platform use a fresh environment, pip install --only-binary=:all: --report report.json -r requirements.txt, review every package and wheel digest, then update the lock and rerun in another clean environment. Never commit installation reports or reuse these hashes for other platforms.
 
 See [migration 002 and 003](db.md), [operations drill](ops.md), [the web client](../../apps/web/README.md) and [integration boundaries](../../docs/priority-checkpoint.md). In CI rehearse.sql performs the 002 upgrade with a seed, then 003 applies on top of that seeded revision.
+
+## Administrative CLI (synthetic only)
+
+[admin_cli.py](admin_cli.py) provisions synthetic tenants, members, matters and grants
+outside the application role. It reads a disposable administrative connection string
+from `ADMIN_URL` (the same role that applied the migrations) and prints JSON. Never pass
+production credentials or use it on a live cluster. Every command opens one transaction,
+sets the service statement/lock timeouts, takes the same per-tenant
+`pg_advisory_xact_lock(hashtextextended(tenant, 0))` as `storage.py`, and lets the schema
+triggers bump `access_epoch`. Grant changes therefore invalidate receipts, and owners
+inspection runs with transaction-local `ccm.tenant`, `ccm.issuer` and `ccm.subject`
+settings so the RLS-compatible `ccm.owners()` helper applies the caller's own grants and
+restricted clearance.
+
+```sh
+export ADMIN_URL=postgresql://postgres@localhost:5432/test_memory
+.venv/bin/python admin_cli.py create-tenant --id <tenant-uuid>
+.venv/bin/python admin_cli.py create-member --tenant <tenant-uuid> \
+  --issuer https://issuer.example --subject ana
+.venv/bin/python admin_cli.py create-matter --tenant <tenant-uuid> --id <matter-uuid> \
+  --title "Order 42" --zone Asia/Kolkata --restricted
+.venv/bin/python admin_cli.py create-grant --tenant <tenant-uuid> --matter <matter-uuid> \
+  --member <member-uuid> --role editor --restricted-ok
+.venv/bin/python admin_cli.py update-grant --tenant <tenant-uuid> --matter <matter-uuid> \
+  --member <member-uuid> --role editor --no-restricted-ok
+.venv/bin/python admin_cli.py revoke-grant --tenant <tenant-uuid> --matter <matter-uuid> \
+  --member <member-uuid> --role editor
+.venv/bin/python admin_cli.py owners --tenant <tenant-uuid> --matter <matter-uuid> \
+  --issuer https://issuer.example --subject ana
+```
+
+`create-tenant`, `create-member` and `create-matter` generate a v4 UUID when `--id` is
+omitted. `update-grant` requires exactly one of `--restricted-ok` or
+`--no-restricted-ok`; `revoke-grant` reports an error when the role grant is absent.
+`owners` uses the service's visibility predicate and returns only eligible active owner
+IDs for that caller, never member names or content. Without `ADMIN_URL` it exits with
+status 2. Unit tests in `test_admin.py` validate arguments without a database; the
+PostgreSQL cases are skipped unless `ADMIN_URL` and `DATABASE_URL` are set and run in the
+normal `unittest discover` integration pass.
 
 ## Request contract
 
@@ -80,7 +119,7 @@ Generate the deterministic OpenAPI 3.1 contract from the FastAPI app and the bro
 # optional local drift check: .venv/bin/python contracts/generate.py --check
 ```
 
-This writes [openapi.json](contracts/openapi.json) and [contracts.generated.mjs](../../apps/web/contracts.generated.mjs). The browser client imports generated route paths and the generated read-action list. CI regenerates both files and runs `git diff --exit-code`, so a stale contract fails the build. The OpenAPI document is sorted, uses OpenAPI 3.1 and includes the action-to-schema map in `x-actions` for the pilot command transport.
+This writes [openapi.json](contracts/openapi.json) and [contracts.generated.mjs](../../apps/web/contracts.generated.mjs). The browser client imports generated route paths and the generated read-action list. CI regenerates both files and runs `git diff --exit-code`, so a stale contract fails the build. The OpenAPI document is sorted, uses OpenAPI 3.1 and includes the action-to-schema map in `x-actions` for the pilot command transport. Draft/revise requests accept optional structured `entity` and reviewer-provided `translation` (`language`, `text`, `reviewer_id`); version responses return both as nullable fields and the workspace displays them.
 
 Reviewed synthetic request/response pairs live in [contracts/examples](contracts/examples/README.md). [test_contracts.py](test_contracts.py) validates every pair against the generated component schemas, checks route classification, and exercises the X01/X02 reference contracts. Examples for governance and suggestions are marked `reference_only`: `app.py` does not yet register `/v1/governance/*` or `/v1/suggestions*`; their schemas and tests describe [governance.py](governance.py) and [suggestions.py](suggestions.py). The target resource routes in [the backend orders](../../docs/backend.md) remain planned. See [the governance notes](governance.md) for the reference pause behavior and remaining integration gates.
 

@@ -40,6 +40,7 @@
           "decision_id": "10000000-0000-4000-8000-000000000031",
           "dependencies": [],
           "effective_on": "2027-04-01",
+          "entity": null,
           "events": [
             {
               "action": "draft",
@@ -76,6 +77,7 @@
           "recorded_at": "2027-04-15T12:00:00+00:00",
           "review_on": "2027-10-01",
           "state": "approved",
+          "translation": null,
           "version_id": "10000000-0000-4000-8000-000000000032"
         }
       ],

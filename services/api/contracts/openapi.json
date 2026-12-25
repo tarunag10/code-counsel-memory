@@ -513,6 +513,18 @@
             "format": "date",
             "type": "string"
           },
+          "entity": {
+            "anyOf": [
+              {
+                "maxLength": 8000,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "expires_on": {
             "anyOf": [
               {
@@ -557,6 +569,16 @@
           "review_on": {
             "format": "date",
             "type": "string"
+          },
+          "translation": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Translation"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
@@ -1750,6 +1772,18 @@
             "format": "date",
             "type": "string"
           },
+          "entity": {
+            "anyOf": [
+              {
+                "maxLength": 8000,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "expires_on": {
             "anyOf": [
               {
@@ -1803,6 +1837,16 @@
           "review_on": {
             "format": "date",
             "type": "string"
+          },
+          "translation": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Translation"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
@@ -2198,6 +2242,29 @@
         ],
         "type": "object"
       },
+      "Translation": {
+        "additionalProperties": false,
+        "properties": {
+          "language": {
+            "$ref": "#/components/schemas/Language"
+          },
+          "reviewer_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "text": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "language",
+          "reviewer_id",
+          "text"
+        ],
+        "type": "object"
+      },
       "UIResponse": {
         "type": "string"
       },
@@ -2264,6 +2331,18 @@
             "format": "date",
             "type": "string"
           },
+          "entity": {
+            "anyOf": [
+              {
+                "maxLength": 8000,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "events": {
             "items": {
               "$ref": "#/components/schemas/Event"
@@ -2328,6 +2407,16 @@
           "state": {
             "$ref": "#/components/schemas/DecisionState"
           },
+          "translation": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Translation"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "version_id": {
             "format": "uuid",
             "type": "string"
@@ -2343,6 +2432,7 @@
           "decision_id",
           "dependencies",
           "effective_on",
+          "entity",
           "events",
           "expires_on",
           "jurisdictions",
@@ -2355,6 +2445,7 @@
           "recorded_at",
           "review_on",
           "state",
+          "translation",
           "version_id"
         ],
         "type": "object"

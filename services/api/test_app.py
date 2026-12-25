@@ -144,6 +144,60 @@ class Service(unittest.TestCase):
         self.assertEqual(post("add_evidence", updated, 1).status_code, 200)
         self.assertEqual(post("quotes", identity).status_code, 409)
 
+    def test_revision_withdrawal_dependency_and_translation(self):
+        def write(action, body, sub="author", etag=None, expected=200):
+            headers = self.auth(sub)
+            if action not in {"detail", "history", "search", "queue", "impact",
+                              "holds", "get_evidence"}:
+                headers["Idempotency-Key"] = str(uuid4())
+            if etag:
+                headers["If-Match"] = etag
+            reply = self.client.post(self.path + action, headers=headers, json=body)
+            self.assertEqual(reply.status_code, expected, (action, reply.text))
+            return reply.json()
+
+        item = write("evidence", dict(label="Minutes", source_version="one", digest="a" * 64,
+                                      locator="p1", quote="  Trial limited to test data.  "),
+                     expected=201)
+        dependency = write("dependency", dict(kind="policy", label="Trial policy"), expected=201)
+        self.assertEqual(dependency["revision"], 1)
+        today = datetime.now(timezone.utc).date()
+        content = dict(question="Trial?", entity="Arbor UK Ltd", outcome="Limited pilot",
+                       rationale="No customer data", assumptions=["Synthetic"], alternatives=[],
+                       jurisdictions=["SG"], language="en", owner_id=self.author,
+                       effective_on=str(today - timedelta(days=1)),
+                       review_on=str(today + timedelta(days=7)),
+                       translation=dict(language="en", text="Synthetic translation",
+                                        reviewer_id=self.author),
+                       dependencies=[dict(dependency_id=dependency["id"], observed_revision=1)],
+                       citations=[dict(evidence_id=item["id"], supports=k, explanation="Minutes")
+                                  for k in ("outcome", "rationale")])
+        draft = write("draft", content, expected=201)
+        transition = dict(id=draft["id"], version_id=draft["version_id"], reason="Submit")
+        write("submit", transition, etag='"1"')
+        write("approve", transition, "reviewer", '"2"')
+        detail = write("detail", {"id": draft["id"]}, "reader")
+        self.assertEqual(detail["revision"], 3)
+        self.assertEqual(detail["published"]["entity"], "Arbor UK Ltd")
+        self.assertEqual(detail["published"]["translation"]["text"], "Synthetic translation")
+        revised = write("revise", content | dict(id=draft["id"], base_id=detail["published"]["version_id"],
+                                                 reason="Clarify scope"), etag='"3"')
+        self.assertEqual((revised["state"], revised["revision"]), ("draft", 4))
+        replacement = dict(id=draft["id"], version_id=revised["version_id"], reason="Submit revision")
+        write("submit", replacement, etag='"4"')
+        write("approve", replacement, "reviewer", '"5"')
+        detail = write("detail", {"id": draft["id"]}, "reader")
+        self.assertEqual(detail["revision"], 6)
+        self.assertEqual([v["entity"] for v in write("history", {"id": draft["id"]}, "reader")["items"]],
+                         ["Arbor UK Ltd", "Arbor UK Ltd"])
+        withdrawn = write("withdraw", dict(id=draft["id"],
+                                           version_id=detail["published"]["version_id"],
+                                           reason="Superseded"), "reviewer", '"6"')
+        self.assertEqual((withdrawn["state"], withdrawn["applicability"]), ("withdrawn", "withdrawn"))
+        self.assertEqual(write("search", {"query": "Trial", "mode": "current"}, "reader")["items"], [])
+        history = write("search", {"query": "Trial", "mode": "history"}, "reader")["items"]
+        self.assertEqual([row["state"] for row in history], ["withdrawn", "superseded"])
+
     def test_assets(self):
         for file in ("index.html","workspace.html","workspace.mjs","workspace.css","client.mjs","demo.mjs","contracts.generated.mjs"):
             reply = self.client.get("/ui/"+file)

@@ -262,6 +262,16 @@ class Matter:
         b.setdefault("expires_on", None)
         if b["expires_on"] is not None:
             require(day(b["expires_on"]) > b["effective_on"])
+        b.setdefault("entity", None)
+        if b["entity"] is not None:
+            b["entity"] = text(b["entity"])
+        b.setdefault("translation", None)
+        if b["translation"] is not None:
+            translation = b["translation"]
+            fields(translation, "language text reviewer_id")
+            require(translation["language"] in LANGUAGES
+                    and uid(translation["reviewer_id"]) in self.owners)
+            translation["text"] = text(translation["text"])
         seen = set()
         for c in array(b["citations"], 2):
             fields(c, "evidence_id supports explanation")
@@ -315,7 +325,7 @@ class Matter:
     def draft(self, action, b, rev):
         self.role("editor")
         initial = action == "draft"
-        fields(b, CONTENT + ("" if initial else " id base_id reason"), "expires_on")
+        fields(b, CONTENT + ("" if initial else " id base_id reason"), "expires_on entity translation")
         if initial:
             require(len(self.decisions) < 1000, 409)
             d = dict(id=fresh(), revision=0, published=None, working=None, versions=[])
@@ -473,6 +483,8 @@ class Matter:
             return None
         v = self.versions[key]
         item = dict(v, state=state(v), applicability=self.applicability(v))
+        item.setdefault("entity", None)
+        item.setdefault("translation", None)
         if not self.visible(item["base_id"]):
             item["base_id"] = None
         return item

@@ -40,6 +40,7 @@
         "decision_id": "10000000-0000-4000-8000-000000000031",
         "dependencies": [],
         "effective_on": "2027-04-01",
+        "entity": "Arbor UK Ltd",
         "events": [
           {
             "action": "draft",
@@ -76,6 +77,11 @@
         "recorded_at": "2027-04-15T12:00:00+00:00",
         "review_on": "2027-10-01",
         "state": "approved",
+        "translation": {
+          "language": "en",
+          "reviewer_id": "10000000-0000-4000-8000-000000000012",
+          "text": "Reviewed English translation of the synthetic minute."
+        },
         "version_id": "10000000-0000-4000-8000-000000000032"
       },
       "revision": 3,

@@ -22,6 +22,7 @@
       ],
       "dependencies": [],
       "effective_on": "2027-04-01",
+      "entity": "Arbor UK Ltd",
       "expires_on": null,
       "jurisdictions": [
         "GB-ENG"
@@ -31,7 +32,12 @@
       "owner_id": "10000000-0000-4000-8000-000000000011",
       "question": "Why did we accept twice the fees?",
       "rationale": "The supplier confirmed additional insurance for the order 42 pilot.",
-      "review_on": "2027-10-01"
+      "review_on": "2027-10-01",
+      "translation": {
+        "language": "en",
+        "reviewer_id": "10000000-0000-4000-8000-000000000012",
+        "text": "Reviewed English translation of the synthetic minute."
+      }
     },
     "headers": {
       "Authorization": "Bearer synthetic-rs256-token",

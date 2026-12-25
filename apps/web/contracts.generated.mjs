@@ -312,6 +312,7 @@ export const SCHEMAS = Object.freeze([
   "SuggestionReviewResponse",
   "SuggestionStatus",
   "TransitionRequest",
+  "Translation",
   "UIResponse",
   "VersionDescription"
 ]);

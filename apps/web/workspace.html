@@ -16,7 +16,7 @@
       <label>Matter <select id="matter"></select></label>
     </div>
     <div class="bar"><span id="scope"></span>
-      <nav><button id="queue">Review queue</button><button id="capture">New decision</button></nav>
+      <nav aria-label="Workspace"><button id="queue">Review queue</button><button id="capture">New decision</button></nav>
     </div>
     <form id="search" role="search" class="bar">
       <input type="search" required aria-label="Search decisions" maxlength="256" placeholder="Search decisions, reasons and outcomes">
@@ -26,10 +26,10 @@
     </form>
     <div class="split">
       <section id="list" aria-label="Decision list"></section>
-      <article id="detail" tabindex="-1"></article>
+      <article id="detail" tabindex="-1" aria-label="Decision detail"></article>
     </div>
   </div>
-  <p id="status" role="status" tabindex="-1"></p>
+  <p id="status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></p>
   <noscript>This workspace requires JavaScript.</noscript>
 </main>
 <script type="module" src="workspace.mjs"></script>

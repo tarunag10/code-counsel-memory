@@ -76,6 +76,42 @@ class DomainTests(unittest.TestCase):
         self.failed(412, "reject", b, 2, "reviewer")
         self.assertEqual(len(self.call("history", {"id":draft["id"]})["items"][0]["events"]), 3)
 
+    def test_structured_entity_and_translation_round_trip(self):
+        translation = dict(language="en", text="English translation of the minute",
+                           reviewer_id=self.users["reviewer"])
+        item = self.publish(entity="Arbor UK Ltd", translation=translation)
+        detail = self.call("detail", {"id": item["id"]}, None, "reader")
+        self.assertEqual(detail["published"]["entity"], "Arbor UK Ltd")
+        self.assertEqual(detail["published"]["translation"], translation)
+        plain = self.publish(question="Plain?")
+        detail = self.call("detail", {"id": plain["id"]}, None, "reader")
+        self.assertIsNone(detail["published"]["entity"])
+        self.assertIsNone(detail["published"]["translation"])
+        self.call("revise", self.content(entity="Arbor India Pvt Ltd", translation=translation,
+                                         id=item["id"], base_id=item["version_id"],
+                                         reason="Entity correction"), item["revision"])
+        history = self.call("history", {"id": item["id"]}, None, "editor")["items"]
+        self.assertEqual([v["entity"] for v in history],
+                         ["Arbor India Pvt Ltd", "Arbor UK Ltd"])
+
+    def test_structured_entity_and_translation_validation(self):
+        bad = [
+            dict(entity="   "),
+            dict(entity=7),
+            dict(translation=dict(language="en", text="Missing reviewer")),
+            dict(translation=dict(language="xx", text="Unknown language",
+                                  reviewer_id=self.users["reviewer"])),
+            dict(translation=dict(language="en", text="Unknown reviewer",
+                                  reviewer_id=str(uuid4()))),
+            dict(translation=dict(language="en", text=" ", reviewer_id=self.users["reviewer"])),
+            dict(translation=dict(language="en", text="Extra", reviewer_id=self.users["reviewer"],
+                                  extra=1)),
+        ]
+        for changes in bad:
+            with self.subTest(changes=changes):
+                self.failed(422, "draft", self.content(**changes))
+                self.assertEqual(self.data["decisions"], {})
+
     def test_bad_contract(self):
         for changes in [dict(assumptions=[]), dict(jurisdictions=["XX"]),
                         dict(citations=[]), dict(language="klingon"), dict(state="approved"),
