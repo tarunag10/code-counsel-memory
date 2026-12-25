@@ -1,0 +1,2804 @@
+{
+  "corpus_version": "2026-12-25.1",
+  "family": "Dependencies",
+  "cases": [
+    {
+      "case_id": "deps-001-chain-preview",
+      "corpus_version": "2026-12-25.1",
+      "fixed_clock": "2026-06-15T10:00:00Z",
+      "principal_alias": "reader",
+      "initial_grants": [
+        {
+          "alias": "editor",
+          "role": "editor",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reader",
+          "role": "reader",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian",
+          "role": "custodian",
+          "restricted_ok": false
+        }
+      ],
+      "ordered_events": [
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Chain minutes one"
+          },
+          "save": "E1",
+          "expect_http": 201
+        },
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Chain minutes two"
+          },
+          "save": "E2",
+          "expect_http": 201
+        },
+        {
+          "action": "dependency",
+          "actor": "editor",
+          "body": {
+            "kind": "policy",
+            "label": "Chain policy"
+          },
+          "save": "P",
+          "expect_http": 201
+        },
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Chain minutes one"
+          },
+          "save": "E1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "Chain exception one",
+            "outcome": "Approved",
+            "rationale": "Limited synthetic scope",
+            "assumptions": [
+              "Synthetic"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "GB"
+            ],
+            "language": "en",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2027-06-01",
+            "dependencies": [
+              {
+                "dependency_id": "$P.id",
+                "observed_revision": 1
+              }
+            ],
+            "citations": [
+              {
+                "evidence_id": "$E1.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E1.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ]
+          },
+          "save": "D1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "submit",
+          "actor": "editor",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Submit synthetic"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "approve",
+          "actor": "reviewer",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Approve synthetic"
+          },
+          "if_match": "\"2\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "dependency",
+          "actor": "editor",
+          "body": {
+            "kind": "decision",
+            "label": "Chain link",
+            "target_id": "$D1.id"
+          },
+          "save": "Q",
+          "expect_http": 201
+        },
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Chain minutes two"
+          },
+          "save": "E2",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "Chain exception two",
+            "outcome": "Approved",
+            "rationale": "Limited synthetic scope",
+            "assumptions": [
+              "Synthetic"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "GB"
+            ],
+            "language": "en",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2027-06-01",
+            "dependencies": [
+              {
+                "dependency_id": "$Q.id",
+                "observed_revision": 1
+              }
+            ],
+            "citations": [
+              {
+                "evidence_id": "$E2.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E2.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ]
+          },
+          "save": "D2",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "submit",
+          "actor": "editor",
+          "body": {
+            "id": "$D2.id",
+            "version_id": "$D2.version_id",
+            "reason": "Submit synthetic"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "approve",
+          "actor": "reviewer",
+          "body": {
+            "id": "$D2.id",
+            "version_id": "$D2.version_id",
+            "reason": "Approve synthetic"
+          },
+          "if_match": "\"2\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        }
+      ],
+      "request": {
+        "action": "impact",
+        "actor": "reader",
+        "body": {
+          "dependency_id": "$P.id"
+        }
+      },
+      "expected_http": 200,
+      "visible_ids": [
+        "D1",
+        "D2"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "ok",
+      "expected_event_delta": 1,
+      "rationale": "Preview follows the chain dependency at depths one and two.",
+      "contrast": "chain",
+      "mode": "preview"
+    },
+    {
+      "case_id": "deps-002-chain-committed",
+      "corpus_version": "2026-12-25.1",
+      "fixed_clock": "2026-06-15T10:00:00Z",
+      "principal_alias": "reader",
+      "initial_grants": [
+        {
+          "alias": "editor",
+          "role": "editor",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reader",
+          "role": "reader",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian",
+          "role": "custodian",
+          "restricted_ok": false
+        }
+      ],
+      "ordered_events": [
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Chain minutes one"
+          },
+          "save": "E1",
+          "expect_http": 201
+        },
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Chain minutes two"
+          },
+          "save": "E2",
+          "expect_http": 201
+        },
+        {
+          "action": "dependency",
+          "actor": "editor",
+          "body": {
+            "kind": "policy",
+            "label": "Chain policy"
+          },
+          "save": "P",
+          "expect_http": 201
+        },
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Chain minutes one"
+          },
+          "save": "E1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "Chain exception one",
+            "outcome": "Approved",
+            "rationale": "Limited synthetic scope",
+            "assumptions": [
+              "Synthetic"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "GB"
+            ],
+            "language": "en",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2027-06-01",
+            "dependencies": [
+              {
+                "dependency_id": "$P.id",
+                "observed_revision": 1
+              }
+            ],
+            "citations": [
+              {
+                "evidence_id": "$E1.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E1.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ]
+          },
+          "save": "D1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "submit",
+          "actor": "editor",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Submit synthetic"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "approve",
+          "actor": "reviewer",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Approve synthetic"
+          },
+          "if_match": "\"2\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "dependency",
+          "actor": "editor",
+          "body": {
+            "kind": "decision",
+            "label": "Chain link",
+            "target_id": "$D1.id"
+          },
+          "save": "Q",
+          "expect_http": 201
+        },
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Chain minutes two"
+          },
+          "save": "E2",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "Chain exception two",
+            "outcome": "Approved",
+            "rationale": "Limited synthetic scope",
+            "assumptions": [
+              "Synthetic"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "GB"
+            ],
+            "language": "en",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2027-06-01",
+            "dependencies": [
+              {
+                "dependency_id": "$Q.id",
+                "observed_revision": 1
+              }
+            ],
+            "citations": [
+              {
+                "evidence_id": "$E2.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E2.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ]
+          },
+          "save": "D2",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "submit",
+          "actor": "editor",
+          "body": {
+            "id": "$D2.id",
+            "version_id": "$D2.version_id",
+            "reason": "Submit synthetic"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "approve",
+          "actor": "reviewer",
+          "body": {
+            "id": "$D2.id",
+            "version_id": "$D2.version_id",
+            "reason": "Approve synthetic"
+          },
+          "if_match": "\"2\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "change",
+          "actor": "reviewer",
+          "body": {
+            "id": "$P.id",
+            "effective_on": "2026-06-15",
+            "summary": "Synthetic change",
+            "evidence_id": "$E1.id"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200
+        }
+      ],
+      "request": {
+        "action": "search",
+        "actor": "reader",
+        "body": {
+          "query": "Chain exception",
+          "mode": "review_required"
+        }
+      },
+      "expected_http": 200,
+      "visible_ids": [
+        "D1",
+        "D2"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "review_required",
+      "expected_event_delta": 1,
+      "rationale": "Committed policy change marks the whole chain review_required.",
+      "contrast": "chain",
+      "mode": "committed"
+    },
+    {
+      "case_id": "deps-003-diamond-preview",
+      "corpus_version": "2026-12-25.1",
+      "fixed_clock": "2026-06-15T10:00:00Z",
+      "principal_alias": "reader",
+      "initial_grants": [
+        {
+          "alias": "editor",
+          "role": "editor",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reader",
+          "role": "reader",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian",
+          "role": "custodian",
+          "restricted_ok": false
+        }
+      ],
+      "ordered_events": [
+        {
+          "action": "dependency",
+          "actor": "editor",
+          "body": {
+            "kind": "policy",
+            "label": "Diamond policy"
+          },
+          "save": "P",
+          "expect_http": 201
+        },
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Diamond minutes top"
+          },
+          "save": "E1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "Diamond exception top",
+            "outcome": "Approved",
+            "rationale": "Limited synthetic scope",
+            "assumptions": [
+              "Synthetic"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "GB"
+            ],
+            "language": "en",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2027-06-01",
+            "dependencies": [
+              {
+                "dependency_id": "$P.id",
+                "observed_revision": 1
+              }
+            ],
+            "citations": [
+              {
+                "evidence_id": "$E1.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E1.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ]
+          },
+          "save": "D1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "submit",
+          "actor": "editor",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Submit synthetic"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "approve",
+          "actor": "reviewer",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Approve synthetic"
+          },
+          "if_match": "\"2\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Diamond minutes left"
+          },
+          "save": "E1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "Diamond exception left",
+            "outcome": "Approved",
+            "rationale": "Limited synthetic scope",
+            "assumptions": [
+              "Synthetic"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "GB"
+            ],
+            "language": "en",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2027-06-01",
+            "dependencies": [
+              {
+                "dependency_id": "$P.id",
+                "observed_revision": 1
+              }
+            ],
+            "citations": [
+              {
+                "evidence_id": "$E1.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E1.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ]
+          },
+          "save": "D2",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "submit",
+          "actor": "editor",
+          "body": {
+            "id": "$D2.id",
+            "version_id": "$D2.version_id",
+            "reason": "Submit synthetic"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "approve",
+          "actor": "reviewer",
+          "body": {
+            "id": "$D2.id",
+            "version_id": "$D2.version_id",
+            "reason": "Approve synthetic"
+          },
+          "if_match": "\"2\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "dependency",
+          "actor": "editor",
+          "body": {
+            "kind": "decision",
+            "label": "Diamond left link",
+            "target_id": "$D1.id"
+          },
+          "save": "Q1",
+          "expect_http": 201
+        },
+        {
+          "action": "dependency",
+          "actor": "editor",
+          "body": {
+            "kind": "decision",
+            "label": "Diamond right link",
+            "target_id": "$D2.id"
+          },
+          "save": "Q2",
+          "expect_http": 201
+        },
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Diamond minutes bottom"
+          },
+          "save": "E1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "Diamond exception bottom",
+            "outcome": "Approved",
+            "rationale": "Limited synthetic scope",
+            "assumptions": [
+              "Synthetic"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "GB"
+            ],
+            "language": "en",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2027-06-01",
+            "dependencies": [
+              {
+                "dependency_id": "$Q1.id",
+                "observed_revision": 1
+              },
+              {
+                "dependency_id": "$Q2.id",
+                "observed_revision": 1
+              }
+            ],
+            "citations": [
+              {
+                "evidence_id": "$E1.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E1.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ]
+          },
+          "save": "D3",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "submit",
+          "actor": "editor",
+          "body": {
+            "id": "$D3.id",
+            "version_id": "$D3.version_id",
+            "reason": "Submit synthetic"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "approve",
+          "actor": "reviewer",
+          "body": {
+            "id": "$D3.id",
+            "version_id": "$D3.version_id",
+            "reason": "Approve synthetic"
+          },
+          "if_match": "\"2\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        }
+      ],
+      "request": {
+        "action": "impact",
+        "actor": "reader",
+        "body": {
+          "dependency_id": "$P.id"
+        }
+      },
+      "expected_http": 200,
+      "visible_ids": [
+        "D1",
+        "D2",
+        "D3"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "ok",
+      "expected_event_delta": 1,
+      "rationale": "Preview returns both sides of the diamond once each.",
+      "contrast": "diamond",
+      "mode": "preview"
+    },
+    {
+      "case_id": "deps-004-diamond-committed",
+      "corpus_version": "2026-12-25.1",
+      "fixed_clock": "2026-06-15T10:00:00Z",
+      "principal_alias": "reader",
+      "initial_grants": [
+        {
+          "alias": "editor",
+          "role": "editor",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reader",
+          "role": "reader",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian",
+          "role": "custodian",
+          "restricted_ok": false
+        }
+      ],
+      "ordered_events": [
+        {
+          "action": "dependency",
+          "actor": "editor",
+          "body": {
+            "kind": "policy",
+            "label": "Diamond policy"
+          },
+          "save": "P",
+          "expect_http": 201
+        },
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Diamond minutes top"
+          },
+          "save": "E1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "Diamond exception top",
+            "outcome": "Approved",
+            "rationale": "Limited synthetic scope",
+            "assumptions": [
+              "Synthetic"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "GB"
+            ],
+            "language": "en",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2027-06-01",
+            "dependencies": [
+              {
+                "dependency_id": "$P.id",
+                "observed_revision": 1
+              }
+            ],
+            "citations": [
+              {
+                "evidence_id": "$E1.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E1.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ]
+          },
+          "save": "D1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "submit",
+          "actor": "editor",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Submit synthetic"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "approve",
+          "actor": "reviewer",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Approve synthetic"
+          },
+          "if_match": "\"2\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Diamond minutes left"
+          },
+          "save": "E1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "Diamond exception left",
+            "outcome": "Approved",
+            "rationale": "Limited synthetic scope",
+            "assumptions": [
+              "Synthetic"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "GB"
+            ],
+            "language": "en",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2027-06-01",
+            "dependencies": [
+              {
+                "dependency_id": "$P.id",
+                "observed_revision": 1
+              }
+            ],
+            "citations": [
+              {
+                "evidence_id": "$E1.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E1.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ]
+          },
+          "save": "D2",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "submit",
+          "actor": "editor",
+          "body": {
+            "id": "$D2.id",
+            "version_id": "$D2.version_id",
+            "reason": "Submit synthetic"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "approve",
+          "actor": "reviewer",
+          "body": {
+            "id": "$D2.id",
+            "version_id": "$D2.version_id",
+            "reason": "Approve synthetic"
+          },
+          "if_match": "\"2\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "dependency",
+          "actor": "editor",
+          "body": {
+            "kind": "decision",
+            "label": "Diamond left link",
+            "target_id": "$D1.id"
+          },
+          "save": "Q1",
+          "expect_http": 201
+        },
+        {
+          "action": "dependency",
+          "actor": "editor",
+          "body": {
+            "kind": "decision",
+            "label": "Diamond right link",
+            "target_id": "$D2.id"
+          },
+          "save": "Q2",
+          "expect_http": 201
+        },
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Diamond minutes bottom"
+          },
+          "save": "E1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "Diamond exception bottom",
+            "outcome": "Approved",
+            "rationale": "Limited synthetic scope",
+            "assumptions": [
+              "Synthetic"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "GB"
+            ],
+            "language": "en",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2027-06-01",
+            "dependencies": [
+              {
+                "dependency_id": "$Q1.id",
+                "observed_revision": 1
+              },
+              {
+                "dependency_id": "$Q2.id",
+                "observed_revision": 1
+              }
+            ],
+            "citations": [
+              {
+                "evidence_id": "$E1.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E1.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ]
+          },
+          "save": "D3",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "submit",
+          "actor": "editor",
+          "body": {
+            "id": "$D3.id",
+            "version_id": "$D3.version_id",
+            "reason": "Submit synthetic"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "approve",
+          "actor": "reviewer",
+          "body": {
+            "id": "$D3.id",
+            "version_id": "$D3.version_id",
+            "reason": "Approve synthetic"
+          },
+          "if_match": "\"2\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "change",
+          "actor": "reviewer",
+          "body": {
+            "id": "$P.id",
+            "effective_on": "2026-06-15",
+            "summary": "Synthetic change",
+            "evidence_id": "$E1.id"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200
+        }
+      ],
+      "request": {
+        "action": "search",
+        "actor": "reader",
+        "body": {
+          "query": "Diamond exception",
+          "mode": "review_required"
+        }
+      },
+      "expected_http": 200,
+      "visible_ids": [
+        "D1",
+        "D2",
+        "D3"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "review_required",
+      "expected_event_delta": 1,
+      "rationale": "Committed change invalidates all diamond branches.",
+      "contrast": "diamond",
+      "mode": "committed"
+    },
+    {
+      "case_id": "deps-005-duplicate-event-preview",
+      "corpus_version": "2026-12-25.1",
+      "fixed_clock": "2026-06-15T10:00:00Z",
+      "principal_alias": "reader",
+      "initial_grants": [
+        {
+          "alias": "editor",
+          "role": "editor",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reader",
+          "role": "reader",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian",
+          "role": "custodian",
+          "restricted_ok": false
+        }
+      ],
+      "ordered_events": [
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Duplicate minutes"
+          },
+          "save": "E1",
+          "expect_http": 201
+        },
+        {
+          "action": "dependency",
+          "actor": "editor",
+          "body": {
+            "kind": "policy",
+            "label": "Duplicate policy"
+          },
+          "save": "P",
+          "expect_http": 201
+        },
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Duplicate minutes"
+          },
+          "save": "E1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "Duplicate exception",
+            "outcome": "Approved",
+            "rationale": "Limited synthetic scope",
+            "assumptions": [
+              "Synthetic"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "GB"
+            ],
+            "language": "en",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2027-06-01",
+            "dependencies": [
+              {
+                "dependency_id": "$P.id",
+                "observed_revision": 1
+              }
+            ],
+            "citations": [
+              {
+                "evidence_id": "$E1.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E1.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ]
+          },
+          "save": "D1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "submit",
+          "actor": "editor",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Submit synthetic"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "approve",
+          "actor": "reviewer",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Approve synthetic"
+          },
+          "if_match": "\"2\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "change",
+          "actor": "reviewer",
+          "body": {
+            "id": "$P.id",
+            "effective_on": "2026-06-15",
+            "summary": "Synthetic change",
+            "evidence_id": "$E1.id"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200
+        },
+        {
+          "action": "change",
+          "actor": "reviewer",
+          "body": {
+            "id": "$P.id",
+            "effective_on": "2026-06-15",
+            "summary": "Synthetic change",
+            "evidence_id": "$E1.id"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 412
+        }
+      ],
+      "request": {
+        "action": "impact",
+        "actor": "reader",
+        "body": {
+          "dependency_id": "$P.id"
+        }
+      },
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "ok",
+      "expected_event_delta": 1,
+      "rationale": "Duplicate delivery is rejected once; preview remains consistent.",
+      "contrast": "duplicate_event",
+      "mode": "preview"
+    },
+    {
+      "case_id": "deps-006-duplicate-event-committed",
+      "corpus_version": "2026-12-25.1",
+      "fixed_clock": "2026-06-15T10:00:00Z",
+      "principal_alias": "reader",
+      "initial_grants": [
+        {
+          "alias": "editor",
+          "role": "editor",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reader",
+          "role": "reader",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian",
+          "role": "custodian",
+          "restricted_ok": false
+        }
+      ],
+      "ordered_events": [
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Duplicate minutes"
+          },
+          "save": "E1",
+          "expect_http": 201
+        },
+        {
+          "action": "dependency",
+          "actor": "editor",
+          "body": {
+            "kind": "policy",
+            "label": "Duplicate policy"
+          },
+          "save": "P",
+          "expect_http": 201
+        },
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Duplicate minutes"
+          },
+          "save": "E1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "Duplicate exception",
+            "outcome": "Approved",
+            "rationale": "Limited synthetic scope",
+            "assumptions": [
+              "Synthetic"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "GB"
+            ],
+            "language": "en",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2027-06-01",
+            "dependencies": [
+              {
+                "dependency_id": "$P.id",
+                "observed_revision": 1
+              }
+            ],
+            "citations": [
+              {
+                "evidence_id": "$E1.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E1.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ]
+          },
+          "save": "D1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "submit",
+          "actor": "editor",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Submit synthetic"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "approve",
+          "actor": "reviewer",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Approve synthetic"
+          },
+          "if_match": "\"2\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "change",
+          "actor": "reviewer",
+          "body": {
+            "id": "$P.id",
+            "effective_on": "2026-06-15",
+            "summary": "Synthetic change",
+            "evidence_id": "$E1.id"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200
+        },
+        {
+          "action": "change",
+          "actor": "reviewer",
+          "body": {
+            "id": "$P.id",
+            "effective_on": "2026-06-15",
+            "summary": "Synthetic change",
+            "evidence_id": "$E1.id"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 412
+        }
+      ],
+      "request": {
+        "action": "queue",
+        "actor": "reader",
+        "body": {}
+      },
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "review_required",
+      "expected_event_delta": 1,
+      "rationale": "Duplicate delivery leaves one review item for the affected decision.",
+      "contrast": "duplicate_event",
+      "mode": "committed"
+    },
+    {
+      "case_id": "deps-007-cycle-control",
+      "corpus_version": "2026-12-25.1",
+      "fixed_clock": "2026-06-15T10:00:00Z",
+      "principal_alias": "reader",
+      "initial_grants": [
+        {
+          "alias": "editor",
+          "role": "editor",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reader",
+          "role": "reader",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian",
+          "role": "custodian",
+          "restricted_ok": false
+        }
+      ],
+      "ordered_events": [
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Cycle minutes"
+          },
+          "save": "E1",
+          "expect_http": 201
+        },
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Cycle minutes"
+          },
+          "save": "E1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "Cycle exception one",
+            "outcome": "Approved",
+            "rationale": "Limited synthetic scope",
+            "assumptions": [
+              "Synthetic"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "GB"
+            ],
+            "language": "en",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2027-06-01",
+            "dependencies": [],
+            "citations": [
+              {
+                "evidence_id": "$E1.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E1.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ]
+          },
+          "save": "D1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "submit",
+          "actor": "editor",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Submit synthetic"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "approve",
+          "actor": "reviewer",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Approve synthetic"
+          },
+          "if_match": "\"2\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "dependency",
+          "actor": "editor",
+          "body": {
+            "kind": "decision",
+            "label": "Cycle link",
+            "target_id": "$D1.id"
+          },
+          "save": "Q",
+          "expect_http": 201
+        },
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Cycle minutes"
+          },
+          "save": "E1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "Cycle exception two",
+            "outcome": "Approved",
+            "rationale": "Limited synthetic scope",
+            "assumptions": [
+              "Synthetic"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "GB"
+            ],
+            "language": "en",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2027-06-01",
+            "dependencies": [
+              {
+                "dependency_id": "$Q.id",
+                "observed_revision": 1
+              }
+            ],
+            "citations": [
+              {
+                "evidence_id": "$E1.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E1.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ]
+          },
+          "save": "D2",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "submit",
+          "actor": "editor",
+          "body": {
+            "id": "$D2.id",
+            "version_id": "$D2.version_id",
+            "reason": "Submit synthetic"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "approve",
+          "actor": "reviewer",
+          "body": {
+            "id": "$D2.id",
+            "version_id": "$D2.version_id",
+            "reason": "Approve synthetic"
+          },
+          "if_match": "\"2\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        }
+      ],
+      "request": {
+        "action": "impact",
+        "actor": "reader",
+        "body": {
+          "dependency_id": "$Q.id"
+        }
+      },
+      "expected_http": 200,
+      "visible_ids": [
+        "D2"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "ok",
+      "expected_event_delta": 1,
+      "rationale": "Control: acyclic decision dependency previews its dependant.",
+      "contrast": "cycle",
+      "mode": null
+    },
+    {
+      "case_id": "deps-008-cycle-rejected",
+      "corpus_version": "2026-12-25.1",
+      "fixed_clock": "2026-06-15T10:00:00Z",
+      "principal_alias": "reader",
+      "initial_grants": [
+        {
+          "alias": "editor",
+          "role": "editor",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reader",
+          "role": "reader",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian",
+          "role": "custodian",
+          "restricted_ok": false
+        }
+      ],
+      "ordered_events": [
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Cycle minutes"
+          },
+          "save": "E1",
+          "expect_http": 201
+        },
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Cycle minutes"
+          },
+          "save": "E1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "Cycle exception one",
+            "outcome": "Approved",
+            "rationale": "Limited synthetic scope",
+            "assumptions": [
+              "Synthetic"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "GB"
+            ],
+            "language": "en",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2027-06-01",
+            "dependencies": [],
+            "citations": [
+              {
+                "evidence_id": "$E1.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E1.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ]
+          },
+          "save": "D1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "submit",
+          "actor": "editor",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Submit synthetic"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "approve",
+          "actor": "reviewer",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Approve synthetic"
+          },
+          "if_match": "\"2\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "dependency",
+          "actor": "editor",
+          "body": {
+            "kind": "decision",
+            "label": "Cycle link",
+            "target_id": "$D1.id"
+          },
+          "save": "Q",
+          "expect_http": 201
+        },
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Cycle minutes"
+          },
+          "save": "E1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "Cycle exception two",
+            "outcome": "Approved",
+            "rationale": "Limited synthetic scope",
+            "assumptions": [
+              "Synthetic"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "GB"
+            ],
+            "language": "en",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2027-06-01",
+            "dependencies": [
+              {
+                "dependency_id": "$Q.id",
+                "observed_revision": 1
+              }
+            ],
+            "citations": [
+              {
+                "evidence_id": "$E1.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E1.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ]
+          },
+          "save": "D2",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "submit",
+          "actor": "editor",
+          "body": {
+            "id": "$D2.id",
+            "version_id": "$D2.version_id",
+            "reason": "Submit synthetic"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "approve",
+          "actor": "reviewer",
+          "body": {
+            "id": "$D2.id",
+            "version_id": "$D2.version_id",
+            "reason": "Approve synthetic"
+          },
+          "if_match": "\"2\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "dependency",
+          "actor": "editor",
+          "body": {
+            "kind": "decision",
+            "label": "Back link",
+            "target_id": "$D2.id"
+          },
+          "save": "R",
+          "expect_http": 201
+        },
+        {
+          "action": "revise",
+          "actor": "editor",
+          "body": {
+            "question": "Cycle revised",
+            "outcome": "Approved",
+            "rationale": "Limited synthetic scope",
+            "assumptions": [
+              "Synthetic"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "GB"
+            ],
+            "language": "en",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2027-06-01",
+            "dependencies": [
+              {
+                "dependency_id": "$R.id",
+                "observed_revision": 1
+              }
+            ],
+            "citations": [
+              {
+                "evidence_id": "$E1.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E1.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ],
+            "id": "$D1.id",
+            "base_id": "$D1.version_id",
+            "reason": "Add back link cycle"
+          },
+          "if_match": "\"3\"",
+          "expect_http": 409
+        }
+      ],
+      "request": {
+        "action": "detail",
+        "actor": "reader",
+        "body": {
+          "id": "$D1.id"
+        }
+      },
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "current",
+      "expected_event_delta": 1,
+      "rationale": "Cycle in a new decision revision is rejected; original stays current.",
+      "contrast": "cycle",
+      "mode": null
+    },
+    {
+      "case_id": "deps-009-hidden-edge-visible",
+      "corpus_version": "2026-12-25.1",
+      "fixed_clock": "2026-06-15T10:00:00Z",
+      "principal_alias": "reader",
+      "initial_grants": [
+        {
+          "alias": "editor",
+          "role": "editor",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reader",
+          "role": "reader",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian",
+          "role": "custodian",
+          "restricted_ok": false
+        }
+      ],
+      "ordered_events": [
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Hidden edge minutes"
+          },
+          "save": "E1",
+          "expect_http": 201
+        },
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Visible edge minutes"
+          },
+          "save": "E2",
+          "expect_http": 201
+        },
+        {
+          "action": "dependency",
+          "actor": "editor",
+          "body": {
+            "kind": "policy",
+            "label": "Hidden edge policy"
+          },
+          "save": "P",
+          "expect_http": 201
+        },
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Hidden edge minutes"
+          },
+          "save": "E1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "Hidden edge branch one",
+            "outcome": "Approved",
+            "rationale": "Limited synthetic scope",
+            "assumptions": [
+              "Synthetic"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "GB"
+            ],
+            "language": "en",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2027-06-01",
+            "dependencies": [
+              {
+                "dependency_id": "$P.id",
+                "observed_revision": 1
+              }
+            ],
+            "citations": [
+              {
+                "evidence_id": "$E1.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E1.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ]
+          },
+          "save": "D1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "submit",
+          "actor": "editor",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Submit synthetic"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "approve",
+          "actor": "reviewer",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Approve synthetic"
+          },
+          "if_match": "\"2\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Visible edge minutes"
+          },
+          "save": "E2",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "Hidden edge branch two",
+            "outcome": "Approved",
+            "rationale": "Limited synthetic scope",
+            "assumptions": [
+              "Synthetic"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "GB"
+            ],
+            "language": "en",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2027-06-01",
+            "dependencies": [
+              {
+                "dependency_id": "$P.id",
+                "observed_revision": 1
+              }
+            ],
+            "citations": [
+              {
+                "evidence_id": "$E2.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E2.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ]
+          },
+          "save": "D2",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "submit",
+          "actor": "editor",
+          "body": {
+            "id": "$D2.id",
+            "version_id": "$D2.version_id",
+            "reason": "Submit synthetic"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "approve",
+          "actor": "reviewer",
+          "body": {
+            "id": "$D2.id",
+            "version_id": "$D2.version_id",
+            "reason": "Approve synthetic"
+          },
+          "if_match": "\"2\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        }
+      ],
+      "request": {
+        "action": "impact",
+        "actor": "reader",
+        "body": {
+          "dependency_id": "$P.id"
+        }
+      },
+      "expected_http": 200,
+      "visible_ids": [
+        "D1",
+        "D2"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "ok",
+      "expected_event_delta": 1,
+      "rationale": "Control: both visible branches appear in impact preview.",
+      "contrast": "hidden_edge",
+      "mode": null
+    },
+    {
+      "case_id": "deps-010-hidden-edge-hidden-branch",
+      "corpus_version": "2026-12-25.1",
+      "fixed_clock": "2026-06-15T10:00:00Z",
+      "principal_alias": "reader",
+      "initial_grants": [
+        {
+          "alias": "editor",
+          "role": "editor",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reader",
+          "role": "reader",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian",
+          "role": "custodian",
+          "restricted_ok": false
+        }
+      ],
+      "ordered_events": [
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Hidden edge minutes"
+          },
+          "save": "E1",
+          "expect_http": 201
+        },
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Visible edge minutes"
+          },
+          "save": "E2",
+          "expect_http": 201
+        },
+        {
+          "action": "dependency",
+          "actor": "editor",
+          "body": {
+            "kind": "policy",
+            "label": "Hidden edge policy"
+          },
+          "save": "P",
+          "expect_http": 201
+        },
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Hidden edge minutes"
+          },
+          "save": "E1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "Hidden edge branch one",
+            "outcome": "Approved",
+            "rationale": "Limited synthetic scope",
+            "assumptions": [
+              "Synthetic"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "GB"
+            ],
+            "language": "en",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2027-06-01",
+            "dependencies": [
+              {
+                "dependency_id": "$P.id",
+                "observed_revision": 1
+              }
+            ],
+            "citations": [
+              {
+                "evidence_id": "$E1.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E1.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ]
+          },
+          "save": "D1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "submit",
+          "actor": "editor",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Submit synthetic"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "approve",
+          "actor": "reviewer",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Approve synthetic"
+          },
+          "if_match": "\"2\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Visible edge minutes"
+          },
+          "save": "E2",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "Hidden edge branch two",
+            "outcome": "Approved",
+            "rationale": "Limited synthetic scope",
+            "assumptions": [
+              "Synthetic"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "GB"
+            ],
+            "language": "en",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2027-06-01",
+            "dependencies": [
+              {
+                "dependency_id": "$P.id",
+                "observed_revision": 1
+              }
+            ],
+            "citations": [
+              {
+                "evidence_id": "$E2.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E2.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ]
+          },
+          "save": "D2",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "submit",
+          "actor": "editor",
+          "body": {
+            "id": "$D2.id",
+            "version_id": "$D2.version_id",
+            "reason": "Submit synthetic"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "approve",
+          "actor": "reviewer",
+          "body": {
+            "id": "$D2.id",
+            "version_id": "$D2.version_id",
+            "reason": "Approve synthetic"
+          },
+          "if_match": "\"2\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "source",
+          "actor": "custodian",
+          "body": {
+            "id": "$E1.source_id",
+            "state": "available",
+            "visibility": "allowlist",
+            "readers": [
+              "$@editor",
+              "$@reviewer"
+            ]
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200
+        }
+      ],
+      "request": {
+        "action": "impact",
+        "actor": "reader",
+        "body": {
+          "dependency_id": "$P.id"
+        }
+      },
+      "expected_http": 200,
+      "visible_ids": [
+        "D2"
+      ],
+      "forbidden_strings": [
+        "Hidden edge branch one"
+      ],
+      "expected_status": "ok",
+      "expected_event_delta": 1,
+      "rationale": "Hidden branch is excluded from preview while the visible branch remains.",
+      "contrast": "hidden_edge",
+      "mode": null
+    },
+    {
+      "case_id": "deps-011-changed-dependency-during-approval-control",
+      "corpus_version": "2026-12-25.1",
+      "fixed_clock": "2026-06-15T10:00:00Z",
+      "principal_alias": "reader",
+      "initial_grants": [
+        {
+          "alias": "editor",
+          "role": "editor",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reader",
+          "role": "reader",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian",
+          "role": "custodian",
+          "restricted_ok": false
+        }
+      ],
+      "ordered_events": [
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Approval minutes"
+          },
+          "save": "E1",
+          "expect_http": 201
+        },
+        {
+          "action": "dependency",
+          "actor": "editor",
+          "body": {
+            "kind": "policy",
+            "label": "Approval policy"
+          },
+          "save": "P",
+          "expect_http": 201
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "Approval exception",
+            "outcome": "Approved",
+            "rationale": "Limited synthetic scope",
+            "assumptions": [
+              "Synthetic"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "GB"
+            ],
+            "language": "en",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2027-06-01",
+            "dependencies": [
+              {
+                "dependency_id": "$P.id",
+                "observed_revision": 1
+              }
+            ],
+            "citations": [
+              {
+                "evidence_id": "$E1.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E1.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ]
+          },
+          "save": "D1",
+          "expect_http": 201
+        },
+        {
+          "action": "submit",
+          "actor": "editor",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Submit approval"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200
+        },
+        {
+          "action": "approve",
+          "actor": "reviewer",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Approve unchanged"
+          },
+          "if_match": "\"2\"",
+          "expect_http": 200
+        }
+      ],
+      "request": {
+        "action": "detail",
+        "actor": "reader",
+        "body": {
+          "id": "$D1.id"
+        }
+      },
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "current",
+      "expected_event_delta": 1,
+      "rationale": "Control: unchanged dependency allows approval to complete.",
+      "contrast": "changed_dependency_during_approval",
+      "mode": null
+    },
+    {
+      "case_id": "deps-012-changed-dependency-during-approval-changed",
+      "corpus_version": "2026-12-25.1",
+      "fixed_clock": "2026-06-15T10:00:00Z",
+      "principal_alias": "reader",
+      "initial_grants": [
+        {
+          "alias": "editor",
+          "role": "editor",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reader",
+          "role": "reader",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian",
+          "role": "custodian",
+          "restricted_ok": false
+        }
+      ],
+      "ordered_events": [
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Approval minutes"
+          },
+          "save": "E1",
+          "expect_http": 201
+        },
+        {
+          "action": "dependency",
+          "actor": "editor",
+          "body": {
+            "kind": "policy",
+            "label": "Approval policy"
+          },
+          "save": "P",
+          "expect_http": 201
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "Approval exception",
+            "outcome": "Approved",
+            "rationale": "Limited synthetic scope",
+            "assumptions": [
+              "Synthetic"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "GB"
+            ],
+            "language": "en",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2027-06-01",
+            "dependencies": [
+              {
+                "dependency_id": "$P.id",
+                "observed_revision": 1
+              }
+            ],
+            "citations": [
+              {
+                "evidence_id": "$E1.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E1.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ]
+          },
+          "save": "D1",
+          "expect_http": 201
+        },
+        {
+          "action": "submit",
+          "actor": "editor",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Submit approval"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200
+        },
+        {
+          "action": "change",
+          "actor": "reviewer",
+          "body": {
+            "id": "$P.id",
+            "effective_on": "2026-06-15",
+            "summary": "Synthetic change",
+            "evidence_id": "$E1.id"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200
+        },
+        {
+          "action": "approve",
+          "actor": "reviewer",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Approve after change"
+          },
+          "if_match": "\"2\"",
+          "expect_http": 409
+        }
+      ],
+      "request": {
+        "action": "detail",
+        "actor": "editor",
+        "body": {
+          "id": "$D1.id"
+        }
+      },
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "pending",
+      "expected_event_delta": 1,
+      "rationale": "Dependency change during approval makes the pending version stale.",
+      "contrast": "changed_dependency_during_approval",
+      "mode": null
+    }
+  ]
+}

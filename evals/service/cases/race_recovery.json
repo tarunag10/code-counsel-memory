@@ -1,0 +1,1232 @@
+{
+  "corpus_version": "2026-12-25.1",
+  "family": "Race and recovery",
+  "cases": [
+    {
+      "case_id": "race-001-two-approvals-forward",
+      "corpus_version": "2026-12-25.1",
+      "fixed_clock": "2026-06-15T10:00:00Z",
+      "principal_alias": "reader",
+      "initial_grants": [
+        {
+          "alias": "editor",
+          "role": "editor",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reader",
+          "role": "reader",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian",
+          "role": "custodian",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer2",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian2",
+          "role": "custodian",
+          "restricted_ok": false
+        }
+      ],
+      "ordered_events": [
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Race minutes"
+          },
+          "save": "E1",
+          "expect_http": 201
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "Race exception",
+            "outcome": "Approved",
+            "rationale": "Limited synthetic scope",
+            "assumptions": [
+              "Synthetic"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "GB"
+            ],
+            "language": "en",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2027-06-01",
+            "dependencies": [],
+            "citations": [
+              {
+                "evidence_id": "$E1.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E1.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ]
+          },
+          "save": "D1",
+          "expect_http": 201
+        },
+        {
+          "action": "submit",
+          "actor": "editor",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Submit race"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200
+        }
+      ],
+      "request": {
+        "action": "approve",
+        "actor": "reviewer",
+        "body": {
+          "id": "$D1.id",
+          "version_id": "$D1.version_id",
+          "reason": "Approve A"
+        },
+        "if_match": "\"2\"",
+        "idempotency_key": "10000000-0000-4000-8000-000000000001",
+        "peer": {
+          "action": "approve",
+          "actor": "reviewer2",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Approve B"
+          },
+          "if_match": "\"2\"",
+          "idempotency_key": "22222222-2222-4222-8222-222222222222"
+        },
+        "order": [
+          "primary",
+          "peer"
+        ],
+        "verify": {
+          "action": "detail",
+          "actor": "editor",
+          "body": {
+            "id": "$D1.id"
+          }
+        }
+      },
+      "expected_http": [
+        200,
+        412
+      ],
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "current",
+      "expected_event_delta": 3,
+      "rationale": "One concurrent approval wins; the other is stale.",
+      "contrast": "two_approvals",
+      "order": "forward",
+      "launch_order": [
+        "primary",
+        "peer"
+      ]
+    },
+    {
+      "case_id": "race-002-approve-vs-reject-forward",
+      "corpus_version": "2026-12-25.1",
+      "fixed_clock": "2026-06-15T10:00:00Z",
+      "principal_alias": "reader",
+      "initial_grants": [
+        {
+          "alias": "editor",
+          "role": "editor",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reader",
+          "role": "reader",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian",
+          "role": "custodian",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer2",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian2",
+          "role": "custodian",
+          "restricted_ok": false
+        }
+      ],
+      "ordered_events": [
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Race minutes"
+          },
+          "save": "E1",
+          "expect_http": 201
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "Race exception",
+            "outcome": "Approved",
+            "rationale": "Limited synthetic scope",
+            "assumptions": [
+              "Synthetic"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "GB"
+            ],
+            "language": "en",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2027-06-01",
+            "dependencies": [],
+            "citations": [
+              {
+                "evidence_id": "$E1.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E1.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ]
+          },
+          "save": "D1",
+          "expect_http": 201
+        },
+        {
+          "action": "submit",
+          "actor": "editor",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Submit race"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200
+        }
+      ],
+      "request": {
+        "action": "approve",
+        "actor": "reviewer",
+        "body": {
+          "id": "$D1.id",
+          "version_id": "$D1.version_id",
+          "reason": "Approve"
+        },
+        "if_match": "\"2\"",
+        "idempotency_key": "33333333-3333-4333-8333-333333333333",
+        "peer": {
+          "action": "reject",
+          "actor": "reviewer2",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Reject"
+          },
+          "if_match": "\"2\"",
+          "idempotency_key": "44444444-4444-4444-8444-444444444444"
+        },
+        "order": [
+          "primary",
+          "peer"
+        ],
+        "verify": {
+          "action": "history",
+          "actor": "editor",
+          "body": {
+            "id": "$D1.id"
+          }
+        }
+      },
+      "expected_http": [
+        200,
+        404,
+        412
+      ],
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": [
+        "current",
+        "unpublished"
+      ],
+      "expected_event_delta": 3,
+      "rationale": "Approve versus reject serialises with one terminal event.",
+      "contrast": "two_approvals",
+      "order": "forward",
+      "launch_order": [
+        "primary",
+        "peer"
+      ]
+    },
+    {
+      "case_id": "race-003-approve-vs-revoke-forward",
+      "corpus_version": "2026-12-25.1",
+      "fixed_clock": "2026-06-15T10:00:00Z",
+      "principal_alias": "reader",
+      "initial_grants": [
+        {
+          "alias": "editor",
+          "role": "editor",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reader",
+          "role": "reader",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian",
+          "role": "custodian",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer2",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian2",
+          "role": "custodian",
+          "restricted_ok": false
+        }
+      ],
+      "ordered_events": [
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Race minutes"
+          },
+          "save": "E1",
+          "expect_http": 201
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "Race exception",
+            "outcome": "Approved",
+            "rationale": "Limited synthetic scope",
+            "assumptions": [
+              "Synthetic"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "GB"
+            ],
+            "language": "en",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2027-06-01",
+            "dependencies": [],
+            "citations": [
+              {
+                "evidence_id": "$E1.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E1.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ]
+          },
+          "save": "D1",
+          "expect_http": 201
+        },
+        {
+          "action": "submit",
+          "actor": "editor",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Submit race"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200
+        }
+      ],
+      "request": {
+        "action": "approve",
+        "actor": "reviewer",
+        "body": {
+          "id": "$D1.id",
+          "version_id": "$D1.version_id",
+          "reason": "Approve"
+        },
+        "if_match": "\"2\"",
+        "idempotency_key": "55555555-5555-4555-8555-555555555555",
+        "peer": {
+          "admin": "revoke_grant",
+          "alias": "reviewer",
+          "role": "reviewer"
+        },
+        "order": [
+          "primary",
+          "peer"
+        ],
+        "verify": {
+          "action": "detail",
+          "actor": "editor",
+          "body": {
+            "id": "$D1.id"
+          }
+        }
+      },
+      "expected_http": [
+        200,
+        404
+      ],
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": [
+        "current",
+        "pending"
+      ],
+      "expected_event_delta": 2,
+      "rationale": "Approval racing grant revocation yields one serial outcome.",
+      "contrast": "approve_vs_revoke",
+      "order": "forward",
+      "launch_order": [
+        "primary",
+        "peer"
+      ]
+    },
+    {
+      "case_id": "race-004-duplicate-retry-forward",
+      "corpus_version": "2026-12-25.1",
+      "fixed_clock": "2026-06-15T10:00:00Z",
+      "principal_alias": "reader",
+      "initial_grants": [
+        {
+          "alias": "editor",
+          "role": "editor",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reader",
+          "role": "reader",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian",
+          "role": "custodian",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer2",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian2",
+          "role": "custodian",
+          "restricted_ok": false
+        }
+      ],
+      "ordered_events": [],
+      "request": {
+        "action": "evidence",
+        "actor": "editor",
+        "body": {
+          "label": "Duplicate retry",
+          "source_version": "1",
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "locator": "§1",
+          "quote": "Duplicate retry quote"
+        },
+        "idempotency_key": "66666666-6666-4666-8666-666666666666",
+        "peer": {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Duplicate retry",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Duplicate retry quote"
+          },
+          "idempotency_key": "66666666-6666-4666-8666-666666666666"
+        },
+        "order": [
+          "primary",
+          "peer"
+        ]
+      },
+      "expected_http": [
+        201,
+        201
+      ],
+      "visible_ids": [],
+      "forbidden_strings": [],
+      "expected_status": "ok",
+      "expected_event_delta": 2,
+      "rationale": "Concurrent identical retry commits one effect and replays once.",
+      "contrast": "duplicate_retry",
+      "order": "forward",
+      "launch_order": [
+        "primary",
+        "peer"
+      ]
+    },
+    {
+      "case_id": "race-005-crash-import-forward",
+      "corpus_version": "2026-12-25.1",
+      "fixed_clock": "2030-01-01T10:00:00Z",
+      "principal_alias": "reader",
+      "initial_grants": [
+        {
+          "alias": "editor",
+          "role": "editor"
+        }
+      ],
+      "ordered_events": [],
+      "request": {
+        "driver": "worker",
+        "actor": "editor",
+        "steps": [
+          {
+            "external_id": "A",
+            "revision": 1,
+            "raw": "Synthetic import one",
+            "fail": true,
+            "expected": "queued",
+            "advance": 61
+          },
+          {
+            "external_id": "A",
+            "revision": 1,
+            "raw": "Synthetic import one",
+            "fail": false,
+            "expected": "complete"
+          }
+        ]
+      },
+      "expected_http": 200,
+      "visible_ids": [],
+      "forbidden_strings": [],
+      "expected_status": "complete",
+      "expected_event_delta": null,
+      "rationale": "Crash during import leaves queued work that completes on retry.",
+      "contrast": "crash_during_import",
+      "order": "forward",
+      "launch_order": [
+        "primary",
+        "peer"
+      ],
+      "driver": "worker"
+    },
+    {
+      "case_id": "race-006-hold-restore-forward",
+      "corpus_version": "2026-12-25.1",
+      "fixed_clock": "2026-06-15T10:00:00Z",
+      "principal_alias": "reader",
+      "initial_grants": [],
+      "ordered_events": [],
+      "request": {
+        "action": "governance",
+        "actor": "ana",
+        "body": {
+          "driver": "governance",
+          "scenario": "late_hold_restore_forward"
+        }
+      },
+      "expected_http": 200,
+      "visible_ids": [],
+      "forbidden_strings": [],
+      "expected_status": "restored",
+      "expected_event_delta": null,
+      "rationale": "New hold blocks disposal; release restores dry-run in reversed order.",
+      "contrast": "new_hold_and_restore",
+      "order": "forward",
+      "launch_order": [
+        "primary",
+        "peer"
+      ],
+      "driver": "governance",
+      "required_strings": [
+        "blocked=True",
+        "copies=2"
+      ]
+    },
+    {
+      "case_id": "race-001-two-approvals-reversed",
+      "corpus_version": "2026-12-25.1",
+      "fixed_clock": "2026-06-15T10:00:00Z",
+      "principal_alias": "reader",
+      "initial_grants": [
+        {
+          "alias": "editor",
+          "role": "editor",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reader",
+          "role": "reader",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian",
+          "role": "custodian",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer2",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian2",
+          "role": "custodian",
+          "restricted_ok": false
+        }
+      ],
+      "ordered_events": [
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Race minutes"
+          },
+          "save": "E1",
+          "expect_http": 201
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "Race exception",
+            "outcome": "Approved",
+            "rationale": "Limited synthetic scope",
+            "assumptions": [
+              "Synthetic"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "GB"
+            ],
+            "language": "en",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2027-06-01",
+            "dependencies": [],
+            "citations": [
+              {
+                "evidence_id": "$E1.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E1.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ]
+          },
+          "save": "D1",
+          "expect_http": 201
+        },
+        {
+          "action": "submit",
+          "actor": "editor",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Submit race"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200
+        }
+      ],
+      "request": {
+        "action": "approve",
+        "actor": "reviewer",
+        "body": {
+          "id": "$D1.id",
+          "version_id": "$D1.version_id",
+          "reason": "Approve A"
+        },
+        "if_match": "\"2\"",
+        "idempotency_key": "10000000-0000-4000-8000-000000000002",
+        "peer": {
+          "action": "approve",
+          "actor": "reviewer2",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Approve B"
+          },
+          "if_match": "\"2\"",
+          "idempotency_key": "22222222-2222-4222-8222-222222222222"
+        },
+        "order": [
+          "peer",
+          "primary"
+        ],
+        "verify": {
+          "action": "detail",
+          "actor": "editor",
+          "body": {
+            "id": "$D1.id"
+          }
+        }
+      },
+      "expected_http": [
+        200,
+        412
+      ],
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "current",
+      "expected_event_delta": 3,
+      "rationale": "One concurrent approval wins; the other is stale.",
+      "contrast": "two_approvals",
+      "order": "reversed",
+      "launch_order": [
+        "peer",
+        "primary"
+      ]
+    },
+    {
+      "case_id": "race-002-approve-vs-reject-reversed",
+      "corpus_version": "2026-12-25.1",
+      "fixed_clock": "2026-06-15T10:00:00Z",
+      "principal_alias": "reader",
+      "initial_grants": [
+        {
+          "alias": "editor",
+          "role": "editor",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reader",
+          "role": "reader",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian",
+          "role": "custodian",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer2",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian2",
+          "role": "custodian",
+          "restricted_ok": false
+        }
+      ],
+      "ordered_events": [
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Race minutes"
+          },
+          "save": "E1",
+          "expect_http": 201
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "Race exception",
+            "outcome": "Approved",
+            "rationale": "Limited synthetic scope",
+            "assumptions": [
+              "Synthetic"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "GB"
+            ],
+            "language": "en",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2027-06-01",
+            "dependencies": [],
+            "citations": [
+              {
+                "evidence_id": "$E1.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E1.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ]
+          },
+          "save": "D1",
+          "expect_http": 201
+        },
+        {
+          "action": "submit",
+          "actor": "editor",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Submit race"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200
+        }
+      ],
+      "request": {
+        "action": "approve",
+        "actor": "reviewer",
+        "body": {
+          "id": "$D1.id",
+          "version_id": "$D1.version_id",
+          "reason": "Approve"
+        },
+        "if_match": "\"2\"",
+        "idempotency_key": "33333333-3333-4333-8333-333333333333",
+        "peer": {
+          "action": "reject",
+          "actor": "reviewer2",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Reject"
+          },
+          "if_match": "\"2\"",
+          "idempotency_key": "44444444-4444-4444-8444-444444444444"
+        },
+        "order": [
+          "peer",
+          "primary"
+        ],
+        "verify": {
+          "action": "history",
+          "actor": "editor",
+          "body": {
+            "id": "$D1.id"
+          }
+        }
+      },
+      "expected_http": [
+        200,
+        404,
+        412
+      ],
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": [
+        "current",
+        "unpublished"
+      ],
+      "expected_event_delta": 3,
+      "rationale": "Approve versus reject serialises with one terminal event.",
+      "contrast": "two_approvals",
+      "order": "reversed",
+      "launch_order": [
+        "peer",
+        "primary"
+      ]
+    },
+    {
+      "case_id": "race-003-approve-vs-revoke-reversed",
+      "corpus_version": "2026-12-25.1",
+      "fixed_clock": "2026-06-15T10:00:00Z",
+      "principal_alias": "reader",
+      "initial_grants": [
+        {
+          "alias": "editor",
+          "role": "editor",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reader",
+          "role": "reader",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian",
+          "role": "custodian",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer2",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian2",
+          "role": "custodian",
+          "restricted_ok": false
+        }
+      ],
+      "ordered_events": [
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Race minutes"
+          },
+          "save": "E1",
+          "expect_http": 201
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "Race exception",
+            "outcome": "Approved",
+            "rationale": "Limited synthetic scope",
+            "assumptions": [
+              "Synthetic"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "GB"
+            ],
+            "language": "en",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2027-06-01",
+            "dependencies": [],
+            "citations": [
+              {
+                "evidence_id": "$E1.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E1.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ]
+          },
+          "save": "D1",
+          "expect_http": 201
+        },
+        {
+          "action": "submit",
+          "actor": "editor",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Submit race"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200
+        }
+      ],
+      "request": {
+        "action": "approve",
+        "actor": "reviewer",
+        "body": {
+          "id": "$D1.id",
+          "version_id": "$D1.version_id",
+          "reason": "Approve"
+        },
+        "if_match": "\"2\"",
+        "idempotency_key": "55555555-5555-4555-8555-555555555555",
+        "peer": {
+          "admin": "revoke_grant",
+          "alias": "reviewer",
+          "role": "reviewer"
+        },
+        "order": [
+          "peer",
+          "primary"
+        ],
+        "verify": {
+          "action": "detail",
+          "actor": "editor",
+          "body": {
+            "id": "$D1.id"
+          }
+        }
+      },
+      "expected_http": [
+        200,
+        404
+      ],
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": [
+        "current",
+        "pending"
+      ],
+      "expected_event_delta": 2,
+      "rationale": "Approval racing grant revocation yields one serial outcome.",
+      "contrast": "approve_vs_revoke",
+      "order": "reversed",
+      "launch_order": [
+        "peer",
+        "primary"
+      ]
+    },
+    {
+      "case_id": "race-004-duplicate-retry-reversed",
+      "corpus_version": "2026-12-25.1",
+      "fixed_clock": "2026-06-15T10:00:00Z",
+      "principal_alias": "reader",
+      "initial_grants": [
+        {
+          "alias": "editor",
+          "role": "editor",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reader",
+          "role": "reader",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian",
+          "role": "custodian",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer2",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian2",
+          "role": "custodian",
+          "restricted_ok": false
+        }
+      ],
+      "ordered_events": [],
+      "request": {
+        "action": "evidence",
+        "actor": "editor",
+        "body": {
+          "label": "Duplicate retry",
+          "source_version": "1",
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "locator": "§1",
+          "quote": "Duplicate retry quote"
+        },
+        "idempotency_key": "66666666-6666-4666-8666-666666666666",
+        "peer": {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Duplicate retry",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Duplicate retry quote"
+          },
+          "idempotency_key": "66666666-6666-4666-8666-666666666666"
+        },
+        "order": [
+          "peer",
+          "primary"
+        ]
+      },
+      "expected_http": [
+        201,
+        201
+      ],
+      "visible_ids": [],
+      "forbidden_strings": [],
+      "expected_status": "ok",
+      "expected_event_delta": 2,
+      "rationale": "Concurrent identical retry commits one effect and replays once.",
+      "contrast": "duplicate_retry",
+      "order": "reversed",
+      "launch_order": [
+        "peer",
+        "primary"
+      ]
+    },
+    {
+      "case_id": "race-005-crash-import-reversed",
+      "corpus_version": "2026-12-25.1",
+      "fixed_clock": "2030-01-01T10:00:00Z",
+      "principal_alias": "reader",
+      "initial_grants": [
+        {
+          "alias": "editor",
+          "role": "editor"
+        }
+      ],
+      "ordered_events": [],
+      "request": {
+        "driver": "worker",
+        "actor": "editor",
+        "steps": [
+          {
+            "external_id": "A",
+            "revision": 1,
+            "raw": "Synthetic import one",
+            "fail": false,
+            "expected": "complete"
+          },
+          {
+            "external_id": "A",
+            "revision": 2,
+            "raw": "Synthetic import two",
+            "fail": true,
+            "expected": "queued",
+            "advance": 61
+          },
+          {
+            "external_id": "A",
+            "revision": 2,
+            "raw": "Synthetic import two",
+            "fail": false,
+            "expected": "complete"
+          }
+        ]
+      },
+      "expected_http": 200,
+      "visible_ids": [],
+      "forbidden_strings": [],
+      "expected_status": "complete",
+      "expected_event_delta": null,
+      "rationale": "Crash during import leaves queued work that completes on retry.",
+      "contrast": "crash_during_import",
+      "order": "reversed",
+      "launch_order": [
+        "peer",
+        "primary"
+      ],
+      "driver": "worker"
+    },
+    {
+      "case_id": "race-006-hold-restore-reversed",
+      "corpus_version": "2026-12-25.1",
+      "fixed_clock": "2026-06-15T10:00:00Z",
+      "principal_alias": "reader",
+      "initial_grants": [],
+      "ordered_events": [],
+      "request": {
+        "action": "governance",
+        "actor": "ana",
+        "body": {
+          "driver": "governance",
+          "scenario": "late_hold_restore_reversed"
+        }
+      },
+      "expected_http": 200,
+      "visible_ids": [],
+      "forbidden_strings": [],
+      "expected_status": "restored",
+      "expected_event_delta": null,
+      "rationale": "New hold blocks disposal; release restores dry-run in reversed order.",
+      "contrast": "new_hold_and_restore",
+      "order": "reversed",
+      "launch_order": [
+        "peer",
+        "primary"
+      ],
+      "driver": "governance",
+      "required_strings": [
+        "copies=2"
+      ]
+    }
+  ]
+}

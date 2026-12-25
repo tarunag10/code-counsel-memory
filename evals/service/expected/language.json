@@ -1,0 +1,126 @@
+{
+  "corpus_version": "2026-12-25.1",
+  "family": "Language",
+  "cases": {
+    "language-001-en-original": {
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "current",
+      "expected_event_delta": 1,
+      "rationale": "Original en decision is searchable with the language filter."
+    },
+    "language-002-en-translation": {
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "current",
+      "expected_event_delta": 1,
+      "rationale": "Reviewer-provided translation for en is returned on detail."
+    },
+    "language-003-en-missing-reviewer": {
+      "expected_http": 200,
+      "visible_ids": [],
+      "forbidden_strings": [
+        "Temporary pilot"
+      ],
+      "expected_status": "empty",
+      "expected_event_delta": 1,
+      "rationale": "Missing active translation reviewer rejects the en draft."
+    },
+    "language-001-hi-original": {
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "current",
+      "expected_event_delta": 1,
+      "rationale": "Original hi decision is searchable with the language filter."
+    },
+    "language-002-hi-translation": {
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "current",
+      "expected_event_delta": 1,
+      "rationale": "Reviewer-provided translation for hi is returned on detail."
+    },
+    "language-003-hi-missing-reviewer": {
+      "expected_http": 200,
+      "visible_ids": [],
+      "forbidden_strings": [
+        "अस्थायी परीक्षण"
+      ],
+      "expected_status": "empty",
+      "expected_event_delta": 1,
+      "rationale": "Missing active translation reviewer rejects the hi draft."
+    },
+    "language-001-ar-original": {
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "current",
+      "expected_event_delta": 1,
+      "rationale": "Original ar decision is searchable with the language filter."
+    },
+    "language-002-ar-translation": {
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "current",
+      "expected_event_delta": 1,
+      "rationale": "Reviewer-provided translation for ar is returned on detail."
+    },
+    "language-003-ar-missing-reviewer": {
+      "expected_http": 200,
+      "visible_ids": [],
+      "forbidden_strings": [
+        "تجربة مؤقتة"
+      ],
+      "expected_status": "empty",
+      "expected_event_delta": 1,
+      "rationale": "Missing active translation reviewer rejects the ar draft."
+    },
+    "language-001-pt-br-original": {
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "current",
+      "expected_event_delta": 1,
+      "rationale": "Original pt-BR decision is searchable with the language filter."
+    },
+    "language-002-pt-br-translation": {
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "current",
+      "expected_event_delta": 1,
+      "rationale": "Reviewer-provided translation for pt-BR is returned on detail."
+    },
+    "language-003-pt-br-missing-reviewer": {
+      "expected_http": 200,
+      "visible_ids": [],
+      "forbidden_strings": [
+        "Exceção temporária"
+      ],
+      "expected_status": "empty",
+      "expected_event_delta": 1,
+      "rationale": "Missing active translation reviewer rejects the pt-BR draft."
+    }
+  }
+}

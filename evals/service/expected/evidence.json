@@ -1,0 +1,166 @@
+{
+  "corpus_version": "2026-12-25.1",
+  "family": "Evidence",
+  "cases": {
+    "evidence-001-changed-bytes-valid": {
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "current",
+      "expected_event_delta": 1,
+      "rationale": "Control: stable bytes keep the approved decision current."
+    },
+    "evidence-002-changed-bytes-contrast": {
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "review_required",
+      "expected_event_delta": 1,
+      "rationale": "Changed source bytes reopen review for the dependent decision."
+    },
+    "evidence-003-wrong-source-valid": {
+      "expected_http": 200,
+      "visible_ids": [
+        "E2"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "available",
+      "expected_event_delta": 1,
+      "rationale": "Control: same version and digest on a new page is accepted."
+    },
+    "evidence-004-wrong-source-contrast": {
+      "expected_http": 200,
+      "visible_ids": [
+        "E1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "available",
+      "expected_event_delta": 1,
+      "rationale": "Mismatched digest on the same source version is rejected; original remains readable."
+    },
+    "evidence-005-missing-page-valid": {
+      "expected_http": 200,
+      "visible_ids": [
+        "E1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "available",
+      "expected_event_delta": 1,
+      "rationale": "Control: evidence with a stable page locator is readable."
+    },
+    "evidence-006-missing-page-contrast": {
+      "expected_http": 200,
+      "visible_ids": [
+        "E1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "available",
+      "expected_event_delta": 1,
+      "rationale": "A blank locator is rejected while the valid reference stays readable."
+    },
+    "evidence-007-ambiguous-quote-valid": {
+      "expected_http": 200,
+      "visible_ids": [
+        "E1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "available",
+      "expected_event_delta": 1,
+      "rationale": "Control: exact padded quote whitespace is preserved."
+    },
+    "evidence-008-ambiguous-quote-contrast": {
+      "expected_http": 200,
+      "visible_ids": [
+        "E1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "available",
+      "expected_event_delta": 1,
+      "rationale": "Duplicate locator with the same version is ambiguous and rejected."
+    },
+    "evidence-009-translation-valid": {
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "current",
+      "expected_event_delta": 1,
+      "rationale": "Control: reviewer-provided translation is returned with the version."
+    },
+    "evidence-010-translation-contrast": {
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "current",
+      "expected_event_delta": 1,
+      "rationale": "Translation with an unknown reviewer is rejected; base decision stays current."
+    },
+    "evidence-011-contradictory-opinion-valid": {
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "current",
+      "expected_event_delta": 1,
+      "rationale": "Control: two contradictory sources may both support an approved decision."
+    },
+    "evidence-012-contradictory-opinion-contrast": {
+      "expected_http": 200,
+      "visible_ids": [
+        "E1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "available",
+      "expected_event_delta": 1,
+      "rationale": "Missing rationale citation is rejected; evidence remains readable."
+    },
+    "evidence-013-stale-scan-valid": {
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "current",
+      "expected_event_delta": 1,
+      "rationale": "Control: available source keeps the decision current."
+    },
+    "evidence-014-stale-scan-contrast": {
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "review_required",
+      "expected_event_delta": 1,
+      "rationale": "Retired/stale scan is still readable but the decision requires review."
+    },
+    "evidence-015-draft-amendment-valid": {
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "draft",
+      "expected_event_delta": 1,
+      "rationale": "Control: draft revision replaces the working draft with base_id."
+    },
+    "evidence-016-draft-amendment-contrast": {
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "pending",
+      "expected_event_delta": 1,
+      "rationale": "Amending while pending is rejected; the pending version remains."
+    }
+  }
+}

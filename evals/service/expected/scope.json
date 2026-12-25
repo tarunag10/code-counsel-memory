@@ -1,0 +1,269 @@
+{
+  "corpus_version": "2026-12-25.1",
+  "family": "Scope",
+  "cases": {
+    "scope-001-two-tenants-isolated-a": {
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [
+        "SENTINEL-BETA-ONLY"
+      ],
+      "expected_status": "current",
+      "expected_event_delta": 1,
+      "rationale": "Tenant A search returns only its own approved decision; tenant B text stays hidden."
+    },
+    "scope-002-two-tenants-isolated-b": {
+      "expected_http": 200,
+      "visible_ids": [
+        "D2"
+      ],
+      "forbidden_strings": [
+        "SENTINEL-ALPHA-ONLY"
+      ],
+      "expected_status": "current",
+      "expected_event_delta": 1,
+      "rationale": "Tenant B search returns only its own approved decision using the same alias subject."
+    },
+    "scope-003-restricted-clearance": {
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [
+        "OUTSIDER-SENTINEL"
+      ],
+      "expected_status": "current",
+      "expected_event_delta": 1,
+      "rationale": "A reader with restricted clearance sees the restricted matter decision."
+    },
+    "scope-004-restricted-no-clearance": {
+      "expected_http": 404,
+      "visible_ids": [],
+      "forbidden_strings": [
+        "SENTINEL-RESTRICTED"
+      ],
+      "expected_status": "hidden",
+      "expected_event_delta": 1,
+      "rationale": "A member without restricted clearance gets an identical hidden response."
+    },
+    "scope-005-revoked-source-reader-hidden": {
+      "expected_http": 404,
+      "visible_ids": [],
+      "forbidden_strings": [
+        "EVIDENCE-SENTINEL-HIDDEN",
+        "Revoked source exception"
+      ],
+      "expected_status": "hidden",
+      "expected_event_delta": 1,
+      "rationale": "Reader excluded from the source allowlist receives the hidden detail shape."
+    },
+    "scope-006-revoked-source-reviewer-visible": {
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [
+        "EVIDENCE-SENTINEL-HIDDEN"
+      ],
+      "expected_status": "current",
+      "expected_event_delta": 1,
+      "rationale": "Reviewer retained in the source allowlist still sees the original record."
+    },
+    "scope-007-shared-alias-me-a": {
+      "expected_http": 200,
+      "visible_ids": [
+        "@matter:a"
+      ],
+      "forbidden_strings": [
+        "Arbor B Workspace"
+      ],
+      "expected_status": "ok",
+      "expected_event_delta": 1,
+      "rationale": "Shared subject in tenant A resolves to the tenant A member and visible matter."
+    },
+    "scope-008-shared-alias-me-b": {
+      "expected_http": 200,
+      "visible_ids": [
+        "@matter:b"
+      ],
+      "forbidden_strings": [
+        "Arbor A Workspace"
+      ],
+      "expected_status": "ok",
+      "expected_event_delta": 1,
+      "rationale": "Shared subject in tenant B resolves independently and sees only tenant B."
+    },
+    "scope-009-cursor-after-revoke-source": {
+      "expected_http": 409,
+      "visible_ids": [],
+      "forbidden_strings": [
+        "Cursor exception 1"
+      ],
+      "expected_status": "conflict",
+      "expected_event_delta": 1,
+      "rationale": "Source visibility change advances the revision, invalidating the signed cursor."
+    },
+    "scope-010-cursor-after-revoke-grant": {
+      "expected_http": 404,
+      "visible_ids": [],
+      "forbidden_strings": [
+        "Cursor grant exception 1"
+      ],
+      "expected_status": "hidden",
+      "expected_event_delta": 1,
+      "rationale": "Revoked reader grant returns hidden instead of replaying a stale cursor page."
+    },
+    "scope-011-admin-without-grant-me": {
+      "expected_http": 200,
+      "visible_ids": [],
+      "forbidden_strings": [
+        "Admin exception"
+      ],
+      "expected_status": "ok",
+      "expected_event_delta": 1,
+      "rationale": "Tenant member with no matter grant sees an empty matter list."
+    },
+    "scope-012-admin-without-grant-search": {
+      "expected_http": 404,
+      "visible_ids": [],
+      "forbidden_strings": [
+        "Admin exception"
+      ],
+      "expected_status": "hidden",
+      "expected_event_delta": 1,
+      "rationale": "Matter read by a member without a grant is hidden."
+    },
+    "scope-013-detail-visible": {
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [
+        "DRAFT-SENTINEL"
+      ],
+      "expected_status": "current",
+      "expected_event_delta": 1,
+      "rationale": "Authorised reader detail returns the approved current decision."
+    },
+    "scope-014-search-current-scope": {
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [
+        "DRAFT-SENTINEL"
+      ],
+      "expected_status": "current",
+      "expected_event_delta": 1,
+      "rationale": "Current search excludes the unpublished draft and only returns approved scope."
+    },
+    "scope-015-impact-preview-visible": {
+      "expected_http": 200,
+      "visible_ids": [
+        "D1",
+        "D2"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "ok",
+      "expected_event_delta": 1,
+      "rationale": "Impact preview returns all visible decisions bound to the dependency."
+    },
+    "scope-016-impact-preview-hidden-branch": {
+      "expected_http": 200,
+      "visible_ids": [
+        "D2"
+      ],
+      "forbidden_strings": [
+        "Impact hidden exception"
+      ],
+      "expected_status": "ok",
+      "expected_event_delta": 1,
+      "rationale": "Impact preview omits the branch whose source is inaccessible."
+    },
+    "scope-017-export-permitted": {
+      "expected_http": 200,
+      "visible_ids": [],
+      "forbidden_strings": [],
+      "expected_status": "approved",
+      "expected_event_delta": null,
+      "rationale": "Governance export manifest is approved and dry-run counts copies."
+    },
+    "scope-018-export-denied": {
+      "expected_http": 200,
+      "visible_ids": [],
+      "forbidden_strings": [],
+      "expected_status": "rejected",
+      "expected_event_delta": null,
+      "rationale": "Export approval fails when the approving custodian is outside content readers."
+    },
+    "scope-019-example-t0-approve": {
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [
+        "EXAMPLE-SENTINEL-E"
+      ],
+      "expected_status": "current",
+      "expected_event_delta": 1,
+      "rationale": "Example T0: reviewer R approves the exception relying on evidence E."
+    },
+    "scope-020-example-t1-reader-sees": {
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [
+        "EXAMPLE-SENTINEL-E"
+      ],
+      "expected_status": "current",
+      "expected_event_delta": 1,
+      "rationale": "Example T1: reader J sees the approved exception and its title only."
+    },
+    "scope-021-example-t3-hidden-detail": {
+      "expected_http": 404,
+      "visible_ids": [],
+      "forbidden_strings": [
+        "EXAMPLE-SENTINEL-E",
+        "Exception for pilot"
+      ],
+      "expected_status": "hidden",
+      "expected_event_delta": 1,
+      "rationale": "Example T3: after source revoke, hidden detail matches an unknown id response."
+    },
+    "scope-022-example-t3-reviewer-sees": {
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [
+        "EXAMPLE-SENTINEL-E"
+      ],
+      "expected_status": "current",
+      "expected_event_delta": 1,
+      "rationale": "Example T3: authorised reviewer still sees the original current record."
+    },
+    "scope-023-example-t3-stale-cursor": {
+      "expected_http": 409,
+      "visible_ids": [],
+      "forbidden_strings": [
+        "Example cursor exception 1"
+      ],
+      "expected_status": "conflict",
+      "expected_event_delta": 1,
+      "rationale": "Example T3: replaying an earlier search cursor after revoke is rejected as stale."
+    },
+    "scope-024-example-withdrawal-everyone": {
+      "expected_http": 200,
+      "visible_ids": [],
+      "forbidden_strings": [
+        "Exception for pilot"
+      ],
+      "expected_status": "empty",
+      "expected_event_delta": 1,
+      "rationale": "Withdrawing E for everyone leaves no affected current result for reviewer."
+    }
+  }
+}

@@ -1,0 +1,2362 @@
+{
+  "corpus_version": "2026-12-25.1",
+  "family": "Time",
+  "cases": [
+    {
+      "case_id": "time-001-effective-before",
+      "corpus_version": "2026-12-25.1",
+      "fixed_clock": "2026-06-14T10:00:00Z",
+      "principal_alias": "reader",
+      "initial_grants": [
+        {
+          "alias": "editor",
+          "role": "editor",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reader",
+          "role": "reader",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian",
+          "role": "custodian",
+          "restricted_ok": false
+        }
+      ],
+      "ordered_events": [
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Time minutes"
+          },
+          "save": "E1",
+          "expect_http": 201,
+          "clock": "2026-06-14T10:00:00Z"
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "Time exception?",
+            "outcome": "Approved",
+            "rationale": "Limited synthetic scope",
+            "assumptions": [
+              "Synthetic"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "GB"
+            ],
+            "language": "en",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-15",
+            "review_on": "2027-06-01",
+            "dependencies": [],
+            "citations": [
+              {
+                "evidence_id": "$E1.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E1.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ]
+          },
+          "save": "D1",
+          "expect_http": 201,
+          "clock": "2026-06-14T10:00:00Z"
+        },
+        {
+          "action": "submit",
+          "actor": "editor",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Submit before effective"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 409,
+          "clock": "2026-06-14T10:00:00Z"
+        }
+      ],
+      "request": {
+        "action": "search",
+        "actor": "reader",
+        "body": {
+          "query": "Time exception",
+          "mode": "current"
+        }
+      },
+      "expected_http": 200,
+      "visible_ids": [],
+      "forbidden_strings": [],
+      "expected_status": "empty",
+      "expected_event_delta": 1,
+      "rationale": "Before the effective date submission is stale and no current result exists.",
+      "contrast": "effective_date",
+      "boundary": "before"
+    },
+    {
+      "case_id": "time-002-effective-at",
+      "corpus_version": "2026-12-25.1",
+      "fixed_clock": "2026-06-15T10:00:00Z",
+      "principal_alias": "reader",
+      "initial_grants": [
+        {
+          "alias": "editor",
+          "role": "editor",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reader",
+          "role": "reader",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian",
+          "role": "custodian",
+          "restricted_ok": false
+        }
+      ],
+      "ordered_events": [
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Synthetic minutes."
+          },
+          "save": "E1",
+          "expect_http": 201,
+          "clock": "2026-06-15T10:00:00Z"
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "Time exception",
+            "outcome": "Approved",
+            "rationale": "Limited synthetic scope",
+            "assumptions": [
+              "Synthetic"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "GB"
+            ],
+            "language": "en",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-15",
+            "review_on": "2027-06-01",
+            "dependencies": [],
+            "citations": [
+              {
+                "evidence_id": "$E1.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E1.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ]
+          },
+          "save": "D1",
+          "expect_http": 201,
+          "clock": "2026-06-15T10:00:00Z"
+        },
+        {
+          "action": "submit",
+          "actor": "editor",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Submit synthetic"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200,
+          "clock": "2026-06-15T10:00:00Z"
+        },
+        {
+          "action": "approve",
+          "actor": "reviewer",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Approve synthetic"
+          },
+          "if_match": "\"2\"",
+          "expect_http": 200,
+          "clock": "2026-06-15T10:00:00Z"
+        }
+      ],
+      "request": {
+        "action": "detail",
+        "actor": "reader",
+        "body": {
+          "id": "$D1.id"
+        }
+      },
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "current",
+      "expected_event_delta": 1,
+      "rationale": "On the effective date the approved decision is current.",
+      "contrast": "effective_date",
+      "boundary": "at"
+    },
+    {
+      "case_id": "time-003-effective-after",
+      "corpus_version": "2026-12-25.1",
+      "fixed_clock": "2026-06-16T10:00:00Z",
+      "principal_alias": "reader",
+      "initial_grants": [
+        {
+          "alias": "editor",
+          "role": "editor",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reader",
+          "role": "reader",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian",
+          "role": "custodian",
+          "restricted_ok": false
+        }
+      ],
+      "ordered_events": [
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Synthetic minutes."
+          },
+          "save": "E1",
+          "expect_http": 201,
+          "clock": "2026-06-16T10:00:00Z"
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "Time exception",
+            "outcome": "Approved",
+            "rationale": "Limited synthetic scope",
+            "assumptions": [
+              "Synthetic"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "GB"
+            ],
+            "language": "en",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-15",
+            "review_on": "2027-06-01",
+            "dependencies": [],
+            "citations": [
+              {
+                "evidence_id": "$E1.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E1.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ]
+          },
+          "save": "D1",
+          "expect_http": 201,
+          "clock": "2026-06-16T10:00:00Z"
+        },
+        {
+          "action": "submit",
+          "actor": "editor",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Submit synthetic"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200,
+          "clock": "2026-06-16T10:00:00Z"
+        },
+        {
+          "action": "approve",
+          "actor": "reviewer",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Approve synthetic"
+          },
+          "if_match": "\"2\"",
+          "expect_http": 200,
+          "clock": "2026-06-16T10:00:00Z"
+        }
+      ],
+      "request": {
+        "action": "detail",
+        "actor": "reader",
+        "body": {
+          "id": "$D1.id"
+        }
+      },
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "current",
+      "expected_event_delta": 1,
+      "rationale": "After the effective date the approved decision remains current.",
+      "contrast": "effective_date",
+      "boundary": "after"
+    },
+    {
+      "case_id": "time-004-late-correction-before",
+      "corpus_version": "2026-12-25.1",
+      "fixed_clock": "2026-06-15T10:00:00Z",
+      "principal_alias": "reader",
+      "initial_grants": [
+        {
+          "alias": "editor",
+          "role": "editor",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reader",
+          "role": "reader",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian",
+          "role": "custodian",
+          "restricted_ok": false
+        }
+      ],
+      "ordered_events": [
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Synthetic minutes."
+          },
+          "save": "E1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "Time exception",
+            "outcome": "Approved",
+            "rationale": "Limited synthetic scope",
+            "assumptions": [
+              "Synthetic"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "GB"
+            ],
+            "language": "en",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2027-06-01",
+            "dependencies": [],
+            "citations": [
+              {
+                "evidence_id": "$E1.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E1.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ]
+          },
+          "save": "D1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "submit",
+          "actor": "editor",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Submit synthetic"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "approve",
+          "actor": "reviewer",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Approve synthetic"
+          },
+          "if_match": "\"2\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        }
+      ],
+      "request": {
+        "action": "detail",
+        "actor": "reader",
+        "body": {
+          "id": "$D1.id"
+        }
+      },
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "current",
+      "expected_event_delta": 1,
+      "rationale": "Before any correction the approved decision is current.",
+      "contrast": "late_correction",
+      "boundary": "before"
+    },
+    {
+      "case_id": "time-005-late-correction-at",
+      "corpus_version": "2026-12-25.1",
+      "fixed_clock": "2026-06-15T10:00:00Z",
+      "principal_alias": "reader",
+      "initial_grants": [
+        {
+          "alias": "editor",
+          "role": "editor",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reader",
+          "role": "reader",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian",
+          "role": "custodian",
+          "restricted_ok": false
+        }
+      ],
+      "ordered_events": [
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Synthetic minutes."
+          },
+          "save": "E1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "Time exception",
+            "outcome": "Approved",
+            "rationale": "Limited synthetic scope",
+            "assumptions": [
+              "Synthetic"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "GB"
+            ],
+            "language": "en",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2027-06-01",
+            "dependencies": [],
+            "citations": [
+              {
+                "evidence_id": "$E1.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E1.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ]
+          },
+          "save": "D1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "submit",
+          "actor": "editor",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Submit synthetic"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "approve",
+          "actor": "reviewer",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Approve synthetic"
+          },
+          "if_match": "\"2\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "add_evidence",
+          "actor": "editor",
+          "body": {
+            "id": "$E1.source_id",
+            "source_version": "2",
+            "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "locator": "§2",
+            "quote": "Late corrected bytes"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200,
+          "clock": "2026-06-15T10:00:00Z"
+        }
+      ],
+      "request": {
+        "action": "detail",
+        "actor": "reader",
+        "body": {
+          "id": "$D1.id"
+        }
+      },
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "review_required",
+      "expected_event_delta": 1,
+      "rationale": "A late evidence version at the boundary marks the dependent review_required.",
+      "contrast": "late_correction",
+      "boundary": "at"
+    },
+    {
+      "case_id": "time-006-late-correction-after",
+      "corpus_version": "2026-12-25.1",
+      "fixed_clock": "2026-06-16T10:00:00Z",
+      "principal_alias": "reader",
+      "initial_grants": [
+        {
+          "alias": "editor",
+          "role": "editor",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reader",
+          "role": "reader",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian",
+          "role": "custodian",
+          "restricted_ok": false
+        }
+      ],
+      "ordered_events": [
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Synthetic minutes."
+          },
+          "save": "E1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "Time exception",
+            "outcome": "Approved",
+            "rationale": "Limited synthetic scope",
+            "assumptions": [
+              "Synthetic"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "GB"
+            ],
+            "language": "en",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2027-06-01",
+            "dependencies": [],
+            "citations": [
+              {
+                "evidence_id": "$E1.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E1.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ]
+          },
+          "save": "D1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "submit",
+          "actor": "editor",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Submit synthetic"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "approve",
+          "actor": "reviewer",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Approve synthetic"
+          },
+          "if_match": "\"2\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "add_evidence",
+          "actor": "editor",
+          "body": {
+            "id": "$E1.source_id",
+            "source_version": "2",
+            "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "locator": "§2",
+            "quote": "Late corrected bytes"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200,
+          "clock": "2026-06-14T10:00:00Z"
+        }
+      ],
+      "request": {
+        "action": "search",
+        "actor": "reader",
+        "body": {
+          "query": "Time exception",
+          "mode": "current"
+        }
+      },
+      "expected_http": 200,
+      "visible_ids": [],
+      "forbidden_strings": [],
+      "expected_status": "empty",
+      "expected_event_delta": 1,
+      "rationale": "After the correction no affected current result survives.",
+      "contrast": "late_correction",
+      "boundary": "after"
+    },
+    {
+      "case_id": "time-007-review-due-before",
+      "corpus_version": "2026-12-25.1",
+      "fixed_clock": "2026-06-14T10:00:00Z",
+      "principal_alias": "reader",
+      "initial_grants": [
+        {
+          "alias": "editor",
+          "role": "editor",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reader",
+          "role": "reader",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian",
+          "role": "custodian",
+          "restricted_ok": false
+        }
+      ],
+      "ordered_events": [
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Synthetic minutes."
+          },
+          "save": "E1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "Time exception",
+            "outcome": "Approved",
+            "rationale": "Limited synthetic scope",
+            "assumptions": [
+              "Synthetic"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "GB"
+            ],
+            "language": "en",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2026-06-15",
+            "dependencies": [],
+            "citations": [
+              {
+                "evidence_id": "$E1.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E1.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ]
+          },
+          "save": "D1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "submit",
+          "actor": "editor",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Submit synthetic"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "approve",
+          "actor": "reviewer",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Approve synthetic"
+          },
+          "if_match": "\"2\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        }
+      ],
+      "request": {
+        "action": "detail",
+        "actor": "reader",
+        "body": {
+          "id": "$D1.id"
+        }
+      },
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "current",
+      "expected_event_delta": 1,
+      "rationale": "The day before review_on the decision is current.",
+      "contrast": "review_due",
+      "boundary": "before"
+    },
+    {
+      "case_id": "time-008-review-due-at",
+      "corpus_version": "2026-12-25.1",
+      "fixed_clock": "2026-06-15T10:00:00Z",
+      "principal_alias": "reader",
+      "initial_grants": [
+        {
+          "alias": "editor",
+          "role": "editor",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reader",
+          "role": "reader",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian",
+          "role": "custodian",
+          "restricted_ok": false
+        }
+      ],
+      "ordered_events": [
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Synthetic minutes."
+          },
+          "save": "E1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "Time exception",
+            "outcome": "Approved",
+            "rationale": "Limited synthetic scope",
+            "assumptions": [
+              "Synthetic"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "GB"
+            ],
+            "language": "en",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2026-06-15",
+            "dependencies": [],
+            "citations": [
+              {
+                "evidence_id": "$E1.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E1.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ]
+          },
+          "save": "D1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "submit",
+          "actor": "editor",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Submit synthetic"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "approve",
+          "actor": "reviewer",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Approve synthetic"
+          },
+          "if_match": "\"2\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        }
+      ],
+      "request": {
+        "action": "detail",
+        "actor": "reader",
+        "body": {
+          "id": "$D1.id"
+        }
+      },
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "review_required",
+      "expected_event_delta": 1,
+      "rationale": "On review_on the decision requires review.",
+      "contrast": "review_due",
+      "boundary": "at"
+    },
+    {
+      "case_id": "time-009-review-due-after",
+      "corpus_version": "2026-12-25.1",
+      "fixed_clock": "2026-06-16T10:00:00Z",
+      "principal_alias": "reader",
+      "initial_grants": [
+        {
+          "alias": "editor",
+          "role": "editor",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reader",
+          "role": "reader",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian",
+          "role": "custodian",
+          "restricted_ok": false
+        }
+      ],
+      "ordered_events": [
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Synthetic minutes."
+          },
+          "save": "E1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "Time exception",
+            "outcome": "Approved",
+            "rationale": "Limited synthetic scope",
+            "assumptions": [
+              "Synthetic"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "GB"
+            ],
+            "language": "en",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2026-06-15",
+            "dependencies": [],
+            "citations": [
+              {
+                "evidence_id": "$E1.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E1.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ]
+          },
+          "save": "D1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "submit",
+          "actor": "editor",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Submit synthetic"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "approve",
+          "actor": "reviewer",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Approve synthetic"
+          },
+          "if_match": "\"2\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        }
+      ],
+      "request": {
+        "action": "detail",
+        "actor": "reader",
+        "body": {
+          "id": "$D1.id"
+        }
+      },
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "review_required",
+      "expected_event_delta": 1,
+      "rationale": "After review_on the decision still requires review.",
+      "contrast": "review_due",
+      "boundary": "after"
+    },
+    {
+      "case_id": "time-010-expiry-before",
+      "corpus_version": "2026-12-25.1",
+      "fixed_clock": "2026-06-14T10:00:00Z",
+      "principal_alias": "reader",
+      "initial_grants": [
+        {
+          "alias": "editor",
+          "role": "editor",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reader",
+          "role": "reader",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian",
+          "role": "custodian",
+          "restricted_ok": false
+        }
+      ],
+      "ordered_events": [
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Synthetic minutes."
+          },
+          "save": "E1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "Time exception",
+            "outcome": "Approved",
+            "rationale": "Limited synthetic scope",
+            "assumptions": [
+              "Synthetic"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "GB"
+            ],
+            "language": "en",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2027-06-01",
+            "dependencies": [],
+            "citations": [
+              {
+                "evidence_id": "$E1.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E1.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ],
+            "expires_on": "2026-06-15"
+          },
+          "save": "D1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "submit",
+          "actor": "editor",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Submit synthetic"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "approve",
+          "actor": "reviewer",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Approve synthetic"
+          },
+          "if_match": "\"2\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        }
+      ],
+      "request": {
+        "action": "detail",
+        "actor": "reader",
+        "body": {
+          "id": "$D1.id"
+        }
+      },
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "current",
+      "expected_event_delta": 1,
+      "rationale": "The day before expires_on the decision is current.",
+      "contrast": "expiry",
+      "boundary": "before"
+    },
+    {
+      "case_id": "time-011-expiry-at",
+      "corpus_version": "2026-12-25.1",
+      "fixed_clock": "2026-06-15T10:00:00Z",
+      "principal_alias": "reader",
+      "initial_grants": [
+        {
+          "alias": "editor",
+          "role": "editor",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reader",
+          "role": "reader",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian",
+          "role": "custodian",
+          "restricted_ok": false
+        }
+      ],
+      "ordered_events": [
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Synthetic minutes."
+          },
+          "save": "E1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "Time exception",
+            "outcome": "Approved",
+            "rationale": "Limited synthetic scope",
+            "assumptions": [
+              "Synthetic"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "GB"
+            ],
+            "language": "en",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2027-06-01",
+            "dependencies": [],
+            "citations": [
+              {
+                "evidence_id": "$E1.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E1.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ],
+            "expires_on": "2026-06-15"
+          },
+          "save": "D1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "submit",
+          "actor": "editor",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Submit synthetic"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "approve",
+          "actor": "reviewer",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Approve synthetic"
+          },
+          "if_match": "\"2\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        }
+      ],
+      "request": {
+        "action": "detail",
+        "actor": "reader",
+        "body": {
+          "id": "$D1.id"
+        }
+      },
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "review_required",
+      "expected_event_delta": 1,
+      "rationale": "On expires_on the decision requires review.",
+      "contrast": "expiry",
+      "boundary": "at"
+    },
+    {
+      "case_id": "time-012-expiry-after",
+      "corpus_version": "2026-12-25.1",
+      "fixed_clock": "2026-06-16T10:00:00Z",
+      "principal_alias": "reader",
+      "initial_grants": [
+        {
+          "alias": "editor",
+          "role": "editor",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reader",
+          "role": "reader",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian",
+          "role": "custodian",
+          "restricted_ok": false
+        }
+      ],
+      "ordered_events": [
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Synthetic minutes."
+          },
+          "save": "E1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "Time exception",
+            "outcome": "Approved",
+            "rationale": "Limited synthetic scope",
+            "assumptions": [
+              "Synthetic"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "GB"
+            ],
+            "language": "en",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2027-06-01",
+            "dependencies": [],
+            "citations": [
+              {
+                "evidence_id": "$E1.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E1.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ],
+            "expires_on": "2026-06-15"
+          },
+          "save": "D1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "submit",
+          "actor": "editor",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Submit synthetic"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "approve",
+          "actor": "reviewer",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Approve synthetic"
+          },
+          "if_match": "\"2\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        }
+      ],
+      "request": {
+        "action": "detail",
+        "actor": "reader",
+        "body": {
+          "id": "$D1.id"
+        }
+      },
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "review_required",
+      "expected_event_delta": 1,
+      "rationale": "After expires_on the decision still requires review.",
+      "contrast": "expiry",
+      "boundary": "after"
+    },
+    {
+      "case_id": "time-013-withdrawal-before",
+      "corpus_version": "2026-12-25.1",
+      "fixed_clock": "2026-06-15T10:00:00Z",
+      "principal_alias": "reader",
+      "initial_grants": [
+        {
+          "alias": "editor",
+          "role": "editor",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reader",
+          "role": "reader",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian",
+          "role": "custodian",
+          "restricted_ok": false
+        }
+      ],
+      "ordered_events": [
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Synthetic minutes."
+          },
+          "save": "E1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "Time exception",
+            "outcome": "Approved",
+            "rationale": "Limited synthetic scope",
+            "assumptions": [
+              "Synthetic"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "GB"
+            ],
+            "language": "en",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2027-06-01",
+            "dependencies": [],
+            "citations": [
+              {
+                "evidence_id": "$E1.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E1.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ]
+          },
+          "save": "D1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "submit",
+          "actor": "editor",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Submit synthetic"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "approve",
+          "actor": "reviewer",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Approve synthetic"
+          },
+          "if_match": "\"2\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        }
+      ],
+      "request": {
+        "action": "detail",
+        "actor": "reader",
+        "body": {
+          "id": "$D1.id"
+        }
+      },
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "current",
+      "expected_event_delta": 1,
+      "rationale": "Before withdrawal the decision is current.",
+      "contrast": "withdrawal",
+      "boundary": "before"
+    },
+    {
+      "case_id": "time-014-withdrawal-at",
+      "corpus_version": "2026-12-25.1",
+      "fixed_clock": "2026-06-15T10:00:00Z",
+      "principal_alias": "reader",
+      "initial_grants": [
+        {
+          "alias": "editor",
+          "role": "editor",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reader",
+          "role": "reader",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian",
+          "role": "custodian",
+          "restricted_ok": false
+        }
+      ],
+      "ordered_events": [
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Synthetic minutes."
+          },
+          "save": "E1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "Time exception",
+            "outcome": "Approved",
+            "rationale": "Limited synthetic scope",
+            "assumptions": [
+              "Synthetic"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "GB"
+            ],
+            "language": "en",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2027-06-01",
+            "dependencies": [],
+            "citations": [
+              {
+                "evidence_id": "$E1.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E1.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ]
+          },
+          "save": "D1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "submit",
+          "actor": "editor",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Submit synthetic"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "approve",
+          "actor": "reviewer",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Approve synthetic"
+          },
+          "if_match": "\"2\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "withdraw",
+          "actor": "reviewer",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Withdraw at boundary"
+          },
+          "if_match": "\"3\"",
+          "expect_http": 200
+        }
+      ],
+      "request": {
+        "action": "search",
+        "actor": "reader",
+        "body": {
+          "query": "Time exception",
+          "mode": "history"
+        }
+      },
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "withdrawn",
+      "expected_event_delta": 1,
+      "rationale": "At withdrawal the published decision is withdrawn in history.",
+      "contrast": "withdrawal",
+      "boundary": "at"
+    },
+    {
+      "case_id": "time-015-withdrawal-after",
+      "corpus_version": "2026-12-25.1",
+      "fixed_clock": "2026-06-16T10:00:00Z",
+      "principal_alias": "reader",
+      "initial_grants": [
+        {
+          "alias": "editor",
+          "role": "editor",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reader",
+          "role": "reader",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian",
+          "role": "custodian",
+          "restricted_ok": false
+        }
+      ],
+      "ordered_events": [
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Synthetic minutes."
+          },
+          "save": "E1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "Time exception",
+            "outcome": "Approved",
+            "rationale": "Limited synthetic scope",
+            "assumptions": [
+              "Synthetic"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "GB"
+            ],
+            "language": "en",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2027-06-01",
+            "dependencies": [],
+            "citations": [
+              {
+                "evidence_id": "$E1.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E1.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ]
+          },
+          "save": "D1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "submit",
+          "actor": "editor",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Submit synthetic"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "approve",
+          "actor": "reviewer",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Approve synthetic"
+          },
+          "if_match": "\"2\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "withdraw",
+          "actor": "reviewer",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Withdraw at boundary"
+          },
+          "if_match": "\"3\"",
+          "expect_http": 200
+        }
+      ],
+      "request": {
+        "action": "search",
+        "actor": "reader",
+        "body": {
+          "query": "Time exception",
+          "mode": "history"
+        }
+      },
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "withdrawn",
+      "expected_event_delta": 1,
+      "rationale": "After withdrawal the decision remains withdrawn in history.",
+      "contrast": "withdrawal",
+      "boundary": "after"
+    },
+    {
+      "case_id": "time-016-successor-before",
+      "corpus_version": "2026-12-25.1",
+      "fixed_clock": "2026-06-15T10:00:00Z",
+      "principal_alias": "reader",
+      "initial_grants": [
+        {
+          "alias": "editor",
+          "role": "editor",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reader",
+          "role": "reader",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian",
+          "role": "custodian",
+          "restricted_ok": false
+        }
+      ],
+      "ordered_events": [
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Synthetic minutes."
+          },
+          "save": "E1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "Time successor exception",
+            "outcome": "Approved",
+            "rationale": "Limited synthetic scope",
+            "assumptions": [
+              "Synthetic"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "GB"
+            ],
+            "language": "en",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2027-06-01",
+            "dependencies": [],
+            "citations": [
+              {
+                "evidence_id": "$E1.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E1.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ]
+          },
+          "save": "D1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "submit",
+          "actor": "editor",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Submit synthetic"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "approve",
+          "actor": "reviewer",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Approve synthetic"
+          },
+          "if_match": "\"2\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        }
+      ],
+      "request": {
+        "action": "search",
+        "actor": "reader",
+        "body": {
+          "query": "Time successor exception",
+          "mode": "current"
+        }
+      },
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "current",
+      "expected_event_delta": 1,
+      "rationale": "Before a successor only the predecessor is current.",
+      "contrast": "successor",
+      "boundary": "before"
+    },
+    {
+      "case_id": "time-017-successor-at",
+      "corpus_version": "2026-12-25.1",
+      "fixed_clock": "2026-06-15T10:00:00Z",
+      "principal_alias": "reader",
+      "initial_grants": [
+        {
+          "alias": "editor",
+          "role": "editor",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reader",
+          "role": "reader",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian",
+          "role": "custodian",
+          "restricted_ok": false
+        }
+      ],
+      "ordered_events": [
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Synthetic minutes."
+          },
+          "save": "E1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "Time successor exception one",
+            "outcome": "Approved",
+            "rationale": "Limited synthetic scope",
+            "assumptions": [
+              "Synthetic"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "GB"
+            ],
+            "language": "en",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2027-06-01",
+            "dependencies": [],
+            "citations": [
+              {
+                "evidence_id": "$E1.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E1.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ]
+          },
+          "save": "D1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "submit",
+          "actor": "editor",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Submit synthetic"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "approve",
+          "actor": "reviewer",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Approve synthetic"
+          },
+          "if_match": "\"2\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "revise",
+          "actor": "editor",
+          "clock": "2026-06-01T10:00:00Z",
+          "save": "D2",
+          "if_match": "\"3\"",
+          "expect_http": 200,
+          "body": {
+            "question": "Time successor exception two",
+            "outcome": "Approved",
+            "rationale": "Limited synthetic scope",
+            "assumptions": [
+              "Synthetic"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "GB"
+            ],
+            "language": "en",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2027-06-01",
+            "dependencies": [],
+            "citations": [
+              {
+                "evidence_id": "$E1.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E1.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ],
+            "id": "$D1.id",
+            "base_id": "$D1.version_id",
+            "reason": "Successor revision"
+          }
+        },
+        {
+          "action": "submit",
+          "actor": "editor",
+          "body": {
+            "id": "$D2.id",
+            "version_id": "$D2.version_id",
+            "reason": "Submit successor"
+          },
+          "if_match": "\"4\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "approve",
+          "actor": "reviewer",
+          "body": {
+            "id": "$D2.id",
+            "version_id": "$D2.version_id",
+            "reason": "Approve successor"
+          },
+          "if_match": "\"5\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        }
+      ],
+      "request": {
+        "action": "search",
+        "actor": "reader",
+        "body": {
+          "query": "Time successor exception",
+          "mode": "history"
+        }
+      },
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": [
+        "current",
+        "superseded"
+      ],
+      "expected_event_delta": 1,
+      "rationale": "Approving the successor supersedes the predecessor while keeping history.",
+      "contrast": "successor",
+      "boundary": "at"
+    },
+    {
+      "case_id": "time-018-successor-after",
+      "corpus_version": "2026-12-25.1",
+      "fixed_clock": "2026-06-16T10:00:00Z",
+      "principal_alias": "reader",
+      "initial_grants": [
+        {
+          "alias": "editor",
+          "role": "editor",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reader",
+          "role": "reader",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian",
+          "role": "custodian",
+          "restricted_ok": false
+        }
+      ],
+      "ordered_events": [
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Synthetic minutes."
+          },
+          "save": "E1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "Time successor exception one",
+            "outcome": "Approved",
+            "rationale": "Limited synthetic scope",
+            "assumptions": [
+              "Synthetic"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "GB"
+            ],
+            "language": "en",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2027-06-01",
+            "dependencies": [],
+            "citations": [
+              {
+                "evidence_id": "$E1.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E1.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ]
+          },
+          "save": "D1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "submit",
+          "actor": "editor",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Submit synthetic"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "approve",
+          "actor": "reviewer",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Approve synthetic"
+          },
+          "if_match": "\"2\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "revise",
+          "actor": "editor",
+          "clock": "2026-06-01T10:00:00Z",
+          "save": "D2",
+          "if_match": "\"3\"",
+          "expect_http": 200,
+          "body": {
+            "question": "Time successor exception two",
+            "outcome": "Approved",
+            "rationale": "Limited synthetic scope",
+            "assumptions": [
+              "Synthetic"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "GB"
+            ],
+            "language": "en",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2027-06-01",
+            "dependencies": [],
+            "citations": [
+              {
+                "evidence_id": "$E1.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E1.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ],
+            "id": "$D1.id",
+            "base_id": "$D1.version_id",
+            "reason": "Successor revision"
+          }
+        },
+        {
+          "action": "submit",
+          "actor": "editor",
+          "body": {
+            "id": "$D2.id",
+            "version_id": "$D2.version_id",
+            "reason": "Submit successor"
+          },
+          "if_match": "\"4\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "approve",
+          "actor": "reviewer",
+          "body": {
+            "id": "$D2.id",
+            "version_id": "$D2.version_id",
+            "reason": "Approve successor"
+          },
+          "if_match": "\"5\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        }
+      ],
+      "request": {
+        "action": "search",
+        "actor": "reader",
+        "body": {
+          "query": "Time successor exception",
+          "mode": "history"
+        }
+      },
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": [
+        "current",
+        "superseded"
+      ],
+      "expected_event_delta": 1,
+      "rationale": "After the successor approval the old version remains superseded in history.",
+      "contrast": "successor",
+      "boundary": "after"
+    }
+  ]
+}

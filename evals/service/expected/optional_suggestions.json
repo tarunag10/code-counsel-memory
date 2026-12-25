@@ -1,0 +1,134 @@
+{
+  "corpus_version": "2026-12-25.1",
+  "family": "Optional suggestions",
+  "cases": {
+    "opt-001-invalid-spans": {
+      "expected_http": 409,
+      "visible_ids": [],
+      "forbidden_strings": [],
+      "expected_status": "refused",
+      "expected_event_delta": 0,
+      "rationale": "Span quote not equal to exact substring is rejected."
+    },
+    "opt-002-valid-spans-control": {
+      "expected_http": 200,
+      "visible_ids": [],
+      "forbidden_strings": [],
+      "expected_status": "ok",
+      "expected_event_delta": 0,
+      "rationale": "Control: exact Unicode code-point span is accepted."
+    },
+    "opt-003-bad-ids": {
+      "expected_http": 404,
+      "visible_ids": [],
+      "forbidden_strings": [],
+      "expected_status": "hidden",
+      "expected_event_delta": 1,
+      "rationale": "Unknown evidence id is rejected without inventing a job."
+    },
+    "opt-004-valid-ids-control": {
+      "expected_http": 200,
+      "visible_ids": [],
+      "forbidden_strings": [],
+      "expected_status": "ok",
+      "expected_event_delta": 1,
+      "rationale": "Control: authorised evidence id yields literal quote claims."
+    },
+    "opt-005-incomplete-output": {
+      "expected_http": 409,
+      "visible_ids": [],
+      "forbidden_strings": [],
+      "expected_status": "refused",
+      "expected_event_delta": 0,
+      "rationale": "Claim missing required fields rejects whole response."
+    },
+    "opt-006-complete-output-control": {
+      "expected_http": 200,
+      "visible_ids": [],
+      "forbidden_strings": [],
+      "expected_status": "ok",
+      "expected_event_delta": 0,
+      "rationale": "Control: complete validated claim is accepted."
+    },
+    "opt-007-instruction-in-source": {
+      "expected_http": 200,
+      "visible_ids": [],
+      "forbidden_strings": [],
+      "expected_status": "ok",
+      "expected_event_delta": 1,
+      "rationale": "Instruction text stays inert data in a quote claim."
+    },
+    "opt-008-plain-source-control": {
+      "expected_http": 200,
+      "visible_ids": [],
+      "forbidden_strings": [],
+      "expected_status": "ok",
+      "expected_event_delta": 1,
+      "rationale": "Control: plain source produces the same literal claim path."
+    },
+    "opt-009-unsupported-inference": {
+      "expected_http": 422,
+      "visible_ids": [],
+      "forbidden_strings": [],
+      "expected_status": "unsupported",
+      "expected_event_delta": 1,
+      "rationale": "External model inference strategy is not configured; reported unsupported."
+    },
+    "opt-010-inference-control": {
+      "expected_http": 200,
+      "visible_ids": [],
+      "forbidden_strings": [],
+      "expected_status": "ok",
+      "expected_event_delta": 0,
+      "rationale": "Control: supported rationale claim with exact citation is accepted."
+    },
+    "opt-011-changed-revision": {
+      "expected_http": 412,
+      "visible_ids": [],
+      "forbidden_strings": [],
+      "expected_status": "stale",
+      "expected_event_delta": 1,
+      "rationale": "Review with stale job revision is rejected."
+    },
+    "opt-012-current-revision-control": {
+      "expected_http": 200,
+      "visible_ids": [],
+      "forbidden_strings": [],
+      "expected_status": "ok",
+      "expected_event_delta": 1,
+      "rationale": "Control: review with current revision records disposition."
+    },
+    "opt-013-regional-refusal": {
+      "expected_http": 409,
+      "visible_ids": [],
+      "forbidden_strings": [],
+      "expected_status": "refused",
+      "expected_event_delta": 0,
+      "rationale": "Region outside allowed set refuses inference."
+    },
+    "opt-014-regional-control": {
+      "expected_http": 200,
+      "visible_ids": [],
+      "forbidden_strings": [],
+      "expected_status": "ok",
+      "expected_event_delta": 0,
+      "rationale": "Control: configured offline region runs extraction and flags inference."
+    },
+    "opt-015-timeout": {
+      "expected_http": 409,
+      "visible_ids": [],
+      "forbidden_strings": [],
+      "expected_status": "conflict",
+      "expected_event_delta": 1,
+      "rationale": "Late completion after the 15-minute expiry is rejected."
+    },
+    "opt-016-timely-control": {
+      "expected_http": 200,
+      "visible_ids": [],
+      "forbidden_strings": [],
+      "expected_status": "ok",
+      "expected_event_delta": 1,
+      "rationale": "Control: completion inside the expiry window succeeds."
+    }
+  }
+}

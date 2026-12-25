@@ -54,6 +54,8 @@ jobs:
       - run: .venv/bin/python -m unittest discover -v
       - run: .venv/bin/python benchmark.py
       - run: .venv/bin/python ops_drill.py
+      - name: Synthetic service evaluation
+        run: .venv/bin/python ../../evals/service/runner.py
   workspace:
     runs-on: ubuntu-24.04
     timeout-minutes: 5

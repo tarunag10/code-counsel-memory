@@ -1,0 +1,152 @@
+{
+  "corpus_version": "2026-12-25.1",
+  "family": "Race and recovery",
+  "cases": {
+    "race-001-two-approvals-forward": {
+      "expected_http": [
+        200,
+        412
+      ],
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "current",
+      "expected_event_delta": 3,
+      "rationale": "One concurrent approval wins; the other is stale."
+    },
+    "race-002-approve-vs-reject-forward": {
+      "expected_http": [
+        200,
+        404,
+        412
+      ],
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": [
+        "current",
+        "unpublished"
+      ],
+      "expected_event_delta": 3,
+      "rationale": "Approve versus reject serialises with one terminal event."
+    },
+    "race-003-approve-vs-revoke-forward": {
+      "expected_http": [
+        200,
+        404
+      ],
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": [
+        "current",
+        "pending"
+      ],
+      "expected_event_delta": 2,
+      "rationale": "Approval racing grant revocation yields one serial outcome."
+    },
+    "race-004-duplicate-retry-forward": {
+      "expected_http": [
+        201,
+        201
+      ],
+      "visible_ids": [],
+      "forbidden_strings": [],
+      "expected_status": "ok",
+      "expected_event_delta": 2,
+      "rationale": "Concurrent identical retry commits one effect and replays once."
+    },
+    "race-005-crash-import-forward": {
+      "expected_http": 200,
+      "visible_ids": [],
+      "forbidden_strings": [],
+      "expected_status": "complete",
+      "expected_event_delta": null,
+      "rationale": "Crash during import leaves queued work that completes on retry."
+    },
+    "race-006-hold-restore-forward": {
+      "expected_http": 200,
+      "visible_ids": [],
+      "forbidden_strings": [],
+      "expected_status": "restored",
+      "expected_event_delta": null,
+      "rationale": "New hold blocks disposal; release restores dry-run in reversed order."
+    },
+    "race-001-two-approvals-reversed": {
+      "expected_http": [
+        200,
+        412
+      ],
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "current",
+      "expected_event_delta": 3,
+      "rationale": "One concurrent approval wins; the other is stale."
+    },
+    "race-002-approve-vs-reject-reversed": {
+      "expected_http": [
+        200,
+        404,
+        412
+      ],
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": [
+        "current",
+        "unpublished"
+      ],
+      "expected_event_delta": 3,
+      "rationale": "Approve versus reject serialises with one terminal event."
+    },
+    "race-003-approve-vs-revoke-reversed": {
+      "expected_http": [
+        200,
+        404
+      ],
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": [
+        "current",
+        "pending"
+      ],
+      "expected_event_delta": 2,
+      "rationale": "Approval racing grant revocation yields one serial outcome."
+    },
+    "race-004-duplicate-retry-reversed": {
+      "expected_http": [
+        201,
+        201
+      ],
+      "visible_ids": [],
+      "forbidden_strings": [],
+      "expected_status": "ok",
+      "expected_event_delta": 2,
+      "rationale": "Concurrent identical retry commits one effect and replays once."
+    },
+    "race-005-crash-import-reversed": {
+      "expected_http": 200,
+      "visible_ids": [],
+      "forbidden_strings": [],
+      "expected_status": "complete",
+      "expected_event_delta": null,
+      "rationale": "Crash during import leaves queued work that completes on retry."
+    },
+    "race-006-hold-restore-reversed": {
+      "expected_http": 200,
+      "visible_ids": [],
+      "forbidden_strings": [],
+      "expected_status": "restored",
+      "expected_event_delta": null,
+      "rationale": "New hold blocks disposal; release restores dry-run in reversed order."
+    }
+  }
+}

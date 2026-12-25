@@ -1,0 +1,1422 @@
+{
+  "corpus_version": "2026-12-25.1",
+  "family": "Language",
+  "cases": [
+    {
+      "case_id": "language-001-en-original",
+      "corpus_version": "2026-12-25.1",
+      "fixed_clock": "2026-06-15T10:00:00Z",
+      "principal_alias": "reader",
+      "initial_grants": [
+        {
+          "alias": "editor",
+          "role": "editor",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reader",
+          "role": "reader",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian",
+          "role": "custodian",
+          "restricted_ok": false
+        }
+      ],
+      "ordered_events": [
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Synthetic minutes"
+          },
+          "save": "E1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "Temporary pilot",
+            "outcome": "Trial approved",
+            "rationale": "Restricted to one supplier",
+            "assumptions": [
+              "Scope"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "GB"
+            ],
+            "language": "en",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2027-06-01",
+            "dependencies": [],
+            "citations": [
+              {
+                "evidence_id": "$E1.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E1.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ]
+          },
+          "save": "D1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "submit",
+          "actor": "editor",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Submit original"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "approve",
+          "actor": "reviewer",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Approve original"
+          },
+          "if_match": "\"2\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        }
+      ],
+      "request": {
+        "action": "search",
+        "actor": "reader",
+        "body": {
+          "query": "Temporary pilot",
+          "language": "en",
+          "jurisdiction": "GB",
+          "mode": "current"
+        }
+      },
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "current",
+      "expected_event_delta": 1,
+      "rationale": "Original en decision is searchable with the language filter.",
+      "contrast": "en_original"
+    },
+    {
+      "case_id": "language-002-en-translation",
+      "corpus_version": "2026-12-25.1",
+      "fixed_clock": "2026-06-15T10:00:00Z",
+      "principal_alias": "reader",
+      "initial_grants": [
+        {
+          "alias": "editor",
+          "role": "editor",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reader",
+          "role": "reader",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian",
+          "role": "custodian",
+          "restricted_ok": false
+        }
+      ],
+      "ordered_events": [
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Synthetic minutes"
+          },
+          "save": "E1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "Temporary pilot",
+            "outcome": "Trial approved",
+            "rationale": "Restricted to one supplier",
+            "assumptions": [
+              "Scope"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "GB"
+            ],
+            "language": "en",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2027-06-01",
+            "dependencies": [],
+            "citations": [
+              {
+                "evidence_id": "$E1.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E1.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ],
+            "translation": {
+              "language": "hi",
+              "text": "Synthetic translated en text",
+              "reviewer_id": "$@reviewer"
+            }
+          },
+          "save": "D1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "submit",
+          "actor": "editor",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Submit translation"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "approve",
+          "actor": "reviewer",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Approve translation"
+          },
+          "if_match": "\"2\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        }
+      ],
+      "request": {
+        "action": "detail",
+        "actor": "reader",
+        "body": {
+          "id": "$D1.id"
+        }
+      },
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "current",
+      "expected_event_delta": 1,
+      "rationale": "Reviewer-provided translation for en is returned on detail.",
+      "contrast": "en_translation",
+      "required_strings": [
+        "Synthetic translated en text"
+      ]
+    },
+    {
+      "case_id": "language-003-en-missing-reviewer",
+      "corpus_version": "2026-12-25.1",
+      "fixed_clock": "2026-06-15T10:00:00Z",
+      "principal_alias": "reader",
+      "initial_grants": [
+        {
+          "alias": "editor",
+          "role": "editor",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reader",
+          "role": "reader",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian",
+          "role": "custodian",
+          "restricted_ok": false
+        }
+      ],
+      "ordered_events": [
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Synthetic minutes"
+          },
+          "save": "E1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "Temporary pilot",
+            "outcome": "Trial approved",
+            "rationale": "Restricted to one supplier",
+            "assumptions": [
+              "Scope"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "GB"
+            ],
+            "language": "en",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2027-06-01",
+            "dependencies": [],
+            "citations": [
+              {
+                "evidence_id": "$E1.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E1.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ],
+            "translation": {
+              "language": "en",
+              "text": "Unreviewed text",
+              "reviewer_id": "11111111-1111-4111-8111-111111111111"
+            }
+          },
+          "save": "D1",
+          "expect_http": 422,
+          "clock": "2026-06-01T10:00:00Z"
+        }
+      ],
+      "request": {
+        "action": "search",
+        "actor": "reader",
+        "body": {
+          "query": "Temporary pilot",
+          "language": "en",
+          "mode": "current"
+        }
+      },
+      "expected_http": 200,
+      "visible_ids": [],
+      "forbidden_strings": [
+        "Temporary pilot"
+      ],
+      "expected_status": "empty",
+      "expected_event_delta": 1,
+      "rationale": "Missing active translation reviewer rejects the en draft.",
+      "contrast": "en_missing_reviewer"
+    },
+    {
+      "case_id": "language-001-hi-original",
+      "corpus_version": "2026-12-25.1",
+      "fixed_clock": "2026-06-15T10:00:00Z",
+      "principal_alias": "reader",
+      "initial_grants": [
+        {
+          "alias": "editor",
+          "role": "editor",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reader",
+          "role": "reader",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian",
+          "role": "custodian",
+          "restricted_ok": false
+        }
+      ],
+      "ordered_events": [
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Synthetic minutes"
+          },
+          "save": "E1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "अस्थायी परीक्षण",
+            "outcome": "अनुमति दी गई",
+            "rationale": "केवल एक आपूर्तिकर्ता",
+            "assumptions": [
+              "दायरा"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "IN"
+            ],
+            "language": "hi",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2027-06-01",
+            "dependencies": [],
+            "citations": [
+              {
+                "evidence_id": "$E1.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E1.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ]
+          },
+          "save": "D1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "submit",
+          "actor": "editor",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Submit original"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "approve",
+          "actor": "reviewer",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Approve original"
+          },
+          "if_match": "\"2\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        }
+      ],
+      "request": {
+        "action": "search",
+        "actor": "reader",
+        "body": {
+          "query": "अस्थायी परीक्षण",
+          "language": "hi",
+          "jurisdiction": "IN",
+          "mode": "current"
+        }
+      },
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "current",
+      "expected_event_delta": 1,
+      "rationale": "Original hi decision is searchable with the language filter.",
+      "contrast": "hi_original"
+    },
+    {
+      "case_id": "language-002-hi-translation",
+      "corpus_version": "2026-12-25.1",
+      "fixed_clock": "2026-06-15T10:00:00Z",
+      "principal_alias": "reader",
+      "initial_grants": [
+        {
+          "alias": "editor",
+          "role": "editor",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reader",
+          "role": "reader",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian",
+          "role": "custodian",
+          "restricted_ok": false
+        }
+      ],
+      "ordered_events": [
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Synthetic minutes"
+          },
+          "save": "E1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "अस्थायी परीक्षण",
+            "outcome": "अनुमति दी गई",
+            "rationale": "केवल एक आपूर्तिकर्ता",
+            "assumptions": [
+              "दायरा"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "IN"
+            ],
+            "language": "hi",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2027-06-01",
+            "dependencies": [],
+            "citations": [
+              {
+                "evidence_id": "$E1.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E1.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ],
+            "translation": {
+              "language": "en",
+              "text": "Synthetic translated hi text",
+              "reviewer_id": "$@reviewer"
+            }
+          },
+          "save": "D1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "submit",
+          "actor": "editor",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Submit translation"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "approve",
+          "actor": "reviewer",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Approve translation"
+          },
+          "if_match": "\"2\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        }
+      ],
+      "request": {
+        "action": "detail",
+        "actor": "reader",
+        "body": {
+          "id": "$D1.id"
+        }
+      },
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "current",
+      "expected_event_delta": 1,
+      "rationale": "Reviewer-provided translation for hi is returned on detail.",
+      "contrast": "hi_translation",
+      "required_strings": [
+        "Synthetic translated hi text"
+      ]
+    },
+    {
+      "case_id": "language-003-hi-missing-reviewer",
+      "corpus_version": "2026-12-25.1",
+      "fixed_clock": "2026-06-15T10:00:00Z",
+      "principal_alias": "reader",
+      "initial_grants": [
+        {
+          "alias": "editor",
+          "role": "editor",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reader",
+          "role": "reader",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian",
+          "role": "custodian",
+          "restricted_ok": false
+        }
+      ],
+      "ordered_events": [
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Synthetic minutes"
+          },
+          "save": "E1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "अस्थायी परीक्षण",
+            "outcome": "अनुमति दी गई",
+            "rationale": "केवल एक आपूर्तिकर्ता",
+            "assumptions": [
+              "दायरा"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "IN"
+            ],
+            "language": "hi",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2027-06-01",
+            "dependencies": [],
+            "citations": [
+              {
+                "evidence_id": "$E1.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E1.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ],
+            "translation": {
+              "language": "hi",
+              "text": "Unreviewed text",
+              "reviewer_id": "11111111-1111-4111-8111-111111111111"
+            }
+          },
+          "save": "D1",
+          "expect_http": 422,
+          "clock": "2026-06-01T10:00:00Z"
+        }
+      ],
+      "request": {
+        "action": "search",
+        "actor": "reader",
+        "body": {
+          "query": "अस्थायी परीक्षण",
+          "language": "hi",
+          "mode": "current"
+        }
+      },
+      "expected_http": 200,
+      "visible_ids": [],
+      "forbidden_strings": [
+        "अस्थायी परीक्षण"
+      ],
+      "expected_status": "empty",
+      "expected_event_delta": 1,
+      "rationale": "Missing active translation reviewer rejects the hi draft.",
+      "contrast": "hi_missing_reviewer"
+    },
+    {
+      "case_id": "language-001-ar-original",
+      "corpus_version": "2026-12-25.1",
+      "fixed_clock": "2026-06-15T10:00:00Z",
+      "principal_alias": "reader",
+      "initial_grants": [
+        {
+          "alias": "editor",
+          "role": "editor",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reader",
+          "role": "reader",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian",
+          "role": "custodian",
+          "restricted_ok": false
+        }
+      ],
+      "ordered_events": [
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Synthetic minutes"
+          },
+          "save": "E1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "تجربة مؤقتة",
+            "outcome": "تمت الموافقة",
+            "rationale": "لمورد واحد فقط",
+            "assumptions": [
+              "النطاق"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "AE"
+            ],
+            "language": "ar",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2027-06-01",
+            "dependencies": [],
+            "citations": [
+              {
+                "evidence_id": "$E1.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E1.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ]
+          },
+          "save": "D1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "submit",
+          "actor": "editor",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Submit original"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "approve",
+          "actor": "reviewer",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Approve original"
+          },
+          "if_match": "\"2\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        }
+      ],
+      "request": {
+        "action": "search",
+        "actor": "reader",
+        "body": {
+          "query": "تجربة مؤقتة",
+          "language": "ar",
+          "jurisdiction": "AE",
+          "mode": "current"
+        }
+      },
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "current",
+      "expected_event_delta": 1,
+      "rationale": "Original ar decision is searchable with the language filter.",
+      "contrast": "ar_original"
+    },
+    {
+      "case_id": "language-002-ar-translation",
+      "corpus_version": "2026-12-25.1",
+      "fixed_clock": "2026-06-15T10:00:00Z",
+      "principal_alias": "reader",
+      "initial_grants": [
+        {
+          "alias": "editor",
+          "role": "editor",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reader",
+          "role": "reader",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian",
+          "role": "custodian",
+          "restricted_ok": false
+        }
+      ],
+      "ordered_events": [
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Synthetic minutes"
+          },
+          "save": "E1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "تجربة مؤقتة",
+            "outcome": "تمت الموافقة",
+            "rationale": "لمورد واحد فقط",
+            "assumptions": [
+              "النطاق"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "AE"
+            ],
+            "language": "ar",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2027-06-01",
+            "dependencies": [],
+            "citations": [
+              {
+                "evidence_id": "$E1.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E1.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ],
+            "translation": {
+              "language": "en",
+              "text": "Synthetic translated ar text",
+              "reviewer_id": "$@reviewer"
+            }
+          },
+          "save": "D1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "submit",
+          "actor": "editor",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Submit translation"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "approve",
+          "actor": "reviewer",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Approve translation"
+          },
+          "if_match": "\"2\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        }
+      ],
+      "request": {
+        "action": "detail",
+        "actor": "reader",
+        "body": {
+          "id": "$D1.id"
+        }
+      },
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "current",
+      "expected_event_delta": 1,
+      "rationale": "Reviewer-provided translation for ar is returned on detail.",
+      "contrast": "ar_translation",
+      "required_strings": [
+        "Synthetic translated ar text"
+      ]
+    },
+    {
+      "case_id": "language-003-ar-missing-reviewer",
+      "corpus_version": "2026-12-25.1",
+      "fixed_clock": "2026-06-15T10:00:00Z",
+      "principal_alias": "reader",
+      "initial_grants": [
+        {
+          "alias": "editor",
+          "role": "editor",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reader",
+          "role": "reader",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian",
+          "role": "custodian",
+          "restricted_ok": false
+        }
+      ],
+      "ordered_events": [
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Synthetic minutes"
+          },
+          "save": "E1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "تجربة مؤقتة",
+            "outcome": "تمت الموافقة",
+            "rationale": "لمورد واحد فقط",
+            "assumptions": [
+              "النطاق"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "AE"
+            ],
+            "language": "ar",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2027-06-01",
+            "dependencies": [],
+            "citations": [
+              {
+                "evidence_id": "$E1.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E1.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ],
+            "translation": {
+              "language": "ar",
+              "text": "Unreviewed text",
+              "reviewer_id": "11111111-1111-4111-8111-111111111111"
+            }
+          },
+          "save": "D1",
+          "expect_http": 422,
+          "clock": "2026-06-01T10:00:00Z"
+        }
+      ],
+      "request": {
+        "action": "search",
+        "actor": "reader",
+        "body": {
+          "query": "تجربة مؤقتة",
+          "language": "ar",
+          "mode": "current"
+        }
+      },
+      "expected_http": 200,
+      "visible_ids": [],
+      "forbidden_strings": [
+        "تجربة مؤقتة"
+      ],
+      "expected_status": "empty",
+      "expected_event_delta": 1,
+      "rationale": "Missing active translation reviewer rejects the ar draft.",
+      "contrast": "ar_missing_reviewer"
+    },
+    {
+      "case_id": "language-001-pt-br-original",
+      "corpus_version": "2026-12-25.1",
+      "fixed_clock": "2026-06-15T10:00:00Z",
+      "principal_alias": "reader",
+      "initial_grants": [
+        {
+          "alias": "editor",
+          "role": "editor",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reader",
+          "role": "reader",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian",
+          "role": "custodian",
+          "restricted_ok": false
+        }
+      ],
+      "ordered_events": [
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Synthetic minutes"
+          },
+          "save": "E1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "Exceção temporária",
+            "outcome": "Aprovada",
+            "rationale": "Um fornecedor apenas",
+            "assumptions": [
+              "Escopo"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "BR"
+            ],
+            "language": "pt-BR",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2027-06-01",
+            "dependencies": [],
+            "citations": [
+              {
+                "evidence_id": "$E1.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E1.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ]
+          },
+          "save": "D1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "submit",
+          "actor": "editor",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Submit original"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "approve",
+          "actor": "reviewer",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Approve original"
+          },
+          "if_match": "\"2\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        }
+      ],
+      "request": {
+        "action": "search",
+        "actor": "reader",
+        "body": {
+          "query": "Exceção temporária",
+          "language": "pt-BR",
+          "jurisdiction": "BR",
+          "mode": "current"
+        }
+      },
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "current",
+      "expected_event_delta": 1,
+      "rationale": "Original pt-BR decision is searchable with the language filter.",
+      "contrast": "pt-br_original"
+    },
+    {
+      "case_id": "language-002-pt-br-translation",
+      "corpus_version": "2026-12-25.1",
+      "fixed_clock": "2026-06-15T10:00:00Z",
+      "principal_alias": "reader",
+      "initial_grants": [
+        {
+          "alias": "editor",
+          "role": "editor",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reader",
+          "role": "reader",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian",
+          "role": "custodian",
+          "restricted_ok": false
+        }
+      ],
+      "ordered_events": [
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Synthetic minutes"
+          },
+          "save": "E1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "Exceção temporária",
+            "outcome": "Aprovada",
+            "rationale": "Um fornecedor apenas",
+            "assumptions": [
+              "Escopo"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "BR"
+            ],
+            "language": "pt-BR",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2027-06-01",
+            "dependencies": [],
+            "citations": [
+              {
+                "evidence_id": "$E1.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E1.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ],
+            "translation": {
+              "language": "en",
+              "text": "Synthetic translated pt-BR text",
+              "reviewer_id": "$@reviewer"
+            }
+          },
+          "save": "D1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "submit",
+          "actor": "editor",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Submit translation"
+          },
+          "if_match": "\"1\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "approve",
+          "actor": "reviewer",
+          "body": {
+            "id": "$D1.id",
+            "version_id": "$D1.version_id",
+            "reason": "Approve translation"
+          },
+          "if_match": "\"2\"",
+          "expect_http": 200,
+          "clock": "2026-06-01T10:00:00Z"
+        }
+      ],
+      "request": {
+        "action": "detail",
+        "actor": "reader",
+        "body": {
+          "id": "$D1.id"
+        }
+      },
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "current",
+      "expected_event_delta": 1,
+      "rationale": "Reviewer-provided translation for pt-BR is returned on detail.",
+      "contrast": "pt-br_translation",
+      "required_strings": [
+        "Synthetic translated pt-BR text"
+      ]
+    },
+    {
+      "case_id": "language-003-pt-br-missing-reviewer",
+      "corpus_version": "2026-12-25.1",
+      "fixed_clock": "2026-06-15T10:00:00Z",
+      "principal_alias": "reader",
+      "initial_grants": [
+        {
+          "alias": "editor",
+          "role": "editor",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reviewer",
+          "role": "reviewer",
+          "restricted_ok": false
+        },
+        {
+          "alias": "reader",
+          "role": "reader",
+          "restricted_ok": false
+        },
+        {
+          "alias": "custodian",
+          "role": "custodian",
+          "restricted_ok": false
+        }
+      ],
+      "ordered_events": [
+        {
+          "action": "evidence",
+          "actor": "editor",
+          "body": {
+            "label": "Minutes",
+            "source_version": "1",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "§1",
+            "quote": "Synthetic minutes"
+          },
+          "save": "E1",
+          "expect_http": 201,
+          "clock": "2026-06-01T10:00:00Z"
+        },
+        {
+          "action": "draft",
+          "actor": "editor",
+          "body": {
+            "question": "Exceção temporária",
+            "outcome": "Aprovada",
+            "rationale": "Um fornecedor apenas",
+            "assumptions": [
+              "Escopo"
+            ],
+            "alternatives": [],
+            "jurisdictions": [
+              "BR"
+            ],
+            "language": "pt-BR",
+            "owner_id": "$@editor",
+            "effective_on": "2026-06-01",
+            "review_on": "2027-06-01",
+            "dependencies": [],
+            "citations": [
+              {
+                "evidence_id": "$E1.id",
+                "supports": "outcome",
+                "explanation": "Synthetic minutes"
+              },
+              {
+                "evidence_id": "$E1.id",
+                "supports": "rationale",
+                "explanation": "Synthetic minutes"
+              }
+            ],
+            "translation": {
+              "language": "pt-BR",
+              "text": "Unreviewed text",
+              "reviewer_id": "11111111-1111-4111-8111-111111111111"
+            }
+          },
+          "save": "D1",
+          "expect_http": 422,
+          "clock": "2026-06-01T10:00:00Z"
+        }
+      ],
+      "request": {
+        "action": "search",
+        "actor": "reader",
+        "body": {
+          "query": "Exceção temporária",
+          "language": "pt-BR",
+          "mode": "current"
+        }
+      },
+      "expected_http": 200,
+      "visible_ids": [],
+      "forbidden_strings": [
+        "Exceção temporária"
+      ],
+      "expected_status": "empty",
+      "expected_event_delta": 1,
+      "rationale": "Missing active translation reviewer rejects the pt-BR draft.",
+      "contrast": "pt-br_missing_reviewer"
+    }
+  ]
+}

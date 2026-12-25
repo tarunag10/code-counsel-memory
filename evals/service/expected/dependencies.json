@@ -1,0 +1,135 @@
+{
+  "corpus_version": "2026-12-25.1",
+  "family": "Dependencies",
+  "cases": {
+    "deps-001-chain-preview": {
+      "expected_http": 200,
+      "visible_ids": [
+        "D1",
+        "D2"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "ok",
+      "expected_event_delta": 1,
+      "rationale": "Preview follows the chain dependency at depths one and two."
+    },
+    "deps-002-chain-committed": {
+      "expected_http": 200,
+      "visible_ids": [
+        "D1",
+        "D2"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "review_required",
+      "expected_event_delta": 1,
+      "rationale": "Committed policy change marks the whole chain review_required."
+    },
+    "deps-003-diamond-preview": {
+      "expected_http": 200,
+      "visible_ids": [
+        "D1",
+        "D2",
+        "D3"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "ok",
+      "expected_event_delta": 1,
+      "rationale": "Preview returns both sides of the diamond once each."
+    },
+    "deps-004-diamond-committed": {
+      "expected_http": 200,
+      "visible_ids": [
+        "D1",
+        "D2",
+        "D3"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "review_required",
+      "expected_event_delta": 1,
+      "rationale": "Committed change invalidates all diamond branches."
+    },
+    "deps-005-duplicate-event-preview": {
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "ok",
+      "expected_event_delta": 1,
+      "rationale": "Duplicate delivery is rejected once; preview remains consistent."
+    },
+    "deps-006-duplicate-event-committed": {
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "review_required",
+      "expected_event_delta": 1,
+      "rationale": "Duplicate delivery leaves one review item for the affected decision."
+    },
+    "deps-007-cycle-control": {
+      "expected_http": 200,
+      "visible_ids": [
+        "D2"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "ok",
+      "expected_event_delta": 1,
+      "rationale": "Control: acyclic decision dependency previews its dependant."
+    },
+    "deps-008-cycle-rejected": {
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "current",
+      "expected_event_delta": 1,
+      "rationale": "Cycle in a new decision revision is rejected; original stays current."
+    },
+    "deps-009-hidden-edge-visible": {
+      "expected_http": 200,
+      "visible_ids": [
+        "D1",
+        "D2"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "ok",
+      "expected_event_delta": 1,
+      "rationale": "Control: both visible branches appear in impact preview."
+    },
+    "deps-010-hidden-edge-hidden-branch": {
+      "expected_http": 200,
+      "visible_ids": [
+        "D2"
+      ],
+      "forbidden_strings": [
+        "Hidden edge branch one"
+      ],
+      "expected_status": "ok",
+      "expected_event_delta": 1,
+      "rationale": "Hidden branch is excluded from preview while the visible branch remains."
+    },
+    "deps-011-changed-dependency-during-approval-control": {
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "current",
+      "expected_event_delta": 1,
+      "rationale": "Control: unchanged dependency allows approval to complete."
+    },
+    "deps-012-changed-dependency-during-approval-changed": {
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "pending",
+      "expected_event_delta": 1,
+      "rationale": "Dependency change during approval makes the pending version stale."
+    }
+  }
+}

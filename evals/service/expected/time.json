@@ -1,0 +1,188 @@
+{
+  "corpus_version": "2026-12-25.1",
+  "family": "Time",
+  "cases": {
+    "time-001-effective-before": {
+      "expected_http": 200,
+      "visible_ids": [],
+      "forbidden_strings": [],
+      "expected_status": "empty",
+      "expected_event_delta": 1,
+      "rationale": "Before the effective date submission is stale and no current result exists."
+    },
+    "time-002-effective-at": {
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "current",
+      "expected_event_delta": 1,
+      "rationale": "On the effective date the approved decision is current."
+    },
+    "time-003-effective-after": {
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "current",
+      "expected_event_delta": 1,
+      "rationale": "After the effective date the approved decision remains current."
+    },
+    "time-004-late-correction-before": {
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "current",
+      "expected_event_delta": 1,
+      "rationale": "Before any correction the approved decision is current."
+    },
+    "time-005-late-correction-at": {
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "review_required",
+      "expected_event_delta": 1,
+      "rationale": "A late evidence version at the boundary marks the dependent review_required."
+    },
+    "time-006-late-correction-after": {
+      "expected_http": 200,
+      "visible_ids": [],
+      "forbidden_strings": [],
+      "expected_status": "empty",
+      "expected_event_delta": 1,
+      "rationale": "After the correction no affected current result survives."
+    },
+    "time-007-review-due-before": {
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "current",
+      "expected_event_delta": 1,
+      "rationale": "The day before review_on the decision is current."
+    },
+    "time-008-review-due-at": {
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "review_required",
+      "expected_event_delta": 1,
+      "rationale": "On review_on the decision requires review."
+    },
+    "time-009-review-due-after": {
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "review_required",
+      "expected_event_delta": 1,
+      "rationale": "After review_on the decision still requires review."
+    },
+    "time-010-expiry-before": {
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "current",
+      "expected_event_delta": 1,
+      "rationale": "The day before expires_on the decision is current."
+    },
+    "time-011-expiry-at": {
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "review_required",
+      "expected_event_delta": 1,
+      "rationale": "On expires_on the decision requires review."
+    },
+    "time-012-expiry-after": {
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "review_required",
+      "expected_event_delta": 1,
+      "rationale": "After expires_on the decision still requires review."
+    },
+    "time-013-withdrawal-before": {
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "current",
+      "expected_event_delta": 1,
+      "rationale": "Before withdrawal the decision is current."
+    },
+    "time-014-withdrawal-at": {
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "withdrawn",
+      "expected_event_delta": 1,
+      "rationale": "At withdrawal the published decision is withdrawn in history."
+    },
+    "time-015-withdrawal-after": {
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "withdrawn",
+      "expected_event_delta": 1,
+      "rationale": "After withdrawal the decision remains withdrawn in history."
+    },
+    "time-016-successor-before": {
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": "current",
+      "expected_event_delta": 1,
+      "rationale": "Before a successor only the predecessor is current."
+    },
+    "time-017-successor-at": {
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": [
+        "current",
+        "superseded"
+      ],
+      "expected_event_delta": 1,
+      "rationale": "Approving the successor supersedes the predecessor while keeping history."
+    },
+    "time-018-successor-after": {
+      "expected_http": 200,
+      "visible_ids": [
+        "D1"
+      ],
+      "forbidden_strings": [],
+      "expected_status": [
+        "current",
+        "superseded"
+      ],
+      "expected_event_delta": 1,
+      "rationale": "After the successor approval the old version remains superseded in history."
+    }
+  }
+}
