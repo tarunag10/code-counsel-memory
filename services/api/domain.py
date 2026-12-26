@@ -559,13 +559,24 @@ class Matter:
         return page([item for _, item in sorted(entries, key=lambda pair: pair[0])])
 
 
+def _clone(value):
+    """Fast JSON-shaped copy (dict/list/str/int/float/bool/None)."""
+    kind = type(value)
+    if kind is dict:
+        return {key: _clone(item) for key, item in value.items()}
+    if kind is list:
+        return [_clone(item) for item in value]
+    return value
+
+
 def execute(data: dict, actor: str, roles: set[str], owners: set[str], today: date,
             action: str, body: dict, revision: int | None) -> dict:
     """Commit locally only on success. Callers must commit storage and audit together."""
     require(roles and roles <= {"reader", "editor", "reviewer", "custodian"}, 404)
     require(actor in owners, 404)
     require(type(body) is dict)
-    snapshot = deepcopy(data)
+    # Reads never mutate the matter, so skip copying the whole snapshot.
+    snapshot = data if action in READ_ACTIONS else _clone(data)
     matter = Matter(snapshot, actor, roles, owners, today)
     b = deepcopy(body)
     if action in ("evidence", "add_evidence", "source", "get_evidence"):
@@ -582,4 +593,5 @@ def execute(data: dict, actor: str, roles: set[str], owners: set[str], today: da
         raise Error(404)
     if action not in READ_ACTIONS:
         data.update(snapshot)
-    return deepcopy(result)
+        return deepcopy(result)
+    return result

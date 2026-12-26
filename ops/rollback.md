@@ -13,7 +13,7 @@ seed data:
 * approved history is mutated or an incorrect current status is shown;
 * a requirement in [docs/assurance.md](../docs/assurance.md) fails, an event is
   lost, an import is unreconciled, or a migration is unreviewed;
-* the service cannot pass readiness on schema `ccm-003`, or a restore proof is
+* the service cannot pass readiness on schema `ccm-004`, or a restore proof is
   missing.
 
 ## Preconditions
@@ -30,14 +30,14 @@ seed data:
 
 1. Stop the running test process and preserve its log; the build is
    source-checked out from Git, no immutable release image exists yet.
-2. Check out the previous reviewed commit that is compatible with `ccm-003`
-   and rerun the evidence commands in [README.md](README.md). The ccm-002
-   binary intentionally fails readiness on `ccm-003` (see
+2. Check out the previous reviewed commit that is compatible with `ccm-004`
+   and rerun the evidence commands in [README.md](README.md). The ccm-003
+   binary intentionally fails readiness on `ccm-004` (see
    [services/api/db.md](../services/api/db.md)); do not run it against this
    schema.
 3. Start the service, verify `/health/live`, `/health/ready` and a read of a
    known synthetic matter. Re-run isolation checks before re-enabling writes.
-4. Keep the schema at `ccm-003`; do not downgrade in place.
+4. Keep the schema at `ccm-004`; do not downgrade in place.
 
 ## Schema or data rollback (isolated restore)
 

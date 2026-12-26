@@ -126,19 +126,20 @@ class DerivedMigration(unittest.TestCase):
         with psycopg.connect(dsn) as db:
             marker, = db.execute(
                 "SELECT obj_description('ccm'::regnamespace,'pg_namespace')").fetchone()
-            self.assertEqual(marker, "ccm-003")
+            self.assertEqual(marker, "ccm-004")
             old = db.execute("""
                 SELECT current_user='ccm_runtime' AND session_user=current_user
                   AND NOT (r.rolsuper OR r.rolbypassrls OR r.rolcreaterole OR r.rolcreatedb)
                   AND current_setting('row_security')='on'
-                  AND obj_description('ccm'::regnamespace,'pg_namespace')='ccm-002'
-                  AND (SELECT count(*)=8 AND bool_and(c.relrowsecurity AND c.relforcerowsecurity
+                  AND obj_description('ccm'::regnamespace,'pg_namespace')='ccm-003'
+                  AND (SELECT count(*)=9 AND bool_and(c.relrowsecurity AND c.relforcerowsecurity
                           AND c.relowner<>r.oid AND row_security_active(c.oid)
                           AND NOT has_table_privilege(c.oid,'UPDATE,DELETE,TRUNCATE')
                           AND EXISTS (SELECT FROM pg_policy p WHERE p.polrelid=c.oid))
                        FROM pg_class c WHERE c.relnamespace='ccm'::regnamespace
                          AND c.relname IN ('tenants','members','matters','grants',
-                                           'receipts','snapshots','audit','source_payloads')
+                                           'receipts','snapshots','audit','source_payloads',
+                                           'derived_records')
                          AND c.relkind='r')
                 FROM pg_roles r WHERE r.rolname=current_user
             """).fetchone()[0]
@@ -158,7 +159,24 @@ class DerivedMigration(unittest.TestCase):
         with psycopg.connect(admin) as db:
             marker, = db.execute(
                 "SELECT obj_description('ccm'::regnamespace,'pg_namespace')").fetchone()
-            self.assertEqual(marker, "ccm-003")
+            self.assertEqual(marker, "ccm-004")
+
+    def test_004_append_helper_checks_writer_role(self):
+        dsn, admin = os.environ["DATABASE_URL"], os.environ["ADMIN_URL"]
+        tenant, issuer, _, matter, _ = seed()
+        with psycopg.connect(admin) as db:
+            db.execute("""INSERT INTO ccm.snapshots(tenant_id,matter_id,revision,data)
+                          VALUES (%s,%s,1,'{}'::jsonb)""", (tenant, matter))
+            db.execute("SELECT set_config('ccm.tenant',%s,true),"
+                       " set_config('ccm.issuer',%s,true),"
+                       " set_config('ccm.subject','author',true)", (tenant, issuer))
+            self.assertEqual(db.execute(
+                "SELECT ccm.append_derived_revision(%s,%s,1,'[]'::jsonb)",
+                (tenant, matter)).fetchone()[0], 0)
+            db.execute("SELECT set_config('ccm.subject','outsider',true)", ())
+            with self.assertRaises(psycopg.errors.InsufficientPrivilege):
+                db.execute("SELECT ccm.append_derived_revision(%s,%s,1,'[]'::jsonb)",
+                           (tenant, matter))
 
     def test_003_backfills_seeded_002_snapshot(self):
         import json
@@ -222,6 +240,10 @@ class DerivedMigration(unittest.TestCase):
                 marker, = db.execute(
                     "SELECT obj_description('ccm'::regnamespace,'pg_namespace')").fetchone()
                 self.assertEqual(marker, "ccm-003")
+                db.execute((root / "migrations" / "004_derived_append.sql").read_text())
+                marker, = db.execute(
+                    "SELECT obj_description('ccm'::regnamespace,'pg_namespace')").fetchone()
+                self.assertEqual(marker, "ccm-004")
                 data, = db.execute("""SELECT data FROM ccm.snapshots WHERE tenant_id=%s""",
                                    (ids["tenant"],)).fetchone()
                 self.assertFalse(set(data) & {"decisions", "versions", "dependencies", "tasks"})

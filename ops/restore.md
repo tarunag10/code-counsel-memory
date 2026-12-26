@@ -1,14 +1,15 @@
 # Restore rehearsal runbook
 
 Synthetic fixtures only. The rehearsal follows [services/api/ops.md](../services/api/ops.md)
-and uses the disposable PostgreSQL 16 cluster with the `ccm-003` schema. It
+and uses the disposable PostgreSQL 16 cluster with the `ccm-004` schema. It
 proves record, access and audit reconciliation for one cluster-local restore;
 it does not prove regional recovery, off-site recovery or production recovery.
 
 ## Prerequisites
 
 * Fresh disposable `test_memory` database with `schema.sql`,
-  `migrations/002_sources.sql` and `migrations/003_derived.sql` applied.
+  `migrations/002_sources.sql`, `migrations/003_derived.sql` and
+  `migrations/004_derived_append.sql` applied.
 * `ADMIN_URL` (postgres administrator) and `DATABASE_URL` (`ccm_runtime`) for
   `localhost:5432/test_memory`. No credentials are stored in this repository.
 * `pg_dump` and `pg_restore` on `PATH`, compatible with PostgreSQL 16.

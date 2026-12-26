@@ -10,7 +10,7 @@ maintainer artefact for the disposable PostgreSQL 16 build described in
 | File | Purpose |
 |---|---|
 | [scope.json](scope.json) | Deployment scope manifest: synthetic-only flag, allowed region, feature flags and disabled paths. |
-| [schema-manifest.json](schema-manifest.json) | Reviewed tables, forced-RLS policies, functions, role and schema markers for `ccm-003`. |
+| [schema-manifest.json](schema-manifest.json) | Reviewed tables, forced-RLS policies, functions, role and schema markers for `ccm-004`. |
 | [hardening.py](hardening.py) | Offline hardening check: schema/policy manifest, pinned dependencies, obvious secrets and required evidence. |
 | [rollback.md](rollback.md) | Rollback runbook for the synthetic release candidate. |
 | [restore.md](restore.md) | Restore rehearsal runbook and reconciliation checklist. |
@@ -49,6 +49,7 @@ python3.12 -m venv .venv
 psql "$ADMIN_URL" -v ON_ERROR_STOP=1 -f schema.sql
 psql "$ADMIN_URL" -v ON_ERROR_STOP=1 -f migrations/002_sources.sql
 psql "$ADMIN_URL" -v ON_ERROR_STOP=1 -f migrations/003_derived.sql
+psql "$ADMIN_URL" -v ON_ERROR_STOP=1 -f migrations/004_derived_append.sql
 # Set the disposable runtime password on the temporary cluster, then:
 .venv/bin/python -m unittest discover -v
 .venv/bin/python benchmark.py --b10 --smoke

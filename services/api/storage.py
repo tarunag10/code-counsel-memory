@@ -4,11 +4,28 @@ The application authenticates identity before entry. Do not expose the database
 role to clients. RLS protects excerpts and derived records. The domain keeps
 review and publication guards over hydrated content.
 """
+import gc
 import time
+from collections import OrderedDict
+from threading import Lock
 import psycopg
 from uuid import UUID, uuid4
 import domain
 from psycopg.types.json import Jsonb
+
+# Memoised matter graphs are long-lived and acyclic; default GC thresholds
+# repeatedly rescan them under read load. Fewer, larger collections keep
+# reference counting responsible for short-lived rows and cut tail latency.
+gc.set_threshold(20000, 100, 100)
+
+# Decoded derived rows are immutable per (tenant, matter, revision). One
+# bounded entry per matter (latest revision) keeps memory flat as revisions
+# grow while avoiding re-decoding a 1,000-decision matter on every read.
+_DERIVED_CACHE = OrderedDict()
+_DERIVED_CACHE_LIMIT = 256
+_DERIVED_CACHE_LOCK = Lock()
+_DERIVED_KINDS = {"decision": "decisions", "version": "versions",
+                  "dependency": "dependencies", "task": "tasks"}
 
 from protocol import Error, identifier
 
@@ -18,7 +35,7 @@ def _check(db):
         SELECT current_user='ccm_runtime' AND session_user=current_user
           AND NOT (r.rolsuper OR r.rolbypassrls OR r.rolcreaterole OR r.rolcreatedb)
           AND current_setting('row_security')='on'
-          AND obj_description('ccm'::regnamespace,'pg_namespace')='ccm-003'
+          AND obj_description('ccm'::regnamespace,'pg_namespace')='ccm-004'
           AND (SELECT count(*)=9 AND bool_and(c.relrowsecurity AND c.relforcerowsecurity
                   AND c.relowner<>r.oid AND row_security_active(c.oid)
                   AND NOT has_table_privilege(c.oid,'UPDATE,DELETE,TRUNCATE')
@@ -49,14 +66,43 @@ def _fresh(source, now):
             and source["fresh_until"] > now)
 
 
+def _derived(db, tenant, matter, revision):
+    key = (str(tenant), str(matter))
+    with _DERIVED_CACHE_LOCK:
+        entry = _DERIVED_CACHE.get(key)
+        if entry is not None and entry[0] == revision:
+            _DERIVED_CACHE.move_to_end(key)
+            return entry[1]
+    grouped = {}
+    for kind, oid, payload in db.execute(
+            """SELECT kind,object_id,payload FROM ccm.derived_snapshot(%s,%s,%s)""",
+            (tenant, matter, revision)):
+        grouped.setdefault(_DERIVED_KINDS[kind], {})[oid] = payload
+    with _DERIVED_CACHE_LOCK:
+        _DERIVED_CACHE[key] = (revision, grouped)
+        _DERIVED_CACHE.move_to_end(key)
+        while len(_DERIVED_CACHE) > _DERIVED_CACHE_LIMIT:
+            _DERIVED_CACHE.popitem(last=False)
+    return grouped
+
+
+def _remember(tenant, matter, revision, derived):
+    grouped = {}
+    for kind, oid, payload, _ in derived:
+        grouped.setdefault(_DERIVED_KINDS[kind], {})[oid] = payload
+    key = (str(tenant), str(matter))
+    with _DERIVED_CACHE_LOCK:
+        _DERIVED_CACHE[key] = (revision, grouped)
+        _DERIVED_CACHE.move_to_end(key)
+        while len(_DERIVED_CACHE) > _DERIVED_CACHE_LIMIT:
+            _DERIVED_CACHE.popitem(last=False)
+
+
 def _hydrate(db, tenant, matter, actor, data, revision=0):
     """Require agreement between DB source RLS and the domain ACL."""
     if revision:
-        rows = db.execute("""SELECT kind,object_id,payload FROM ccm.derived_snapshot(%s,%s,%s)""",
-                          (tenant, matter, revision)).fetchall()
-        for kind, oid, payload in rows:
-            data.setdefault({"decision":"decisions", "version":"versions",
-                             "dependency":"dependencies", "task":"tasks"}[kind], {})[oid] = payload
+        for field, rows in _derived(db, tenant, matter, revision).items():
+            data.setdefault(field, {}).update(rows)
     sources = data.get("sources", {})
     evidence = data.get("evidence", {})
     now = time.time()
@@ -182,13 +228,23 @@ def _transaction(dsn, tenant, issuer, subject, matter, key, command_hash, callba
         raise Error(401)
     try:
         with psycopg.connect(dsn, connect_timeout=3) as db:
-            db.execute("SET TRANSACTION ISOLATION LEVEL READ COMMITTED")
+            # Writes serialise per tenant (access epoch and receipt invariants).
+            # Reads take a consistent REPEATABLE READ snapshot and never queue
+            # behind a writer's advisory lock.
+            if key:
+                db.execute("SET TRANSACTION ISOLATION LEVEL READ COMMITTED")
+            else:
+                db.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ")
             db.execute("SET LOCAL statement_timeout='8s'")
             db.execute("SET LOCAL lock_timeout='4s'")
             _check(db)
-            # Acquire before reading identity or receipts. READ COMMITTED sees
-            # preceding writers after waiting, unlike a pre-lock fixed snapshot.
-            db.execute("SELECT pg_advisory_xact_lock(hashtextextended(%s,0))", (tenant,))
+            if key:
+                # A shared tenant lock excludes grant/epoch changes (which take
+                # the tenant lock exclusively in the admin triggers) while
+                # allowing unrelated matters to be written concurrently.
+                db.execute("SELECT pg_advisory_xact_lock_shared(hashtextextended(%s,0))", (tenant,))
+                db.execute("SELECT pg_advisory_xact_lock(hashtextextended(%s,0))",
+                           ("matter:" + tenant + ":" + matter,))
             db.execute("""SELECT set_config('ccm.tenant',%s,true),
                                  set_config('ccm.issuer',%s,true),
                                  set_config('ccm.subject',%s,true)""", (tenant, issuer, subject))
@@ -253,21 +309,28 @@ def _transaction(dsn, tenant, issuer, subject, matter, key, command_hash, callba
                 payloads = _detach(data, previous)
                 db.execute("""INSERT INTO ccm.snapshots(tenant_id,matter_id,revision,data)
                               VALUES (%s,%s,%s,%s)""", (tenant, matter, revision, Jsonb(data)))
-                for kind, oid, payload, evidence in derived:
-                    db.execute("""INSERT INTO ccm.derived_records
-                                  (tenant_id,matter_id,revision,kind,object_id,payload,evidence_ids)
-                                  VALUES (%s,%s,%s,%s,%s,%s,%s)""",
-                               (tenant, matter, revision, kind, oid, Jsonb(payload), evidence))
-                for payload in payloads:
-                    db.execute("""INSERT INTO ccm.source_payloads
-                                  (tenant_id,matter_id,evidence_id,source_id,label,locator,excerpt)
-                                  VALUES (%s,%s,%s,%s,%s,%s,%s)""", (tenant, matter, *payload))
+                with db.cursor() as cur:
+                    if derived:
+                        cur.execute("SELECT ccm.append_derived_revision(%s,%s,%s,%s)",
+                                    (tenant, matter, revision, Jsonb([
+                                        dict(kind=kind, object_id=oid, payload=payload,
+                                             evidence_ids=[str(e) for e in evidence])
+                                        for kind, oid, payload, evidence in derived])))
+                    if payloads:
+                        cur.executemany("""INSERT INTO ccm.source_payloads
+                                          (tenant_id,matter_id,evidence_id,source_id,label,locator,excerpt)
+                                          VALUES (%s,%s,%s,%s,%s,%s,%s)""",
+                                        [(tenant, matter, *payload) for payload in payloads])
                 db.execute("""INSERT INTO ccm.receipts
                               (tenant_id,member_id,request_key,matter_id,revision,access_epoch,
                                local_day,command_hash,result)
                               VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s)""",
                            (tenant, actor, key, matter, revision, epoch, today, command_hash, Jsonb(_receipt(result))))
             _audit(db, tenant, actor, matter, revision, "write" if key else "read", request_id, operation)
+            if key:
+                db.commit()
+                if derived:
+                    _remember(tenant, matter, revision, derived)
             return result
     except psycopg.Error:
         raise Error(503) from None

@@ -1,10 +1,11 @@
 {
-  "schema_version": "ccm-003",
+  "schema_version": "ccm-004",
   "role": "ccm_runtime",
   "markers": [
     "ccm-001",
     "ccm-002",
-    "ccm-003"
+    "ccm-003",
+    "ccm-004"
   ],
   "tables": [
     "audit",
@@ -50,11 +51,13 @@
     ]
   },
   "functions": [
+    "append_derived_revision",
     "bump_epoch",
     "derived_matter_access",
     "derived_snapshot",
     "derived_sources_visible",
     "derived_state_visible",
+    "derived_writer_access",
     "guard_sources",
     "owners",
     "payload_visible",

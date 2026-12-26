@@ -48,7 +48,8 @@ def tracked():
 def schema_manifest():
     manifest = json.loads((OPS / "schema-manifest.json").read_text(encoding="utf-8"))
     sources = [API / "schema.sql", API / "migrations" / "002_sources.sql",
-               API / "migrations" / "003_derived.sql"]
+               API / "migrations" / "003_derived.sql",
+               API / "migrations" / "004_derived_append.sql"]
     text = "\n".join(path.read_text(encoding="utf-8") for path in sources)
 
     tables = sorted(set(re.findall(r"CREATE TABLE ccm\.(\w+)", text, re.I)))
@@ -186,7 +187,7 @@ def evidence():
     if not isinstance(scope.get("disabled_paths"), list) or not scope["disabled_paths"]:
         problems.append("scope.json missing disabled paths")
     record = (REPORT / "release-record.md").read_text(encoding="utf-8")
-    for needle in ("ccm-003", "C04b", "pending", summary["config_version"]):
+    for needle in ("ccm-004", "C04b", "pending", summary["config_version"]):
         if needle not in record:
             problems.append(f"release record missing {needle}")
     rehearsal = (REPORT / "restore-rehearsal.md").read_text(encoding="utf-8")
