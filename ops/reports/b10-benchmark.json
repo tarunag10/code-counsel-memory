@@ -1,7 +1,7 @@
 {
   "dataset": {
     "allowlist_sources_per_matter": 3,
-    "build_seconds": 17.42,
+    "build_seconds": 17.49,
     "decisions_per_matter": 1000,
     "decisions_total": 100000,
     "matters_per_tenant": 10,
@@ -9,7 +9,7 @@
     "restricted_matters": 40,
     "retired_sources_per_matter": 1,
     "sampled_five_version_decisions": 1000,
-    "seeding_seconds": 17.49,
+    "seeding_seconds": 17.57,
     "sources": 1200,
     "tenant_ids": [
       "8d73d963-b513-5e81-8cdd-6925ac9261e8",
@@ -27,10 +27,10 @@
     "versions_total": 104000,
     "writer_decisions": 2000
   },
-  "denied_reads": 7928,
+  "denied_reads": 13919,
   "failure_count": 0,
   "failures": [],
-  "generated_at": "2026-12-25T20:15:56.576469+00:00",
+  "generated_at": "2026-12-26T23:54:15.838788+00:00",
   "hardware": {
     "cpu_count": 8,
     "cpu_model": "Apple M1",
@@ -45,7 +45,7 @@
     "approximate_wait_session_seconds": 0.0,
     "max_concurrent_waiters": 0,
     "max_observed_wait_seconds": 0.0,
-    "samples": 2323,
+    "samples": 3777,
     "samples_with_waiters": 0
   },
   "mode": "b10",
@@ -68,142 +68,142 @@
       "elapsed_seconds": 60.0,
       "latency_ms": {
         "approval_cycle": {
-          "max": 3628.43,
-          "mean": 2118.29,
-          "p50": 2089.34,
-          "p95": 2881.22,
-          "p99": 3359.36,
-          "samples": 144
+          "max": 3726.94,
+          "mean": 1375.13,
+          "p50": 1305.98,
+          "p95": 1678.48,
+          "p99": 2707.95,
+          "samples": 221
         },
         "approve": {
-          "max": 1729.02,
-          "mean": 666.44,
-          "p50": 567.58,
-          "p95": 1356.14,
-          "p99": 1618.69,
-          "samples": 140
+          "max": 1614.17,
+          "mean": 437.07,
+          "p50": 413.45,
+          "p95": 593.25,
+          "p99": 1400.97,
+          "samples": 217
         },
         "revise": {
-          "max": 2112.21,
-          "mean": 861.55,
-          "p50": 773.15,
-          "p95": 1753.94,
-          "p99": 2019.18,
-          "samples": 144
+          "max": 1604.35,
+          "mean": 505.62,
+          "p50": 449.73,
+          "p95": 807.28,
+          "p99": 1574.27,
+          "samples": 221
         },
         "search": {
-          "max": 1502.65,
-          "mean": 306.63,
-          "p50": 230.53,
-          "p95": 889.59,
-          "p99": 1117.84,
-          "samples": 3018
+          "max": 833.59,
+          "mean": 215.94,
+          "p50": 206.73,
+          "p95": 315.12,
+          "p99": 613.25,
+          "samples": 4299
         },
         "submit": {
-          "max": 1806.64,
-          "mean": 595.95,
-          "p50": 508.24,
-          "p95": 1129.34,
-          "p99": 1708.93,
-          "samples": 141
+          "max": 1596.21,
+          "mean": 432.18,
+          "p50": 412.55,
+          "p95": 565.47,
+          "p99": 763.86,
+          "samples": 218
         }
       },
-      "operations": 3587,
-      "ops_per_second": 59.78
+      "operations": 5176,
+      "ops_per_second": 86.27
     },
     "overall": {
-      "elapsed_seconds": 902.64,
+      "elapsed_seconds": 900.77,
       "latency_ms": {
         "approval_cycle": {
-          "max": 14237.58,
-          "mean": 3238.63,
-          "p50": 3088.67,
-          "p95": 5075.48,
-          "p99": 8037.78,
-          "samples": 1392
+          "max": 10342.12,
+          "mean": 1702.75,
+          "p50": 1573.17,
+          "p95": 2512.64,
+          "p99": 4672.82,
+          "samples": 2644
         },
         "approve": {
-          "max": 8550.24,
-          "mean": 954.45,
-          "p50": 649.29,
-          "p95": 2371.55,
-          "p99": 3061.37,
-          "samples": 1392
+          "max": 4241.37,
+          "mean": 566.67,
+          "p50": 518.36,
+          "p95": 814.51,
+          "p99": 1863.65,
+          "samples": 2644
         },
         "revise": {
-          "max": 11243.56,
-          "mean": 1348.84,
-          "p50": 1031.55,
-          "p95": 2925.37,
-          "p99": 4085.09,
-          "samples": 1392
+          "max": 4595.58,
+          "mean": 572.08,
+          "p50": 525.74,
+          "p95": 815.63,
+          "p99": 1956.11,
+          "samples": 2644
         },
         "search": {
-          "max": 3119.87,
-          "mean": 429.58,
-          "p50": 291.03,
-          "p95": 1758.48,
-          "p99": 2157.69,
-          "samples": 31748
+          "max": 1453.7,
+          "mean": 249.3,
+          "p50": 242.8,
+          "p95": 372.04,
+          "p99": 482.53,
+          "samples": 55723
         },
         "submit": {
-          "max": 8552.34,
-          "mean": 935.32,
-          "p50": 648.91,
-          "p95": 2317.43,
-          "p99": 3010.22,
-          "samples": 1392
+          "max": 4736.4,
+          "mean": 563.99,
+          "p50": 516.61,
+          "p95": 806.63,
+          "p99": 1916.96,
+          "samples": 2644
         }
       },
-      "operations": 37316,
-      "ops_per_second": 41.34
+      "operations": 66299,
+      "ops_per_second": 73.6
     },
     "warm": {
-      "elapsed_seconds": 842.64,
+      "elapsed_seconds": 840.77,
       "latency_ms": {
         "approval_cycle": {
-          "max": 14237.58,
-          "mean": 3367.9,
-          "p50": 3317.9,
-          "p95": 5196.49,
-          "p99": 8077.72,
-          "samples": 1248
+          "max": 10342.12,
+          "mean": 1732.63,
+          "p50": 1596.73,
+          "p95": 2591.02,
+          "p99": 4790.27,
+          "samples": 2423
         },
         "approve": {
-          "max": 8550.24,
-          "mean": 986.65,
-          "p50": 656.3,
-          "p95": 2398.1,
-          "p99": 3131.1,
-          "samples": 1252
+          "max": 4241.37,
+          "mean": 578.26,
+          "p50": 527.43,
+          "p95": 834.51,
+          "p99": 1919.12,
+          "samples": 2427
         },
         "revise": {
-          "max": 11243.56,
-          "mean": 1405.06,
-          "p50": 1088.86,
-          "p95": 2981.42,
-          "p99": 4217.27,
-          "samples": 1248
+          "max": 4595.58,
+          "mean": 578.14,
+          "p50": 529.59,
+          "p95": 828.69,
+          "p99": 1983.3,
+          "samples": 2423
         },
         "search": {
-          "max": 3119.87,
-          "mean": 442.49,
-          "p50": 296.98,
-          "p95": 1802.92,
-          "p99": 2172.68,
-          "samples": 28730
+          "max": 1453.7,
+          "mean": 252.09,
+          "p50": 246.67,
+          "p95": 374.34,
+          "p99": 478.92,
+          "samples": 51424
         },
         "submit": {
-          "max": 8552.34,
-          "mean": 973.57,
-          "p50": 660.2,
-          "p95": 2356.82,
-          "p99": 3107.59,
-          "samples": 1251
+          "max": 4736.4,
+          "mean": 575.84,
+          "p50": 525.84,
+          "p95": 824.31,
+          "p99": 1956.03,
+          "samples": 2426
         }
       },
-      "operations": 33729,
-      "ops_per_second": 40.03
+      "operations": 61123,
+      "ops_per_second": 72.7
     }
   },
   "workload": {

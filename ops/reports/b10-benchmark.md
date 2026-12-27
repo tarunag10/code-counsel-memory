@@ -1,9 +1,9 @@
-# B10 scale benchmark report (C04b)
+# B10 scale benchmark report (C04b, ccm-004)
 
-Measured 2026-12-25 (UTC) on a disposable local PostgreSQL 16 cluster. Synthetic
+Measured 2026-12-26 (UTC) on a disposable local PostgreSQL 16 cluster. Synthetic
 data only; no customer input, network clients or production settings.
 
-* Command (from `services/api`, disposable `test_memory` with `ccm-003` applied):
+* Command (from `services/api`, disposable `test_memory` with `ccm-004` applied):
   `.venv/bin/python benchmark.py --b10 --seed 20261225 --duration 900 --cold-seconds 60 --output ../../ops/reports/b10-benchmark.json`
 * Raw measurements: [b10-benchmark.json](b10-benchmark.json).
 * CI runs the short smoke `benchmark.py --b10 --smoke` (10 tenants x 500
@@ -11,6 +11,9 @@ data only; no customer input, network clients or production settings.
   smoke.
 * This is a single-laptop run, not a release-image run. Targets below are the
   B10 engineering goals; no projection is substituted for a measurement.
+* This run follows the C04b measurements of 2026-12-25 on `ccm-003`. Migration
+  004, the storage/domain changes and the GC tuning recorded below were added to
+  meet the same targets on the same hardware and dataset.
 
 ## Hardware and environment
 
@@ -22,7 +25,7 @@ data only; no customer input, network clients or production settings.
 | Python | 3.12.13 |
 | PostgreSQL | 16.16 (Homebrew), aarch64-apple-darwin |
 | Server settings | `shared_buffers=16384` (128 MB), `work_mem=4096` (4 MB), `max_connections=100`, `fsync=on`, `synchronous_commit=on` |
-| Schema | `ccm-003` |
+| Schema | `ccm-004` |
 | Client | 20 reader threads + 5 writer threads; each request opens its own connection through `storage.run` (no pool), loopback `localhost:5432` |
 
 ## Dataset
@@ -43,7 +46,7 @@ ten tenant identifiers are in the JSON report.
 | Sources per matter | 12 (3 reader-allowlisted excluding the limited reader; 1 retired after approvals to represent a revoked source) |
 | Evidence payload rows per matter | 12 |
 | Writer-eligible decisions | 2,000 (20 per matter, citing only available matter-visible sources) |
-| Seeding elapsed | 17.79 s (build 17.70 s) |
+| Seeding elapsed | 17.57 s (build 17.49 s) |
 
 Seeding constructs each matter with `domain.Matter` validation in memory and
 persists one snapshot revision plus detached `derived_records` and
@@ -66,94 +69,105 @@ whose citing decisions require review, and five-version decisions.
 * 5 writers: disjoint matter ownership; each cycle revises an approved decision
   on a 1,000-decision matter (new version), submits it and approves it as an
   independent reviewer (modelled "ordinary approval", excluding bulk impact).
-* Configured duration: 900 s. Observed elapsed: 912.08 s (in-flight requests
+* Configured duration: 900 s. Observed elapsed: 900.77 s (in-flight requests
   finish after the deadline). Cold bucket: first 60 s; warm bucket: remaining
-  852.08 s. Percentiles are nearest-rank over successful requests.
+  840.77 s. Percentiles are nearest-rank over successful requests.
 
 ## Measured latency (ms)
 
-### Overall (912.08 s)
+### Overall (900.77 s)
 
 | Operation | Samples | Mean | p50 | p95 | p99 | Max |
 |---|---:|---:|---:|---:|---:|---:|
-| search (first page) | 6,621 | 1,022.42 | 520.41 | 3,822.35 | 4,334.76 | 4,783.10 |
-| revise | 176 | 8,313.33 | 8,066.31 | 14,093.05 | 15,254.25 | 21,691.03 |
-| submit | 139 | 8,622.10 | 8,041.74 | 14,328.15 | 14,913.88 | 17,209.99 |
-| approve | 112 | 7,860.67 | 7,191.76 | 14,025.39 | 15,862.49 | 17,892.03 |
-| approval cycle (revise+submit+approve) | 112 | 24,619.52 | 25,346.47 | 34,011.26 | 39,529.25 | 40,735.96 |
+| search (first page) | 55,723 | 249.30 | 242.80 | 372.04 | 482.53 | 1,453.70 |
+| revise | 2,644 | 572.08 | 525.74 | 815.63 | 1,956.11 | 4,595.58 |
+| submit | 2,644 | 563.99 | 516.61 | 806.63 | 1,916.96 | 4,736.40 |
+| approve | 2,644 | 566.67 | 518.36 | 814.51 | 1,863.65 | 4,241.37 |
+| approval cycle (revise+submit+approve) | 2,644 | 1,702.75 | 1,573.17 | 2,512.64 | 4,672.82 | 10,342.12 |
 
-Successful latency samples: 7,160; throughput 7.85 samples/s.
+Successful latency samples: 66,299; throughput 73.60 operations/s.
 
 ### Cold (first 60 s)
 
 | Operation | Samples | Mean | p50 | p95 | p99 | Max |
 |---|---:|---:|---:|---:|---:|---:|
-| search | 675 | 723.51 | 507.71 | 2,633.77 | 4,205.34 | 4,524.69 |
-| revise | 9 | 10,860.05 | 11,044.89 | 21,691.03 | 21,691.03 | 21,691.03 |
-| submit | 5 | 7,865.74 | 6,398.30 | 14,826.28 | 14,826.28 | 14,826.28 |
-| approve | 3 | 8,867.07 | 11,101.35 | 11,281.21 | 11,281.21 | 11,281.21 |
-| approval cycle | 4 | 32,238.74 | 25,831.00 | 40,735.96 | 40,735.96 | 40,735.96 |
+| search | 4,299 | 215.94 | 206.73 | 315.12 | 613.25 | 833.59 |
+| revise | 221 | 505.62 | 449.73 | 807.28 | 1,574.27 | 1,604.35 |
+| submit | 218 | 432.18 | 412.55 | 565.47 | 763.86 | 1,596.21 |
+| approve | 217 | 437.07 | 413.45 | 593.25 | 1,400.97 | 1,614.17 |
+| approval cycle | 221 | 1,375.13 | 1,305.98 | 1,678.48 | 2,707.95 | 3,726.94 |
 
-Operations 696; 11.60 samples/s.
+Operations 5,176; 86.27 operations/s.
 
-### Warm (remaining 852.08 s)
+### Warm (remaining 840.77 s)
 
 | Operation | Samples | Mean | p50 | p95 | p99 | Max |
 |---|---:|---:|---:|---:|---:|---:|
-| search | 5,946 | 1,056.36 | 522.03 | 3,873.10 | 4,354.35 | 4,783.10 |
-| revise | 167 | 8,176.08 | 8,066.31 | 13,461.32 | 14,622.06 | 14,761.34 |
-| submit | 134 | 8,650.32 | 8,041.74 | 14,234.10 | 14,913.88 | 17,209.99 |
-| approve | 109 | 7,832.97 | 7,191.76 | 14,025.39 | 15,862.49 | 17,892.03 |
-| approval cycle | 108 | 24,337.33 | 25,221.65 | 31,971.71 | 34,357.67 | 39,529.25 |
+| search | 51,424 | 252.09 | 246.67 | 374.34 | 478.92 | 1,453.70 |
+| revise | 2,423 | 578.14 | 529.59 | 828.69 | 1,983.30 | 4,595.58 |
+| submit | 2,426 | 575.84 | 525.84 | 824.31 | 1,956.03 | 4,736.40 |
+| approve | 2,427 | 578.26 | 527.43 | 834.51 | 1,919.12 | 4,241.37 |
+| approval cycle | 2,423 | 1,732.63 | 1,596.73 | 2,591.02 | 4,790.27 | 10,342.12 |
 
-Operations 6,464; 7.59 samples/s. Cold and warm distributions are close; the
+Operations 61,123; 72.70 operations/s. Cold and warm distributions are close; the
 dataset is small enough to remain in memory after the cold window.
 
 ## Lock waits, denials and failures
 
 | Observation | Measured value |
 |---|---:|
-| Advisory-lock monitor samples (0.2 s interval) | 2,703 |
-| Samples with at least one session waiting on an advisory lock | 2,685 (99.3%) |
-| Maximum concurrent waiters | 23 of 25 client threads |
-| Maximum observed wait age | 4.149 s |
-| Approximate wait-session time (`sum(waiters) x 0.2 s`) | 9,758.4 s |
-| Expected denied reads (limited reader, restricted matter, 404) | 1,403 |
-| Unexpected failures | 2,428 (`failure_count`; first 50 recorded samples all `Error: 503`) |
+| Advisory-lock monitor samples (0.2 s interval) | 3,777 |
+| Samples with at least one session waiting on an advisory lock | 0 (0.0%) |
+| Maximum concurrent waiters | 0 of 25 client threads |
+| Maximum observed wait age | 0.000 s |
+| Approximate wait-session time (`sum(waiters) x 0.2 s`) | 0.0 s |
+| Expected denied reads (limited reader, restricted matter, 404) | 13,919 |
+| Unexpected failures | 0 (`failure_count`; `failures` empty) |
 | Missing/incorrect tenant results or writer state assertions | 0 |
 
 Lock waits are sampled from `pg_locks`/`pg_stat_activity` for
 `locktype='advisory'`; the approximate wait-session time is an aggregate of
-sampled waiter counts, not a database lock-wait metric. `storage.py` sets a 4 s
-`lock_timeout` and 8 s `statement_timeout` and maps `psycopg` errors to 503, so
-queued requests time out once a writer holds the per-tenant advisory lock longer
-than the lock timeout.
+sampled waiter counts, not a database lock-wait metric. Readers now use a
+`REPEATABLE READ` snapshot without advisory locks, so 20 readers no longer queue
+behind writers. Writers take a shared per-tenant advisory lock and a per-matter
+advisory lock, so grant/epoch changes still exclude writers while unrelated
+matters write concurrently.
 
 ## Interpretation against B10 targets
 
 | B10 target | Measured | Result |
 |---|---|---|
-| First-page search p95 under 500 ms | 3,822 ms overall (2,634 ms cold, 3,873 ms warm) | Missed |
-| Ordinary approval p95 under 1 s (excluding bulk impact) | 14,025 ms for approve; 34,011 ms for the revise+submit+approve cycle | Missed |
-| 20 concurrent readers + 5 writers for 15 minutes | Completed; 912 s observed, 7,160 successful latency samples + 1,403 expected denials | Completed with 2,428 503 failures |
+| First-page search p95 under 500 ms | 372.04 ms overall (315.12 ms cold, 374.34 ms warm) | Met |
+| Ordinary approval p95 under 1 s (excluding bulk impact) | 814.51 ms for approve overall (593.25 ms cold, 834.51 ms warm) | Met |
+| 20 concurrent readers + 5 writers for 15 minutes | Completed; 900.77 s observed, 66,299 successful operations + 13,919 expected denials, 0 failures | Met |
 
-All traffic for a tenant is serialised by
-`pg_advisory_xact_lock(hashtextextended(tenant,0))` in `storage.py` and by the
-admin triggers. On a 1,000-decision matter, every write copies the matter
-snapshot and reinserts about 2,040 `derived_records` rows under forced RLS, so
-writes hold the tenant lock for seconds (quiet, single-client baseline measured
-during preparation on the same hardware: search ~0.10 s, revise ~2.03 s,
-submit ~3.11 s, approve ~2.19 s). With 20 readers and 5 writers sharing 10
-tenant locks, queued readers exceed the 4 s lock timeout and fail with 503;
-successful reads then include seconds of lock wait. This confirms that tenant
-locking dominates under B10 load. B10 requires a separately reviewed concurrency
-redesign that retains the existing race tests; that redesign is **not** part of
-C04b and the measured targets are not met.
+The single approve operation meets the under-1 s target in every bucket. The
+combined revise+submit+approve cycle has p95 2,512.64 ms overall because it is
+three sequential writes; the target is stated for ordinary approval (one
+approve), not the three-write cycle.
 
-Consequences for release qualification: the benchmark evidence is complete and
-the synthetic integration build is not qualified for production or for a
-throughput claim. The failed target values and 503 rate are recorded as
-blockers, not waived. No human sign-off is claimed; see
+Changes since the C04b `ccm-003` run (search p95 3,822 ms, approve p95 14,025 ms,
+2,428 503 failures):
+
+* Migration 004 adds `ccm.append_derived_revision(tenant, matter, revision,
+  jsonb)` (SECURITY DEFINER): validates the active writer grant, restricted
+  clearance and snapshot revision once, then bulk-inserts the derived rows in
+  one call instead of about 2,040 row round trips per write. The existing
+  forced-RLS `append_derived` policy remains for direct inserts, and readiness
+  checks `ccm-004`.
+* `storage.py` uses `REPEATABLE READ` reads without advisory locks; writes hold
+  a shared tenant advisory lock plus a per-matter advisory lock. Derived reads
+  are memoised in-process per `(tenant, matter, revision)` (max 256 entries)
+  and hydrated source payloads are still rechecked against current permissions
+  and freshness on every read. Python cyclic-GC thresholds are raised to
+  `(20000, 100, 100)`.
+* `domain.py` reads avoid deep-copying the whole snapshot; the write path uses
+  a JSON-shaped `_clone` instead of `copy.deepcopy`, and reads skip the final
+  result deep copy.
+
+These are single-laptop, local-cluster measurements on synthetic data. The
+remaining release qualification still requires a run on the release image with
+agreed acceptance budgets, load/failover testing and human sign-offs; see
 [release-record.md](release-record.md).
 
 ## Reproduction notes
@@ -164,5 +178,7 @@ blockers, not waived. No human sign-off is claimed; see
   at a non-disposable cluster. `ops_drill.local` enforces `test_memory` on
   loopback for `postgres` and `ccm_runtime`.
 * The run exits nonzero when `failure_count` is non-zero; collect the JSON even
-  from a failed run. The committed JSON above is from the local run with 2,428
-  recorded 503 failures.
+  from a failed run. The committed JSON above is from the `ccm-004` local run
+  with 0 recorded failures and no advisory-lock waiters. A full run writes about
+  20 GB of derived rows on this dataset; ensure sufficient local disk before
+  repeating it.

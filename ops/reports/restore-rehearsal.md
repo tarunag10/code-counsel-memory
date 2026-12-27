@@ -1,11 +1,12 @@
-# Restore rehearsal report (C04b)
+# Restore rehearsal report (C04b, ccm-004)
 
-Date: 2026-12-25 (UTC). Synthetic integration build on a disposable local
+Date: 2026-12-27 (UTC). Synthetic integration build on a disposable local
 PostgreSQL 16 cluster. No customer data or production credentials.
 
 * Command: `ADMIN_URL=postgresql://postgres@localhost:5432/test_memory DATABASE_URL=postgresql://ccm_runtime@localhost:5432/test_memory .venv/bin/python ops_drill.py`
-  from `services/api` after applying `schema.sql`, `migrations/002_sources.sql`
-  and `migrations/003_derived.sql` (`ccm-003`).
+  from `services/api` after applying `schema.sql`, `migrations/002_sources.sql`,
+  `migrations/003_derived.sql` and `migrations/004_derived_append.sql`
+  (`ccm-004`).
 * Environment: Apple M1 (macOS 26.6), PostgreSQL 16.16 (Homebrew), CPython 3.12.13,
   `psycopg` 3.3.10, local loopback cluster, `test_memory`.
 * Dataset: one fresh synthetic matter with one evidence excerpt (one editor,
@@ -17,10 +18,10 @@ PostgreSQL 16 cluster. No customer data or production credentials.
 ## Observed clean-seed rehearsal
 
 ```
-Disposable restore verified in 0.248s, 9 tables, 1 audit entries, 0 missing
-restore: {"archive_bytes": 42842, "audit_entries": 1, "audit_events_added": 2,
- "audit_last_recorded_at": "2026-12-25T16:27:03.892690+00:00",
- "elapsed_seconds": 0.248, "missing": 0, "reconciled": true,
+Disposable restore verified in 0.183s, 9 tables, 1 audit entries, 0 missing
+restore: {"archive_bytes": 46478, "audit_entries": 1, "audit_events_added": 2,
+ "audit_last_recorded_at": "2026-12-27T00:17:52.910003+00:00",
+ "elapsed_seconds": 0.183, "missing": 0, "reconciled": true,
  "rows": {"audit": 1, "derived_records": 0, "grants": 3, "matters": 1,
  "members": 4, "receipts": 1, "snapshots": 1, "source_payloads": 1, "tenants": 1},
  "rows_total": 13, "tables": 9}
@@ -28,26 +29,26 @@ restore: {"archive_bytes": 42842, "audit_entries": 1, "audit_events_added": 2,
 
 | Observation | Measured value |
 |---|---:|
-| Recovery elapsed (restore + verify) | 0.248 s |
+| Recovery elapsed (restore + verify) | 0.183 s |
 | Tables hashed and reconciled | 9 |
 | Rows recovered (all tables) | 13 |
 | Audit entries recovered | 1 |
-| Last recovered audit event | 2026-12-25T16:27:03.892690+00:00 |
+| Last recovered audit event | 2026-12-27T00:17:52.910003+00:00 |
 | Audit events added by restore reads | 2 |
 | Missing rows / digest mismatches | 0 |
-| Archive bytes (sealed custom dump) | 42,842 |
+| Archive bytes (sealed custom dump) | 46,478 |
 | Tamper and altered-expiry negative checks | passed (`ops.open_restore` refused) |
 | Runtime readiness, reader excerpt, outsider 404 | passed |
 | Original inventory unchanged after drill | passed |
 
 ## B10-scale rehearsal
 
-After the full B10 benchmark run, `ops_drill.py` was run again against the same
-disposable cluster containing the benchmark dataset (10 synthetic tenants,
-100 matters, 10,000 decisions per tenant, generated versions, retired sources and
-benchmark audit events). Observed values are recorded in the section below and
-replaced any unmeasured claim. This rehearsal still restores to a second database
-on the same cluster; it is not an off-site or regional recovery.
+The C04b B10-scale rehearsal was measured on 2026-12-25 on `ccm-003` after the
+15-minute benchmark run. It was **not rerun** after `ccm-004`: the post-004 full
+B10 run produces a much larger local dataset (8,034 snapshot revisions and about
+17.8 million derived rows, roughly 20 GB) and the rehearsal restores a second
+database on the same local disk. The earlier measurement is retained as prior
+evidence and is not presented as a `ccm-004` measurement.
 
 ```
 Disposable restore verified in 204.048s, 9 tables, 8479 audit entries, 0 missing
@@ -59,7 +60,7 @@ restore: {"archive_bytes": 84683852, "audit_entries": 8479, "audit_events_added"
  "rows_total": 1174518, "tables": 9}
 ```
 
-| Observation | Measured value |
+| Observation (2026-12-25, `ccm-003`) | Measured value |
 |---|---:|
 | Recovery elapsed (restore + verification + audit export) | 204.048 s |
 | Tables hashed and reconciled | 9 |
@@ -75,10 +76,11 @@ restore: {"archive_bytes": 84683852, "audit_entries": 8479, "audit_events_added"
 | Runtime readiness, reader excerpt, outsider 404 | passed |
 | Original inventory unchanged after drill | passed |
 
-This second rehearsal ran on the disposable cluster after the 15-minute B10 run
-with no writers active. It shows the drill reconciles the full B10 dataset and
-audit stream, but the 204 s figure is a local cluster-local restore (same disk
-and roles) and must not be read as an off-site or production recovery objective.
+This rehearsal restores to a second database on the same cluster; it is not an
+off-site or regional recovery. After `ccm-004` lands, the next B10-scale restore
+rehearsal should run on a cluster with enough disk for the larger dataset and
+record fresh elapsed time; this report does not claim a post-004 B10-scale
+number.
 
 ## Limits and pending items
 
