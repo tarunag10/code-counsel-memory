@@ -142,6 +142,41 @@ class Memory:
         return [d for d in self._project(tenant, group, as_of)
                 if any(term in d[k].casefold() for k in ("id", "title", "reason"))]
 
+    def queue(self, tenant: str, group: str, as_of: str) -> list[dict]:
+        """Return visible decisions requiring review, oldest review date first."""
+        rows = [d for d in self._project(tenant, group, as_of)
+                if d["status"] == "review_required"]
+        return sorted(rows, key=lambda d: (d["review"], d["id"]))
+
+    def trace(self, tenant: str, group: str, as_of: str, decision_id: str) -> list[dict]:
+        """Explain why a decision has its status, following non-current dependencies."""
+        rows = {d["id"]: d for d in self._project(tenant, group, as_of)}
+        ident = _identifier(decision_id)
+        if ident not in rows:
+            return []
+        superseding = {d["supersedes"]: d["id"] for d in rows.values() if d["supersedes"]}
+        explained = {}
+        pending = [(ident, "queried", 0)]
+        while pending:
+            key, because, depth = pending.pop(0)
+            if key in explained or key not in rows:
+                continue
+            row = rows[key]
+            reasons = []
+            if row["status"] == "superseded" and key in superseding:
+                reasons.append("superseded_by:" + superseding[key])
+            if row["review"] <= as_of:
+                reasons.append("review_due:" + row["review"])
+            for dep in row["depends_on"]:
+                if rows.get(dep, {}).get("status") != "current":
+                    reasons.append("depends_on:" + dep)
+                    pending.append((dep, "depends_on:" + key, depth + 1))
+            explained[key] = {"tenant": row["tenant"], "group": row["group"],
+                              "id": key, "source": row["source"], "status": row["status"],
+                              "review": row["review"], "depth": depth,
+                              "because": because, "reasons": reasons}
+        return sorted(explained.values(), key=lambda r: (r["depth"], r["id"]))
+
     def impact(self, tenant: str, group: str, as_of: str, decision_id: str) -> list[dict]:
         """Return direct and indirect dependants. Replacement alone is not reliance."""
         reached = {_identifier(decision_id)}

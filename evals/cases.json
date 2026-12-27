@@ -8,5 +8,9 @@
   ["No restricted matches", "2026-05-01", ["--search","dispute"], {}],
   ["Other organisation", "2026-05-01", ["--search","audit"], {}],
   ["Casefold", "2026-05-01", ["--search","SÃO PAULO"], {"D5":"current"}],
-  ["Review boundary", "2027-01-01", ["--search","renewal"], {"D5":"review_required"}]
+  ["Review boundary", "2027-01-01", ["--search","renewal"], {"D5":"review_required"}],
+  ["Review queue before any review due", "2026-03-31", ["--queue"], {}],
+  ["Review queue after replacement", "2026-04-01", ["--queue"], {"D2":"review_required","D3":"review_required"}],
+  ["Review queue at review boundary", "2027-01-01", ["--queue"], {"D2":"review_required","D3":"review_required","D4":"review_required","D5":"review_required"}],
+  ["Trace of a dependent status", "2026-04-01", ["--trace","D3"], {"D1":"superseded","D2":"review_required","D3":"review_required"}]
 ]

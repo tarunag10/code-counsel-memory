@@ -28,7 +28,7 @@ On 31 March 2026 the first three decisions below were current. On 1 April the fo
 
 ## Current scope
 
-The offline Python demonstration performs historical search, date validation, supersession and direct or indirect impact analysis. It runs without a model or network. Scope labels simulate visibility. Anyone with the files can read every example. Source IDs are fictional references without underlying documents. “Current” means that no modelled review condition has triggered. It says nothing about legal validity.
+The offline Python demonstration performs historical search, date validation, supersession, direct or indirect impact analysis and a review queue listing decisions that require review. It runs without a model or network. Scope labels simulate visibility. Anyone with the files can read every example. Source IDs are fictional references without underlying documents. “Current” means that no modelled review condition has triggered. It says nothing about legal validity.
 
 The [authenticated decision service](services/api/README.md) adds PostgreSQL matter isolation, source access checks, evidence versions, independent approvals, impact analysis, review queues, matter holds and human review of cited excerpts. [Follow a complete handover](services/api/test_app.py) or inspect the [multilingual evaluation](services/api/test_matrix.py).
 
@@ -41,10 +41,11 @@ From the repository root with Python 3.12, no packages required.
 ```sh
 python3.12 -m memory --as-of 2026-03-31 --search pilot
 python3.12 -m memory --as-of 2026-04-01 --impact D1
+python3.12 -m memory --as-of 2026-04-01 --queue
 python3.12 -m unittest discover -s tests -v
 ```
 
-The second command returns D2 and D3 with their reasons and source IDs. The replacement itself is excluded because replacing a decision does not mean relying on it.
+The second command returns D2 and D3 with their reasons and source IDs. The replacement itself is excluded because replacing a decision does not mean relying on it. The third command returns the same D2 and D3 as the review queue: records that need a fresh review on that date, ordered by review date then ID. `python3.12 -m memory --as-of 2026-04-01 --trace D3` explains that status through its non-current dependency chain (D3 → D2 → superseded D1). Use `--tenant` and `--group` to inspect another simulated scope (for example `--tenant demo --group disputes`), and `--version` for the CLI version.
 
 ## Engineering plan
 
