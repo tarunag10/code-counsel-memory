@@ -51,6 +51,41 @@ class MemoryTests(unittest.TestCase):
         self.assertEqual(len(self.memory.search("demo", "legal", "2026-05-02", "TRIAL")), 4)
         self.assertEqual(len(self.memory.search("demo", "legal", "2026-05-02", "terms")), 4)
 
+    def test_review_queue_orders_by_review_date_then_id(self):
+        self.assertEqual([(d["id"], d["review"]) for d in
+                          self.memory.queue("demo", "legal", "2026-05-01")],
+                         [("B", "2027-01-01"), ("C", "2027-01-01")])
+        early = decision("E", 2, review="2026-03-15", depends_on=["A"])
+        memory = snapshot(self.a, self.b, self.c, self.d, early)
+        queue = memory.queue("demo", "legal", "2026-05-01")
+        self.assertEqual([(d["id"], d["status"]) for d in queue],
+                         [("E", "review_required"), ("B", "review_required"),
+                          ("C", "review_required")])
+
+    def test_review_queue_excludes_current_and_superseded(self):
+        self.assertEqual(self.memory.queue("demo", "legal", "2026-03-31"), [])
+        rows = self.memory.queue("demo", "legal", "2027-01-01")
+        self.assertNotIn("A", [d["id"] for d in rows])
+        self.assertTrue(all(d["status"] == "review_required" for d in rows))
+        self.assertEqual(self.memory.queue("other", "legal", "2027-01-01"), [])
+        with self.assertRaises(ValueError):
+            self.memory.queue("demo", "legal", "2026-02-30")
+
+    def test_trace_explains_review_chain(self):
+        chain = self.memory.trace("demo", "legal", "2026-05-01", "C")
+        self.assertEqual([(r["id"], r["status"], r["depth"], r["because"]) for r in chain],
+                         [("C", "review_required", 0, "queried"),
+                          ("B", "review_required", 1, "depends_on:C"),
+                          ("A", "superseded", 2, "depends_on:B")])
+        self.assertEqual(chain[0]["reasons"], ["depends_on:B"])
+        self.assertEqual(chain[2]["reasons"], ["superseded_by:D", "review_due:2026-04-01"])
+        self.assertEqual(self.memory.trace("demo", "legal", "2026-03-31", "C")[0]["reasons"], [])
+        self.assertEqual(self.memory.trace("demo", "legal", "2027-01-01", "D")[0]["reasons"],
+                         ["review_due:2027-01-01"])
+        self.assertEqual(self.memory.trace("demo", "legal", "2026-05-01", "unknown"), [])
+        with self.assertRaises(ValueError):
+            self.memory.trace("demo", "legal", "2026-05-01", "*")
+
     def test_impact_deduplicates_and_excludes_replacement(self):
         memory = snapshot(self.d, self.a, self.b, decision("C", 3, depends_on=["B", "A"]))
         rows = memory.impact("demo", "legal", "2026-05-01", "A")

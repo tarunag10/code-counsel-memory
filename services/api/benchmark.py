@@ -338,7 +338,6 @@ def _run_b10(admin, args, writers, dataset):
             tenant = _uuid(args.seed, "tenant", t)
             m = (n * 3 + worker) % args.matters
             matter = _uuid(args.seed, "matter", t, m)
-            restricted = m % 3 == 0
             if n % 5 == 4:
                 # Limited reader lacks restricted clearance: restricted matters must deny.
                 subject = "limited"

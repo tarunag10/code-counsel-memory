@@ -14,6 +14,11 @@ from app import Tenant, create_app
 from test_storage import seed
 
 
+
+SKIP = os.getenv("DATABASE_URL") and os.getenv("ADMIN_URL")
+
+
+@unittest.skipUnless(SKIP, "requires PostgreSQL")
 class Service(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

@@ -8,6 +8,8 @@ from datetime import date, datetime
 import json
 from pathlib import Path
 import re
+import subprocess
+import sys
 import unittest
 from uuid import UUID
 
@@ -146,6 +148,50 @@ def _valid(value, node, spec, where):
 
 def spec():
     return json.loads(OPENAPI_PATH.read_text())
+
+
+class GeneratorReproducibilityTests(unittest.TestCase):
+    """The committed contracts must be reproducible from generate.py alone."""
+
+    def test_generator_check_reports_no_drift(self):
+        probe = subprocess.run(
+            [sys.executable, "-c", "import fastapi, jwt, cryptography"],
+            capture_output=True, text=True)
+        if probe.returncode:
+            self.skipTest("contract generator dependencies not installed")
+        result = subprocess.run(
+            [sys.executable, str(CONTRACTS / "generate.py"), "--check"],
+            capture_output=True, text=True, timeout=60)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("Contract files are current", result.stdout)
+
+    @staticmethod
+    def generator_module():
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("contract_generate",
+                                                      CONTRACTS / "generate.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module
+
+    def test_generator_has_no_dependency_on_ignored_key_fixture(self):
+        """*.pem is gitignored; a committed fixture would vanish on a clean clone."""
+        source = (CONTRACTS / "generate.py").read_text(encoding="utf-8")
+        self.assertNotIn("fixtures", source)
+        self.assertNotIn("public.pem", source)
+        self.assertIn("PUBLIC_KEY_PEM", source)
+        try:
+            from cryptography.hazmat.primitives.serialization import load_pem_public_key
+            from cryptography.hazmat.primitives.asymmetric.rsa import RSAPublicKey
+        except ImportError:
+            self.skipTest("cryptography not installed")
+        try:
+            generate = self.generator_module()
+        except ImportError:
+            self.skipTest("contract generator dependencies not installed")
+        key = load_pem_public_key(generate.PUBLIC_KEY_PEM)
+        self.assertIsInstance(key, RSAPublicKey)
+        self.assertGreaterEqual(key.key_size, 2048)
 
 
 class ContractFilesTests(unittest.TestCase):

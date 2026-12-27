@@ -1,0 +1,33 @@
+name: Feature request
+description: Propose a small feature for traceability or review
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Synthetic data only. Features must fit the repository's purpose: trace why a
+        legal decision was made, what changed and which decisions need review.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What traceability or review question is hard to answer today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behaviour
+      description: Deterministic, offline-friendly where possible. Note affected contracts or docs.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope and risk
+      description: Components touched, migration/rollback needs, dependencies.
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence / evaluation idea
+      description: How would a deterministic test or eval case prove it works?

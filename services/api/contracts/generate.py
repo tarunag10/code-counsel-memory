@@ -12,7 +12,20 @@ API_DIR = CONTRACTS.parent
 REPO = API_DIR.parents[1]
 OPENAPI = CONTRACTS / "openapi.json"
 WEB_CONTRACT = REPO / "apps" / "web" / "contracts.generated.mjs"
-PUBLIC_KEY = CONTRACTS / "fixtures" / "public.pem"
+# Fixed synthetic RSA test public key (public half only, no private material).
+# Kept inline instead of a committed .pem fixture: *.pem is gitignored and the
+# contract output never contains key material. create_app() only requires a
+# valid >=2048-bit RS256 public key to build the routing table.
+PUBLIC_KEY_PEM = b"""-----BEGIN PUBLIC KEY-----
+MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAmU/1t9hdTfjwzlZeGJ4k
+roITVvvv8mkfptF/ggVSF44htbEcO/aayDbibWwNrmku4y+d2sUsITh4MTup2bCu
+HuQV+IDrZFvaO0dWDdH6+z7eJnPF7As82RqPd0eqnmlwjQJnmUri8nU20FYnup/y
+y5jPuvLMhFD6PJm8FfVeQulLIE/wGLsyj536NVNAXhBAS73H5IAC+YAeS4oSD00D
+oC+1Idd/Tt9X1CrLO3Upp6IE1GnrBgrX996cPRVd8+QEi/DgfK6MPxsRTZGNyt2r
+O9XULcJMQdpOnSidj91ze5nWKLL1vp0LPWw1b+4agFvMG2JvieKs51N0GLIrBfv7
+uQIDAQAB
+-----END PUBLIC KEY-----
+"""
 
 sys.path.insert(0, str(API_DIR))
 import app as service_app  # noqa: E402
@@ -541,7 +554,7 @@ def operation_responses(metadata_list):
 
 
 def build_spec():
-    tenant = service_app.Tenant(TENANT, ISSUER, AUDIENCE, PUBLIC_KEY.read_bytes())
+    tenant = service_app.Tenant(TENANT, ISSUER, AUDIENCE, PUBLIC_KEY_PEM)
     app = service_app.create_app("postgresql://synthetic/db", {"testserver": tenant}, SECRET)
     spec = app.openapi()
     spec["info"] = {
