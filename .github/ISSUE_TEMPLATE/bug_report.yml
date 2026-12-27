@@ -1,0 +1,53 @@
+name: Bug report
+description: Report a defect in the synthetic decision memory
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Synthetic data only. Do not include real matters, tokens or confidential information.
+  - type: input
+    id: revision
+    attributes:
+      label: Revision
+      description: Commit SHA or release you observed.
+      placeholder: main@abc1234
+    validations:
+      required: true
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - memory (offline CLI/core)
+        - services/api
+        - apps/web
+        - evals
+        - ops / CI
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+      description: Minimal commands or synthetic fixture.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: Include exit codes or output; redact any secrets.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Python version, PostgreSQL version, Node version, OS.
