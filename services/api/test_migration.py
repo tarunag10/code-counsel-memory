@@ -10,6 +10,11 @@ import storage
 from test_storage import seed
 
 
+
+SKIP = os.getenv("DATABASE_URL") and os.getenv("ADMIN_URL")
+
+
+@unittest.skipUnless(SKIP, "requires PostgreSQL")
 class SourcePolicies(unittest.TestCase):
     def setUp(self):
         self.tenant, self.issuer, _, self.matter, self.author = seed()
@@ -119,6 +124,8 @@ class SourcePolicies(unittest.TestCase):
         self.assertEqual(stale.exception.status, 409)
 
 
+
+@unittest.skipUnless(SKIP, "requires PostgreSQL")
 class DerivedMigration(unittest.TestCase):
     def test_003_marker_and_old_binary_readiness_fails(self):
         dsn, admin = os.environ["DATABASE_URL"], os.environ["ADMIN_URL"]
@@ -162,7 +169,7 @@ class DerivedMigration(unittest.TestCase):
             self.assertEqual(marker, "ccm-004")
 
     def test_004_append_helper_checks_writer_role(self):
-        dsn, admin = os.environ["DATABASE_URL"], os.environ["ADMIN_URL"]
+        admin = os.environ["ADMIN_URL"]
         tenant, issuer, _, matter, _ = seed()
         with psycopg.connect(admin) as db:
             db.execute("""INSERT INTO ccm.snapshots(tenant_id,matter_id,revision,data)

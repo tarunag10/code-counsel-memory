@@ -118,8 +118,8 @@ class AdminCliPostgres(unittest.TestCase):
                         "--subject", "ana")["id"]
         ravi = self.call("create-member", "--tenant", self.tenant, "--issuer", self.issuer,
                          "--subject", "ravi")["id"]
-        jia = self.call("create-member", "--tenant", self.tenant, "--issuer", self.issuer,
-                        "--subject", "jia")["id"]
+        self.call("create-member", "--tenant", self.tenant, "--issuer", self.issuer,
+                  "--subject", "jia")
         other_tenant = self.call("create-tenant")["id"]
         other = self.call("create-member", "--tenant", other_tenant, "--id", str(uuid4()),
                           "--issuer", self.issuer, "--subject", "other")["id"]

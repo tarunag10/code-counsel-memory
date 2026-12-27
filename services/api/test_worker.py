@@ -1,5 +1,5 @@
-from unittest import TestCase
 import os
+from unittest import TestCase, skipUnless
 import time
 from hashlib import sha256
 from worker import Worker
@@ -7,6 +7,8 @@ from connectors import Source
 from test_storage import seed
 
 
+
+@skipUnless(os.getenv("DATABASE_URL") and os.getenv("ADMIN_URL"), "requires PostgreSQL")
 class Durable(TestCase):
     def test_replay_then_revoke(self):
         tenant, issuer, subject, matter, actor = seed()
